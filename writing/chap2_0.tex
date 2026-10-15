@@ -1,0 +1,923 @@
+\documentclass[12pt]{report}
+
+\usepackage{times}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\begin{document}
+
+    \chapter{Literature Review}
+
+
+    21
+    CHAPTER 2
+
+    LITERATURE REVIEW
+
+    This chapter reviews existing literature on dissolved gas analysis (DGA) for
+    transformer fault classification using machine learning (ML) and explainable
+    artificial intelligence (XAI). It is structured to provide a progressive
+    understanding of the domain, starting from fundamental diagnostic techniques
+    to advanced data-driven approaches and interpretability methods.
+    Section 2.1 introduces Dissolved Gas Analysis (DGA) and the key gases
+    involved, namely hydrogen (H₂), methane (CH₄), ethane (C₂H₆), ethylene
+    (C₂H₄), acetylene (C₂H₂), carbon monoxide (CO), and carbon dioxide (CO₂),
+    which are widely used for diagnosing incipient transformer faults.
+    Section 2.2 presents conventional DGA interpretation methods, including the
+    Key Gas method, Dornenburg ratio, Rogers ratio, IEC ratios, and Duval
+    triangle/pentagon approaches. These methods rely on fixed thresholds and
+    predefined ratio rules. However, their effectiveness is limited by overlapping
+    decision boundaries, sensitivity to measurement noise, and difficulties in
+    handling low gas concentration scenarios.
+    Section 2.3 provides an overview of machine learning applications in DGA-
+    based fault classification. Machine learning models are capable of learning
+    nonlinear relationships between gas concentrations and fault types, which
+    improves classification performance compared to rule-based methods.
+    However, challenges such as limited dataset size, class imbalance, and lack of
+    interpretability remain significant issues in practical applications.
+    Section 2.4 discusses feature representation in DGA analysis, including raw gas
+    concentrations, derived gas ratios, and combined feature sets such as
+    normalized or log-transformed values. It also reviews feature selection
+    **arrow symbol to indicate the indention format (FST format). Please refer to Pusat Sumber as well.
+    Here should have section number 2.1. Check format...it is not direct text after Chapter title
+
+
+
+    22
+    techniques, including filter, wrapper, and embedded methods such as random
+    forest importance, SHAP, principal component analysis (PCA), genetic
+    algorithms, mutual information, and recursive feature elimination (RFE), which
+    are used to identify the most informative features.
+    Section 2.5 introduces traditional machine learning classifiers used in DGA
+    studies, including support vector machines (SVM), decision trees, random
+    forests, k-nearest neighbors (k-NN), logistic regression, gradient boosting
+    machines, and XGBoost. Each algorithm is typically evaluated based on its
+    classification performance, robustness to data imbalance, and suitability for
+    nonlinear gas–fault relationships.
+    Section 2.6 examines data-related challenges and evaluation methodologies in
+    DGA studies. These include small dataset sizes, severe class imbalance, missing
+    gas measurements, and inconsistent labeling across datasets. It also discusses
+    evaluation metrics such as accuracy, precision, recall, F1-score, macro-F1,
+    confusion matrix, and ROC/AUC, which are commonly used to provide a more
+    comprehensive performance assessment.
+    Section 2.7 focuses on explainable artificial intelligence (XAI) techniques in
+    transformer DGA studies, particularly SHAP and TreeSHAP. Recent studies
+    demonstrate that SHAP not only improves interpretability but also helps validate
+    whether model decisions align with physical gas–fault relationships. For
+    example, Tochukwu et al. (2026) found that SHAP explanations confirmed
+    model consistency with domain knowledge while also highlighting difficulties in
+    distinguishing moderate fault conditions.
+    Tables 2.1–2.4 summarize conventional methods, feature representations,
+    machine learning model comparisons, and XAI-based studies. Overall, the
+    literature reveals a research gap in systematic feature optimization across
+    models, fair benchmarking of classifiers using consistent datasets, and deeper
+    integration of XAI techniques for interpreting transformer fault classification
+    models.
+
+
+
+    8
+    2.1 Dissolved Gas Analysis (DGA) for Transformers
+    Dissolved Gas Analysis (DGA) is a standard technique used for monitoring
+    transformer health by measuring key gas concentrations dissolved in insulating
+    oil. Under fault conditions such as overheating or arcing, the oil and cellulose
+    insulation decompose, producing a range of combustible gases. The primary
+    fault-related gases include hydrogen (H₂), methane (CH₄), ethane (C₂H₆),
+    ethylene (C₂H₄), and acetylene (C₂H₂), while carbon monoxide (CO) and
+    carbon dioxide (CO₂) are commonly associated with cellulose degradation and
+    ageing processes.
+    International standards such as IEEE C57.104-2019 and IEC 60599:2022 define
+    how these gas concentrations can be interpreted to identify different
+    transformer fault types, including thermal faults, electrical faults, and partial
+    discharge activity. However, although these standards provide structured
+    diagnostic guidelines, practical interpretation often still requires expert
+    judgment or supplementary analytical methods.
+    DGA is therefore widely used as an early warning tool for detecting developing
+    transformer faults. As Mirowski and LeCun (2012) note, DGA is an investigative
+    tool used to monitor transformer health and detect impending failures by
+    identifying abnormal patterns in dissolved gas concentrations. In practice, gas
+    generation is influenced by multiple operational factors such as transformer
+    size, age, load history, and fault duration. As a result, no single universal
+    interpretation rule can fully describe all transformer operating conditions.
+    2.2 Conventional DGA Interpretation Methods
+    Conventional Dissolved Gas Analysis (DGA) interpretation methods rely on
+    predefined thresholds or gas ratio rules to determine transformer fault
+    categories. These methods translate gas concentration patterns into diagnostic
+    decisions using expert-defined rules rather than data-driven learning
+    approaches.
+
+
+
+    9
+    The Key Gas method identifies the gas with the highest concentration as the
+    dominant indicator of the fault type. For example, a significantly elevated level
+    of acetylene (C₂H₂) is commonly associated with arcing faults. The Dornenburg
+    and Rogers ratio methods extend this idea by using predefined gas ratios such
+    as CH₄/H₂, C₂H₂/CH₄, and C₂H₄/C₂H₆ to classify faults into broader categories
+    based on empirical thresholds.
+    The IEC ratio method, defined in IEC 60599:2022, is a standardized
+    interpretation approach that uses a subset of Rogers ratios, excluding
+    C₂H₆/CH₄, to distinguish between low- and high-temperature thermal faults.
+    The Duval Triangle method uses a graphical representation based on CH₄,
+    C₂H₄, and C₂H₂ to classify faults into predefined zones, while the Duval
+    Pentagon extends this approach by incorporating H₂ and C₂H₆ to improve fault
+    severity discrimination, particularly for thermal fault subcategories (IEEE Std.
+    C57.104-2019).
+    Although these conventional methods are widely used due to their simplicity
+    and interpretability, they also present several limitations. Ratio-based
+    approaches may produce conflicting or undefined results when gas
+    concentrations fall outside expected ranges. For instance, divisions involving
+    near-zero values can lead to unstable outputs in Rogers ratio calculations. In
+    addition, graphical methods such as the Duval Triangle may lack explicit
+    representation of normal aging conditions, making threshold interpretation
+    dependent on expert judgment.
+    When multiple methods are applied to the same dataset, inconsistent or
+    ambiguous classifications may occur, as reported in previous studies such as
+    Liu et al. (2018). Overall, conventional DGA methods depend heavily on expert-
+    defined thresholds and may struggle to correctly classify borderline or mixed-
+    fault conditions, as summarized in Table 2.1.
+
+
+
+    10
+    Method
+    Input Gases /
+    Ratios
+    Fault Types
+    Detected
+    Strengths
+    Limitations
+    Key Gas
+    Single dominant gas
+    (H₂, CH₄, C₂H₆,
+    C₂H₄, C₂H₂, CO,
+    CO₂)
+    General thermal
+    or electrical
+    indication
+    Simple and direct
+    interpretation
+    High misclassification
+    rate; ignores mixed
+    faults
+    Dornenburg
+    Ratio
+    CH₄/C₂H₄,
+    CH₄/C₂H₂,
+    C₂H₂/C₂H₄
+    Thermal vs
+    discharge faults
+    Considers gas
+    relationships
+    Sensitive to threshold
+    selection
+    Rogers Ratio
+    CH₄/H₂, C₂H₆/CH₄,
+    C₂H₄/C₂H₆,
+    C₂H₂/C₂H₄
+    Thermal and
+    discharge
+    categories
+    More detailed
+    classification
+    Fails when ratios are
+    out of range
+    IEC Ratio
+    (60599)
+    CH₄/H₂, C₂H₂/CH₄,
+    C₂H₂/C₂H₄
+    Thermal and
+    electrical faults
+    Standardized
+    guideline (IEC
+    60599:2022)
+    Limited sub-class
+    discrimination
+    Duval
+    Triangle
+    CH₄, C₂H₄, C₂H₂
+    Multiple fault
+    zones
+    Visual and intuitive No explicit normal
+    region
+    Duval
+    Pentagon
+    H₂, CH₄, C₂H₆,
+    C₂H₄, C₂H₂
+    Refined thermal
+    fault
+    classification
+    Improved severity
+    resolution (IEEE
+    C57.104-2019)
+    More complex
+    interpretation
+    Sources: Conventional DGA methods and their gas inputs are detailed in standards and
+    reviews. Limitations (e.g. no normal zone, conflicting outputs) are noted in recent analyses.
+    1) No caption
+    2) Please check correct format for Table
+
+
+
+    11
+    2.3 Machine Learning in DGA Fault Classification
+    Machine learning has been widely applied to improve the reliability and
+    automation of Dissolved Gas Analysis (DGA) interpretation in transformer fault
+    diagnosis. Unlike conventional rule-based methods, machine learning
+    algorithms are capable of learning complex nonlinear relationships between gas
+    concentration patterns and fault categories. This enables more flexible
+    modelling of transformer operating conditions compared to fixed-threshold
+    approaches.
+    Mirowski and LeCun (2012) showed that nonlinear models such as kernel-based
+    Support Vector Machines and neural networks can slightly outperform linear
+    classifiers when applied to DGA-related datasets. In practical applications,
+    many studies adopt supervised learning approaches trained on labeled
+    transformer datasets, where gas measurements are mapped to predefined fault
+    categories such as normal condition, thermal faults, and electrical faults. The
+    primary objective of these models is to improve classification accuracy and to
+    detect incipient or mixed faults that may not be easily captured using rule-
+    based methods.
+    In addition, Dladla and Thango (2024) report that machine learning approaches
+    have been used to improve the accuracy and reliability of conventional DGA
+    interpretation techniques. For example, Ekojono et al. (2022) demonstrated
+    that Random Forest models achieved better performance compared to several
+    alternative classifiers as well as graphical methods such as the Duval Triangle
+    approach when evaluated on transformer fault datasets.
+    However, machine learning approaches also introduce several challenges.
+    Transformer DGA datasets are often limited in size and highly imbalanced, with
+    normal operating conditions significantly outnumbering rare fault cases. This
+    imbalance can affect model generalisation and evaluation reliability. In addition,
+    gas measurement data may contain missing or noisy values, and fault labels
+    may vary depending on the dataset source or interpretation standard.
+
+
+
+    12
+    Another important limitation is the lack of interpretability in many high-
+    performing machine learning models, particularly ensemble and deep learning
+    methods. As noted by Lundberg and Lee (2017), complex models often achieve
+    high predictive accuracy but remain difficult to interpret, even for domain
+    experts. This limitation highlights the need for explainable artificial intelligence
+    techniques to support model transparency and justification of predictions.
+    In summary, machine learning classifiers such as Support Vector Machines,
+    Random Forest, and XGBoost have demonstrated improved performance over
+    conventional DGA methods. However, challenges related to data imbalance,
+    limited dataset availability, and model interpretability remain unresolved. These
+    limitations motivate the research direction of this study, which focuses on
+    systematic model comparison and the integration of explainable AI techniques
+    to improve transparency in transformer fault classification.
+    2.4 DGA Feature Representation
+    2.4.1 Gas Concentration Features
+    The simplest feature set for machine learning models consists of raw gas
+    concentrations. A complete Dissolved Gas Analysis (DGA) sample typically
+    includes seven key gases: hydrogen (H₂), methane (CH₄), ethane (C₂H₆),
+    ethylene (C₂H₄), acetylene (C₂H₂), carbon monoxide (CO), and carbon dioxide
+    (CO₂). Although other gases such as oxygen and nitrogen may also be
+    measured, they are generally considered less informative for fault diagnosis
+    and are therefore often excluded from modelling.
+    Using raw gas concentrations allows machine learning models to directly learn
+    from the actual measured values without transformation. This preserves full
+    information, including absolute gas levels and relative magnitude differences
+    between samples. However, raw gas concentrations usually have skewed and
+    long-tailed distributions, where a small number of samples contain significantly
+    higher values.
+
+
+
+    13
+    To address this, logarithmic transformation is often used to stabilize
+    distributions and improve learning behaviour (Mirowski and LeCun, 2012). Raw
+    gas features may also vary depending on transformer rating, age, and
+    operating conditions. Therefore, normalization or inclusion of metadata such as
+    transformer capacity and operational history may be required.
+
+
+
+    14
+    2.4.2 Gas Ratio Features
+    Gas ratios are widely used in traditional DGA interpretation methods such as
+    Rogers and IEC methods. Common ratios include CH₄/H₂, C₂H₆/CH₄,
+    C₂H₄/C₂H₆, C₂H₂/C₂H₄, as well as C₂H₂/H₂ and CO₂/CO.
+    Gas ratios help highlight relative gas generation patterns while reducing
+    sensitivity to absolute scale differences. For example, Rogers ratio-based
+    interpretation is widely used across different transformer types and conditions.
+    However, gas ratios can become unstable when denominator values are very
+    small or zero. This may lead to undefined or highly sensitive values. Therefore,
+    preprocessing such as imputation or thresholding is often required to ensure
+    stability.
+    2.4.3 Combined and Transformed Features
+    Most ML studies use combinations of raw and derived features. In addition to
+    raw and pairwise ratios, researchers often include composite features such as
+    total dissolved combustible gas (TDCG) or percentage contributions of each
+    gas to TDCG. Mirowski and LeCun (2012) showed that a logarithmic
+    transformation of raw gas values implicitly encodes ratios (since log(A/B)=log A
+    – log B). Thus, log-transformed raw features allow the model to learn ratio-like
+    distinctions. Some works also normalize gas concentrations by transformer size
+    or operating conditions. Feature sets may also include non-gas attributes
+    (transformer age, load, etc.) if available. Given the many possible features,
+    careful selection is critical (see Section 2.4.4). Hybrid feature sets (raw +
+    ratios + domain features) can improve accuracy, but increase dimensionality.
+    Our first object will examine which feature subset (e.g. raw only, ratios only, or
+    combined) is optimal for each algorithm in DGA classification.
+
+
+
+
+    15
+
+    2.4.4 Feature Selection Methods
+    To reduce dimensionality and improve generalization, various feature-selection
+    techniques are applied to DGA data. Filter methods (e.g. correlation
+    thresholds, mutual information) quickly remove irrelevant features without
+    involving the learning algorithm. Wrapper methods (e.g. recursive feature
+    elimination) iteratively select subsets by measuring classifier performance.
+    Embedded methods (e.g. LASSO, tree-based importance) select features as
+    part of model training. For example, Random Forest provides an importance
+    score for each gas feature, which can rank features by predictive value. SHAP-
+    based selection uses SHapley values from an ensemble to identify the most
+    influential features on model output. Principal Component Analysis (PCA)
+    can combine gas features into orthogonal components, though it sacrifices
+    interpretability. Genetic algorithms (GA) and other search techniques have
+    also been used to find high-performing feature subsets in DGA classification
+    studies. The choice of feature selection interacts with the algorithm: some (like
+    tree ensembles) perform implicit selection, while others (e.g. SVM) may benefit
+    from pre-filtering. Overall, a variety of filter, wrapper, and embedded methods
+    have been proposed to identify the best gas/ratio features. In this work, we will
+    explore multiple selection methods (e.g. RF importance, SHAP values, PCA, GA,
+    MI, RFE) to find the most informative DGA features for each classifier.
+    Table 2.2 DGA Feature Types (converted)
+    Feature Type
+    Example Features
+    Usage
+    References
+    Gas Concentrations
+
+
+
+    H₂, CH₄, C₂H₆, C₂H₄,
+    C₂H₂, CO, CO₂
+    Direct fault indicators
+    Mirowski & LeCun
+    (2012)
+    Gas Ratios
+
+
+
+
+    CH₄/H₂, C₂H₆/CH₄,
+    C₂H₄/C₂H₆,
+    C₂H₂/C₂H₄
+    Relative gas patterns
+    Rogers (1978),
+    Dornenburg method
+    Combined Features
+
+
+    Log(H₂), TDCG,
+    normalized values
+    Reduce skewness,
+    improve ML learning
+    Mirowski & LeCun
+    (2012)
+    Transformer Metadata
+
+
+    Age, Load, Rated
+    Power
+    Contextual factors
+    Abdel-Fattah & Allam
+    (2021)
+
+
+
+    16
+    Feature Type
+    Example Features
+    Usage
+    References
+    Expanded Ratios
+
+
+    C₂H₂/H₂, CO₂/CO,
+    O₂/N₂
+    Additional diagnostic
+    insight
+    H₂Scan (2024)
+    2.5 Machine Learning Classification Algorithms
+    Support Vector Machine (SVM) is a supervised learning algorithm designed to
+    classify data by identifying an optimal hyperplane that separates different
+    classes with maximum margin. The concept of margin maximization ensures
+    that the decision boundary is not only accurate on training data but also
+    generalizes well to unseen data. In addition, SVM can incorporate kernel
+    functions to transform input data into higher-dimensional feature spaces,
+    allowing it to handle nonlinear classification problems effectively.
+    In the context of transformer fault diagnosis using DGA data, SVM has been
+    widely adopted due to its strong theoretical foundation and high classification
+    performance. Bacha et al. (2012) demonstrated that SVM can outperform
+    traditional rule-based DGA interpretation techniques, particularly in cases
+    involving overlapping gas patterns and complex fault conditions. This makes
+    SVM a reliable alternative for improving diagnostic accuracy in transformer
+    condition monitoring systems.
+    One of the key strengths of SVM is its ability to handle nonlinear relationships
+    between gas concentration features and fault categories through kernel
+    functions such as the Radial Basis Function (RBF). This is particularly important
+    in DGA analysis, where relationships between gases such as hydrogen,
+    acetylene, and ethylene are not linearly separable. The kernel trick allows SVM
+    to map these complex relationships into a higher-dimensional space where
+    classification becomes more separable (Xu et al., 2024).
+    SVM also performs well in situations where datasets are relatively small or
+    moderately sized, which is common in transformer fault datasets. However, its
+    performance is highly dependent on parameter tuning, particularly kernel
+    selection and regularization parameters. Improper tuning can significantly
+    reduce classification accuracy and generalization capability (Zhou et al., 2024).
+
+
+
+    17
+    Despite its strong predictive capability, SVM has limitations in interpretability.
+    Unlike tree-based models, SVM does not provide direct explanations of feature
+    importance. This makes it difficult for engineers to interpret how specific gas
+    concentrations contribute to classification outcomes. Additional post-hoc
+    explanation techniques are often required to improve interpretability in practical
+    applications (Zhang et al., 2022).
+    Overall, SVM remains one of the most reliable baseline models for transformer
+    fault classification due to its robustness, ability to handle nonlinear patterns,
+    and strong generalization performance (Laburu et al., 2024).
+    2.5.2 Decision Tree (DT)
+    A Decision Tree is a supervised learning model that performs classification by
+    recursively splitting the dataset based on feature thresholds. The model
+    constructs a tree-like structure where internal nodes represent decision rules,
+    branches represent outcomes of those decisions, and leaf nodes represent final
+    class labels.
+    In transformer fault diagnosis using DGA data, decision trees are widely used
+    because their structure closely resembles conventional rule-based diagnostic
+    methods. For example, gas ratio thresholds such as CH₄/H₂ or C₂H₂/CH₄ can
+    be directly mapped into decision rules for classifying thermal or electrical faults
+    (Ali et al., 2023). This makes decision trees highly intuitive and easy to interpret
+    for domain experts.
+    Another advantage of decision trees is their ability to handle both linear and
+    nonlinear relationships without requiring feature transformation. They can also
+    process mixed data types, making them suitable for DGA datasets that include
+    both raw gas concentrations and derived ratios (Xu et al., 2024).
+    However, decision trees are highly sensitive to small changes in training data.
+    Even minor variations in the dataset can lead to significantly different tree
+    structures, resulting in instability and high variance. This makes single decision
+
+
+
+    18
+    trees prone to overfitting, especially when applied to small or noisy datasets
+    commonly found in transformer diagnostics (Wang et al., 2023).
+    Due to these limitations, decision trees are often used as base learners within
+    ensemble methods rather than standalone classifiers in advanced DGA-based
+    fault diagnosis systems.
+    2.5.3 Random Forest (RF)
+    Random Forest is an ensemble learning method that constructs multiple
+    decision trees using bootstrapped samples of the dataset and random subsets
+    of features. The final classification decision is made based on majority voting
+    across all individual trees.
+    Random Forest is widely applied in transformer fault classification due to its
+    strong predictive performance and robustness to noise and outliers. By
+    aggregating multiple decision trees, Random Forest reduces the risk of
+    overfitting and improves generalization performance compared to single
+    decision trees (Wang et al., 2023).
+    In DGA-based applications, Random Forest is particularly useful because it can
+    handle complex interactions between multiple gas features without requiring
+    explicit feature engineering. It is also capable of ranking feature importance,
+    which allows researchers to identify which gases contribute most significantly
+    to fault classification decisions (Zhang et al., 2022).
+    However, despite its strong performance, Random Forest lacks interpretability
+    at the individual prediction level. While feature importance provides global
+    insights, it does not fully explain specific classification decisions for individual
+    transformer cases. This limitation motivates the use of explainable artificial
+    intelligence techniques such as SHAP.
+    Overall, Random Forest is considered a strong benchmark model in transformer
+    fault diagnosis due to its balance between accuracy, robustness, and ease of
+    implementation (Laburu et al., 2024).
+
+
+
+    19
+    2.5.4 k-Nearest Neighbors (k-NN)
+    k-Nearest Neighbors (k-NN) is a simple instance-based learning algorithm that
+    classifies a new sample based on the majority class among its k closest training
+    samples. Distance metrics such as Euclidean distance are commonly used to
+    measure similarity between data points.
+    In transformer fault diagnosis using DGA data, k-NN has been applied due to
+    its simplicity and non-parametric nature. It does not assume any underlying
+    data distribution and can adapt to complex decision boundaries directly from
+    the dataset (Xu et al., 2024).
+    However, k-NN has several limitations. It requires storing the entire training
+    dataset, making it computationally expensive during prediction. Additionally, its
+    performance is highly sensitive to feature scaling, meaning that improper
+    normalization of gas concentration values can significantly affect classification
+    accuracy.
+    Another major limitation is the curse of dimensionality. As the number of
+    features increases, the distance between data points becomes less meaningful,
+    which reduces classification effectiveness in high-dimensional DGA feature
+    spaces (Wang et al., 2023).
+    Due to these limitations, k-NN is typically used as a baseline comparison model
+    rather than a primary classification method in transformer fault diagnosis
+    studies (Laburu et al., 2024).
+    2.5.5 Logistic Regression (LR)
+    Logistic Regression is a linear classification model that estimates the probability
+    of class membership using a logistic function. It is widely used for binary and
+    multi-class classification tasks due to its simplicity and interpretability.
+    In DGA-based transformer fault diagnosis, Logistic Regression is often used as
+    a baseline model because it provides a clear relationship between input features
+
+
+
+    20
+    and output predictions through model coefficients. Each gas feature is assigned
+    a weight that indicates its influence on the classification outcome (Wang et al.,
+    2023).
+    However, Logistic Regression assumes a linear relationship between input
+    features and output classes. This assumption limits its ability to model the
+    complex nonlinear interactions between dissolved gas concentrations and
+    transformer fault conditions.
+    As a result, Logistic Regression is generally less effective compared to nonlinear
+    models such as SVM, Random Forest, and gradient boosting methods in
+    transformer fault classification tasks (Kumar et al., 2024).
+    2.5.6 Gradient Boosting Machine (GBM)
+    Gradient Boosting Machine (GBM) is an ensemble learning technique that builds
+    decision trees sequentially, where each new tree is trained to correct errors
+    made by previous models. This iterative learning process allows GBM to
+    gradually improve prediction accuracy.
+    GBM and its optimized variants, such as XGBoost and LightGBM, are widely
+    used in transformer fault classification due to their high predictive accuracy and
+    ability to model complex nonlinear relationships in structured DGA datasets
+    (Wang et al., 2023).
+    GBM is particularly effective for tabular datasets such as DGA measurements
+    because it can capture interactions between multiple gas features without
+    requiring extensive preprocessing. It also allows feature importance analysis,
+    which can be further enhanced using SHAP-based explainability methods
+    (Zhang et al., 2022).
+    However, GBM models are sensitive to hyperparameter tuning, including
+    learning rate, number of trees, and tree depth. Improper tuning can lead to
+    overfitting or reduced generalization performance. Additionally, GBM models
+
+
+
+    21
+    are computationally more expensive compared to simpler models (Zhou et al.,
+    2024).
+    2.5.7 XGBoost
+    XGBoost is an optimized implementation of gradient boosting that incorporates
+    regularization techniques, efficient computation, and advanced optimization
+    strategies. These improvements make it one of the most powerful machine
+    learning algorithms for structured data classification tasks.
+    In transformer fault diagnosis using DGA data, XGBoost has demonstrated
+    strong performance and is often reported as one of the best-performing
+    classifiers. Studies such as Udeh et al. (2026) show that XGBoost frequently
+    achieves higher macro-F1 scores compared to models such as SVM and
+    Random Forest.
+    The strength of XGBoost lies in its ability to model complex nonlinear
+    relationships while maintaining high computational efficiency. It is also highly
+    scalable and performs well on both small and medium-sized datasets commonly
+    found in transformer fault studies.
+    However, XGBoost requires careful hyperparameter tuning to achieve optimal
+    performance. It may also overfit if trained on very small datasets without proper
+    regularization. Additionally, like other ensemble models, it lacks inherent
+    interpretability and requires post-hoc explanation methods such as SHAP for
+    understanding feature contributions (Hu et al., 2025).
+    Overall, XGBoost is considered one of the most powerful machine learning
+    models for transformer fault classification due to its high accuracy, scalability,
+    and robustness.
+
+
+
+    22
+    Table 2.2: DGA Feature Types
+    Feature Type
+    Example Features
+    Usage
+    Reference
+    Examples
+    Gas
+    Concentrations
+    H₂, CH₄, C₂H₆, C₂H₄, C₂H₂,
+    CO, CO₂ (ppm)
+    Direct indicators of fault
+    gases; used as raw input
+    features for machine learning
+    models
+    Mirowski & LeCun
+    (2012); Suwarno
+    et al.
+    Gas Ratios
+    CH₄/H₂, C₂H₆/CH₄,
+    C₂H₄/C₂H₆, C₂H₂/C₂H₄
+    Capture relative gas
+    generation patterns (e.g.,
+    Rogers ratio methods and
+    IEC-based interpretation)
+    Rogers (1978);
+    Doernenburg
+    method
+    Combined /
+    Derived Features
+    Log(H₂), TDCG (Total
+    Dissolved Combustible
+    Gas), gas percentage of
+    TDCG, normalized features
+    Enable machine learning
+    models to learn nonlinear
+    relationships and reduce data
+    skewness
+    Mirowski & LeCun
+    (2012)
+    Transformer
+    Metadata
+    Age, Load, Rated Power
+    Provide contextual
+    information about transformer
+    operating conditions affecting
+    gas generation
+    Abdel-Fattah &
+    Allam (2021)
+    Expanded Gas
+    Ratios
+    C₂H₂/H₂, CO₂/CO, O₂/N₂
+    Additional diagnostic ratios
+    used for detecting insulation
+    aging and gas leakage
+    conditions
+    H₂Scan (2024)
+    2.6 Data Challenges and Evaluation Metrics
+    Transformer DGA datasets present several challenges that can affect the
+    reliability of machine learning-based fault classification. Dataset size and class
+    imbalance are common issues because real-world DGA datasets are often
+    limited, ranging from hundreds to a few thousand records, and fault
+    distributions are frequently skewed, with normal or common fault conditions
+    outnumbering rare incipient fault cases (Wang et al., 2023). For example, Udeh
+    et al. used 1,097 records and found that more than 80% of moderate fault
+    samples were misclassified as normal, indicating a moderate-class bottleneck
+    in DGA classification (Udeh et al., 2026). If class imbalance is not properly
+    addressed, overall accuracy may appear high even when minority fault classes
+    are poorly detected (Azmi et al., 2025).
+    Another major issue in DGA datasets is the presence of missing or noisy gas
+    measurements. Field-based gas concentration data may contain missing
+    entries, abnormal readings, or values below detection limits, which can affect
+    the quality of model training. In such cases, preprocessing techniques such as
+
+
+
+    23
+    k-NN imputation, removal of severely incomplete samples, or careful treatment
+    of abnormal values are often used to preserve dataset reliability (Xu et al.,
+    2024).
+    Label consistency is also important in transformer fault classification because
+    fault labels may differ across datasets, standards, or interpretation methods.
+    Fault categories such as thermal faults (T1–T3), partial discharge, and
+    discharge faults (D1–D2) may be defined differently depending on the source
+    of the dataset. Therefore, consistent label mapping, merging of similar classes,
+    or removal of ambiguous samples is necessary before model training to reduce
+    classification uncertainty (Ali et al., 2023).
+    These data-related challenges need to be addressed carefully before model
+    development because poor preprocessing may lead to biased or unreliable
+    classification results. Appropriate strategies such as stratified sampling,
+    imputation, resampling, and robust training procedures can help reduce the
+    influence of class imbalance, missing values, and label inconsistency on model
+    performance (Laburu et al., 2024).
+    Evaluation metrics are used to assess how well classification models perform in
+    DGA-based transformer fault diagnosis. Accuracy measures the overall
+    proportion of correctly classified samples, while precision and recall provide
+    class-wise information about false positives and false negatives. The F1-score
+    combines precision and recall into a single balanced measure, making it useful
+    when class distributions are uneven (Laburu et al., 2024).
+    In multi-class and imbalanced DGA classification, macro-F1 is especially
+    important because it gives equal weight to each class regardless of the number
+    of samples. This prevents dominant classes from overly influencing the final
+    performance result and provides a fairer assessment of minority fault detection
+    (Azmi et al., 2025).
+    The confusion matrix provides a detailed breakdown of correct and incorrect
+    predictions for each fault class. This is useful for identifying which fault
+
+
+
+    24
+    categories are frequently confused by the model, especially when certain
+    classes have overlapping gas patterns or insufficient training samples (Xu et
+    al., 2024).
+    For probabilistic classifiers, receiver operating characteristic (ROC) curves and
+    area under the curve (AUC) can be used to measure class discrimination ability.
+    In multi-class problems, AUC is commonly evaluated using a one-vs-rest
+    strategy so that each class can be assessed against the remaining classes (Zhou
+    et al., 2024).
+    Many DGA-based studies use multiple evaluation metrics to provide a more
+    complete assessment of classifier performance. For example, Ekojono et al.
+    evaluated classifier performance using accuracy, AUC, precision, recall, and F1-
+    score under a 10-fold cross-validation framework (Ekojono et al., 2023).
+    In this study, accuracy, precision, recall, F1-score, macro-F1, confusion matrix
+    analysis, and class-wise AUC are used to ensure a balanced evaluation across
+    all transformer fault categories (Wang et al., 2023).
+    2.7 Explainable AI (XAI) for DGA Fault Models
+    Modern machine learning models often achieve high predictive accuracy in
+    Dissolved Gas Analysis (DGA)-based transformer fault classification. However,
+    many of these models operate as “black-box” systems, making it difficult to
+    interpret how input features contribute to final predictions. This lack of
+    transparency is particularly critical in engineering applications such as power
+    transformer diagnostics, where decisions must be explainable, reliable, and
+    aligned with physical fault mechanisms. Explainable Artificial Intelligence (XAI)
+    techniques address this limitation by attributing model outputs to input features
+    in a transparent and interpretable manner, thereby improving trust and
+    usability in real-world applications (Zhang et al., 2022).
+    One of the most widely used XAI approaches in DGA-based fault diagnosis is
+    SHAP (SHapley Additive exPlanations). Lundberg and Lee (2017) introduced
+
+
+
+    25
+    SHAP as a unified framework based on Shapley values from cooperative game
+    theory, where each feature is assigned an importance value representing its
+    contribution to a specific prediction. The main advantage of SHAP is that it
+    provides both global explanations (overall feature importance across the
+    dataset) and local explanations (feature contribution for individual predictions),
+    making it highly suitable for transformer fault analysis.
+    For tree-based models such as Random Forest and XGBoost, TreeSHAP enables
+    efficient and exact computation of SHAP values. This allows detailed
+    interpretation of model behaviour while maintaining computational efficiency,
+    even for complex ensemble models. As a result, TreeSHAP has become one of
+    the most widely adopted interpretability tools in DGA-based machine learning
+    research (Hu et al., 2025).
+    SHAP has been widely applied in transformer fault classification studies using
+    DGA data to improve model interpretability and validate prediction behaviour.
+    Suwarno et al. (2024) applied TreeSHAP to a Random Forest-based classifier
+    and found that feature importance patterns were consistent with known
+    physical relationships between gases and fault types. For instance, high
+    acetylene (C₂H₂) values were strongly associated with arcing fault predictions,
+    while other hydrocarbon gases contributed to thermal fault classification. These
+    results demonstrate that SHAP can confirm whether machine learning models
+    align with established transformer fault physics.
+    Similarly, Udeh et al. (2026) applied SHAP analysis to an XGBoost-based DGA
+    model and observed that the model’s decision patterns were generally
+    consistent with known physical fault mechanisms. However, their study also
+    identified a “gray zone” involving moderate-severity faults, where gas
+    concentrations overlapped significantly with normal operating conditions. In
+    these cases, 83.3% of moderate faults were misclassified as normal. SHAP
+    analysis further confirmed that these samples were located in overlapping
+    regions of the feature space, indicating limited discriminative capability in
+    borderline or transitional fault conditions (Udeh et al., 2026).
+
+
+
+    26
+    These findings demonstrate that XAI techniques provide value beyond
+    interpretability. They not only help validate whether machine learning models
+    follow expected physical behaviour but also reveal inherent limitations in
+    classification performance. In particular, they highlight challenges in
+    distinguishing overlapping or ambiguous fault conditions, which are common in
+    real transformer operating environments.
+    Overall, this reinforces the importance of interpretability in DGA-based fault
+    diagnosis. XAI ensures that machine learning models remain consistent with
+    domain knowledge, improves trust in automated diagnostic systems, and
+    supports more informed decision-making in power system maintenance and
+    monitoring (Zhang et al., 2022)
+    Table 2.4: XAI Studies on Transformer DGA Models
+    Study
+    Model
+    XAI
+    Method
+    Key Insights
+    Udeh et al.
+    (2026)
+    XGBoost
+    (tree
+    ensemble)
+    TreeSHAP
+    (SHAP)
+    Model feature attributions matched known physical
+    relationships (e.g., high CH₄/C₂H₂ for arcing faults).
+    However, most moderate (incipient) faults showed
+    overlapping gas distributions. SHAP analysis highlighted
+    this “diagnostic gray zone”, where classification
+    performance is limited due to feature overlap.
+    Sutikno et
+    al. (2024)
+    Random
+    Forest
+    TreeSHAP
+    (SHAP)
+    Feature importance results were consistent with expected
+    gas–fault relationships (e.g., H₂ contributing strongly to
+    partial discharge). SHAP values helped identify which gas
+    features most strongly influenced each fault prediction,
+    confirming model interpretability and reliability.
+    2.8 Research Gap and Chapter Summary
+    The reviewed literature demonstrates that many Dissolved Gas Analysis (DGA)-
+    based machine learning studies have successfully applied standard
+    classification algorithms and reported improvements in predictive accuracy.
+    However, despite these advancements, several important research gaps remain
+    unaddressed in existing studies, particularly in terms of feature engineering
+    consistency, model benchmarking fairness, and interpretability integration.
+    The first major gap is related to feature optimization in DGA-based
+    classification. In many studies, feature selection is performed in an ad hoc or
+
+
+
+    27
+    inconsistent manner. Researchers often select gas concentrations, gas ratios,
+    or hybrid feature sets without systematically evaluating which feature subset is
+    most suitable for different machine learning algorithms. This leads to variability
+    in experimental design and limits the reproducibility and generalizability of
+    findings across different datasets and model architectures. As a result, it
+    becomes difficult to determine whether performance improvements are due to
+    the model itself or the feature representation used.
+    The second research gap is the lack of consistent and fair benchmarking across
+    machine learning models in DGA applications. Previous studies, including
+    Mirowski and LeCun (2012) and Ekojono et al. (2022), indicate that many works
+    evaluate only a limited number of classifiers or use different datasets,
+    preprocessing methods, and evaluation settings. This inconsistency makes
+    direct comparison between models unreliable and prevents the establishment
+    of a standardized performance benchmark. Consequently, there is currently no
+    unified experimental framework that clearly identifies which machine learning
+    algorithm performs best under controlled and consistent conditions for DGA-
+    based transformer fault classification.
+    The third gap relates to the limited integration of Explainable Artificial
+    Intelligence (XAI) techniques in transformer fault diagnosis studies. Although
+    methods such as SHAP have been introduced in recent research, their
+    application is often restricted to individual models or used only for post-hoc
+    explanation without deeper analysis. Most existing studies do not fully explore
+    how individual gas features contribute to classification decisions across different
+    machine learning algorithms. Therefore, a systematic and comparative
+    integration of XAI techniques into the DGA classification workflow is still lacking
+    in the literature.
+    In particular, no existing study has comprehensively combined three key
+    components: (i) systematic evaluation of multiple feature sets, (ii) cross-
+    algorithm benchmarking across a wide range of machine learning models
+    including Support Vector Machine, Decision Tree, Random Forest, k-Nearest
+
+
+
+    28
+    Neighbors, Logistic Regression, Gradient Boosting Machine, and XGBoost, and
+    (iii) SHAP-based interpretability analysis of the best-performing model to
+    examine feature-level contributions in DGA-based transformer fault diagnosis.
+    This lack of integration represents a significant methodological gap in current
+    research.
+    Therefore, the primary research gap identified in this study is the absence of a
+    unified and systematic framework that simultaneously performs feature set
+    optimization, consistent machine learning model comparison, and explainable
+    AI-based interpretation for transformer fault classification. Addressing this gap
+    is essential to improve both the predictive performance and interpretability of
+    DGA-based diagnostic systems.
+    This study addresses these gaps by evaluating optimal gas feature
+    representations for each classifier, comparing multiple machine learning
+    algorithms under a unified experimental setup, and applying SHAP to interpret
+    the best-performing model. These objectives directly correspond to the
+    research aims defined in Chapter 1 and provide the foundation for the
+    methodology presented in the next chapter.
+    Table 2.3. Performance of ML algorithms on transformer DGA fault data
+    (selected studies).
+    Algorithm
+    Reported Performance (Accuracy / F1 /
+    AUC)
+    Reference
+    SVM
+    Approximately 78–80% accuracy (linear SVM
+    baseline)
+    Ekojono et al.
+    (2022)
+    Decision Tree
+    Approximately 79–80% accuracy (baseline
+    model)
+    Ekojono et al.
+    (2022)
+    Random Forest (RF)
+    Approximately 85–90% accuracy (best
+    performing model in study)
+    Ekojono et al.
+    (2022)
+    k-Nearest Neighbor
+    (k-NN)
+    Approximately 85.7% accuracy
+    Ekojono et al.
+    (2022)
+    Logistic Regression
+    Typically lower performance (approximately
+    70–75% accuracy in related studies)
+    Not directly
+    reported
+    Gradient Boosting
+    Machine (GBM)
+    Not consistently reported across selected
+    studies
+    —
+    XGBoost
+    Macro-F1 ≈ 0.757; AUC ≥ 0.88 for severe
+    faults
+    Udeh et al.
+    (2026)
+
+
+
+    29
+    Notes: Performance values vary by dataset and preprocessing. The table highlights
+    that RF and XGBoost consistently rank at the top of reported metrics. A comprehensive
+    comparison on a shared dataset is needed, motivating our structured evaluation.
+
+
+\end{document}
