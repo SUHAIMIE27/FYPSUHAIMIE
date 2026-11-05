@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Highest-ranked feature for each class output.}
+\label{tab:ch4:classshap}
+\begin{tabular}{lp{0.63\linewidth}r}
+\toprule
+Output & Feature & Mean $|\mathrm{SHAP}|$ \\
+\midrule
+D1 & \texttt{H2\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}MUL\_\allowbreak{}\_\allowbreak{}C2H2\_\allowbreak{}share} & 0.015654 \\
+D2 & \texttt{C2H2\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}DIV\_\allowbreak{}\_\allowbreak{}Ratio\_\allowbreak{}CH4\_\allowbreak{}H2} & 0.015120 \\
+Normal & \texttt{CH4\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}DIV\_\allowbreak{}\_\allowbreak{}Total\_\allowbreak{}5Gas} & 0.036966 \\
+PD & \texttt{C2H6\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}PLUS\_\allowbreak{}\_\allowbreak{}C2H4\_\allowbreak{}share} & 0.005741 \\
+T1 & \texttt{C2H6\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}ABSDIFF\_\allowbreak{}\_\allowbreak{}C2H4\_\allowbreak{}share} & 0.009266 \\
+T2 & \texttt{C2H6\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}ABSDIFF\_\allowbreak{}\_\allowbreak{}C2H4\_\allowbreak{}share} & 0.010465 \\
+T3 & \texttt{C2H6\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}ABSDIFF\_\allowbreak{}\_\allowbreak{}C2H4\_\allowbreak{}share} & 0.036785 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\begin{minipage}{0.98\linewidth}\footnotesize Class-specific means are calculated across all held-out samples for the indicated class output, rather than only samples with that true class.\end{minipage}
+\end{table}

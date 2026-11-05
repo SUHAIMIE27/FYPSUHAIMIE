@@ -1,0 +1,21 @@
+Global_Rank,Feature,Feature_Family,Selected_Folds,Selection_Frequency,Mean_Abs_SHAP_All_OOF
+1,CH4_share__DIV__Total_5Gas,Safe ratio,10,1.0,0.0108645341680545
+2,C2H6_share__ABSDIFF__C2H4_share,Absolute difference,10,1.0,0.0107200203009247
+3,Total_5Gas__DIV__CH4_share,Safe ratio,9,0.9,0.0099952368160424
+4,C2H2_share__DIV__Ratio_CH4_H2,Safe ratio,10,1.0,0.0086975998862561
+5,H2_share__MUL__C2H2_share,Multiplication,10,1.0,0.0085516688571337
+6,C2H6_share__PLUS__C2H4_share,Addition,10,1.0,0.006925212498223
+7,C2H4_ppm__PLUS__C2H2_ppm,Addition,7,0.7,0.0063869835753794
+8,Ratio_C2H2_C2H4__PLUS__C2H4_share,Addition,10,1.0,0.0055701690870126
+9,CH4_ppm__ABSDIFF__Total_5Gas,Absolute difference,5,0.5,0.0053129005774522
+10,Ratio_C2H2_C2H4__MUL__C2H2_share,Multiplication,9,0.9,0.0045356820799931
+11,CH4_share__DIV__H2_ppm,Safe ratio,7,0.7,0.0041773469931927
+12,Ratio_CH4_H2__MINUS__Ratio_C2H2_C2H4,Directed subtraction,5,0.5,0.0040971842462018
+13,Ratio_C2H2_C2H4__MINUS__Ratio_CH4_H2,Directed subtraction,5,0.5,0.0040226902481482
+14,C2H2_share__DIV__CH4_share,Safe ratio,6,0.6,0.0033383246005389
+15,C2H2_ppm__DIV__Total_5Gas,Safe ratio,6,0.6,0.0032794671113069
+16,H2_ppm__MUL__C2H4_share,Multiplication,6,0.6,0.0032673430718567
+17,C2H4_share__MINUS__CH4_share,Directed subtraction,6,0.6,0.0032318345032396
+18,C2H2_ppm__DIV__Ratio_CH4_H2,Safe ratio,10,1.0,0.0031642424339188
+19,H2_share__DIV__H2_ppm,Safe ratio,4,0.4,0.0030755523055478
+20,H2_ppm__MUL__C2H4_ppm,Multiplication,3,0.3,0.0029426895842079

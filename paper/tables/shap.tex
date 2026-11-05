@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\caption{Leading global attribution magnitudes for the fold-specific FeatureWiz--Random Forest models, averaged across 1,962 held-out observations and seven outputs. Unselected variables contribute zero. $D$ denotes safe division, $s_g$ a gas share, $T$ the five-gas total and $r_{m/h}$ the supplied methane/hydrogen ratio. These are model attributions, not physical effects.}
+\label{tab:shap}
+\centering
+\begin{tabular}{lrr}
+\hline
+Feature & Selected folds & Mean $|\mathrm{SHAP}|$ \\
+\hline
+$D(s_{\mathrm{CH_4}},T)$ & 10 & 0.010865 \\
+$|s_{\mathrm{C_2H_6}}-s_{\mathrm{C_2H_4}}|$ & 10 & 0.010720 \\
+$D(T,s_{\mathrm{CH_4}})$ & 9 & 0.009995 \\
+$D(s_{\mathrm{C_2H_2}},r_{m/h})$ & 10 & 0.008698 \\
+$s_{\mathrm{H_2}}s_{\mathrm{C_2H_2}}$ & 10 & 0.008552 \\
+\hline
+\end{tabular}
+\end{table}

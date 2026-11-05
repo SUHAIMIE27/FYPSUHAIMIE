@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Ten highest global mean absolute SHAP contributions.}
+\label{tab:ch4:globalshap}
+\begin{tabular}{p{0.70\linewidth}rr}
+\toprule
+Feature & Folds & Mean $|\mathrm{SHAP}|$ \\
+\midrule
+\texttt{CH4\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}DIV\_\allowbreak{}\_\allowbreak{}Total\_\allowbreak{}5Gas} & 10 & 0.010865 \\
+\texttt{C2H6\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}ABSDIFF\_\allowbreak{}\_\allowbreak{}C2H4\_\allowbreak{}share} & 10 & 0.010720 \\
+\texttt{Total\_\allowbreak{}5Gas\_\allowbreak{}\_\allowbreak{}DIV\_\allowbreak{}\_\allowbreak{}CH4\_\allowbreak{}share} & 9 & 0.009995 \\
+\texttt{C2H2\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}DIV\_\allowbreak{}\_\allowbreak{}Ratio\_\allowbreak{}CH4\_\allowbreak{}H2} & 10 & 0.008698 \\
+\texttt{H2\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}MUL\_\allowbreak{}\_\allowbreak{}C2H2\_\allowbreak{}share} & 10 & 0.008552 \\
+\texttt{C2H6\_\allowbreak{}share\_\allowbreak{}\_\allowbreak{}PLUS\_\allowbreak{}\_\allowbreak{}C2H4\_\allowbreak{}share} & 10 & 0.006925 \\
+\texttt{C2H4\_\allowbreak{}ppm\_\allowbreak{}\_\allowbreak{}PLUS\_\allowbreak{}\_\allowbreak{}C2H2\_\allowbreak{}ppm} & 7 & 0.006387 \\
+\texttt{Ratio\_\allowbreak{}C2H2\_\allowbreak{}C2H4\_\allowbreak{}\_\allowbreak{}PLUS\_\allowbreak{}\_\allowbreak{}C2H4\_\allowbreak{}share} & 10 & 0.005570 \\
+\texttt{CH4\_\allowbreak{}ppm\_\allowbreak{}\_\allowbreak{}ABSDIFF\_\allowbreak{}\_\allowbreak{}Total\_\allowbreak{}5Gas} & 5 & 0.005313 \\
+\texttt{Ratio\_\allowbreak{}C2H2\_\allowbreak{}C2H4\_\allowbreak{}\_\allowbreak{}MUL\_\allowbreak{}\_\allowbreak{}C2H2\_\allowbreak{}share} & 9 & 0.004536 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\begin{minipage}{0.98\linewidth}\footnotesize Averages cover all held-out samples and all seven model outputs; features absent from a fold contribute zero. Feature names reproduce the saved output identifiers.\end{minipage}
+\end{table}

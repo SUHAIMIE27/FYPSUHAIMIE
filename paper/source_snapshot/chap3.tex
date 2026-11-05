@@ -1,0 +1,100 @@
+\chapter{Methodology}
+\label{chap:methodology}
+
+\section{Overview of the Methodology}
+
+This study evaluated feature representations and machine learning classifiers for transformer fault classification using dissolved gas analysis (DGA). The implemented workflow comprised inspection of a pre-cleaned labelled dataset, construction of progressively expanded feature sets, feature selection within training folds, classification, statistical comparison and SHAP-based interpretation. Chapter~\ref{chap:results} reports the corresponding saved experimental results.
+
+The methodology described here follows the Python scripts and retained outputs. It distinguishes the numerical transformations applied to each observation from procedures that learn from training data. In particular, the mathematical feature expansion used no fault labels, whereas supervised feature selection and classifier fitting were restricted to the appropriate training partitions. The study assessed performance within the available dataset; no independently collected external test set was used.
+
+\section{Dataset and Initial Inspection}
+
+The experiments loaded \texttt{DGA\_clean\_combined\_1962.csv}, which contains 1,962 observations, a sample identifier, five gas-concentration columns, three existing ratio columns and the target \texttt{Fault\_Class}. The measured gases were hydrogen (H$_2$), methane (CH$_4$), ethane (C$_2$H$_6$), ethylene (C$_2$H$_4$) and acetylene (C$_2$H$_2$), expressed in parts per million. Carbon monoxide and carbon dioxide were not available in this experimental input. The sample identifier was retained for tracing predictions and was excluded from the predictors.
+
+The target comprised Normal, PD, D1, D2, T1, T2 and T3. The inspection scripts checked the dataset dimensions, column types, missing entries, duplicate records, class distribution, zeros and infinite values. The supplied cleaned dataset had no missing entries. The retained modelling scripts begin with this cleaned file; they do not establish a reproducible history of how its original records were collected, labelled or cleaned. Consequently, removal of ambiguous labels, outlier filtering and population-based imputation are not claimed as implemented preprocessing steps.
+
+The observed class distribution was retained during the reported classifier evaluation. Stratification was used to maintain class representation in the folds. No SMOTE, hybrid resampling or synthetic class balancing was applied to the downstream comparisons. Class imbalance was considered through macro-averaged performance measures and per-class diagnostics, rather than by changing the sample distribution.
+
+\section{Feature Representations and Mathematical Expansion}
+
+Feature engineering constructs alternative representations from the available inputs. Such representations may include new combinations and transformations, while feature selection restricts the variables subsequently used by a predictor \parencite{Wilfling2023FeatureEngineering,Guyon2003FS}. In this study, the implemented representations were designated A1--A5.
+
+\subsection{Raw Gases and Existing Ratios: A1 and A2}
+
+A1 consisted of the five measured gas concentrations. A2 augmented A1 with the three ratio columns already present in the cleaned input: methane/hydrogen, acetylene/ethylene and ethylene/ethane. These eight predictors were read from the supplied file. Their inclusion does not imply that their upstream calculation or original zero-denominator treatment can be reconstructed from the modelling scripts alone.
+
+\subsection{Five-Gas Total and Relative Shares: A3}
+
+A3 retained the eight A2 predictors and added the sum of the five gas concentrations and the proportion contributed by each gas. For concentrations $g_1,\ldots,g_5$, the total and shares were constructed as
+\[
+T=\sum_{j=1}^{5}g_j,\qquad
+s_j=\begin{cases}g_j/T,&T\ne0,\\0,&T=0.\end{cases}
+\]
+The implementation replaced non-finite shares with zero. The resulting representation contained 14 predictors. Because carbon monoxide was absent, the total was named \texttt{Total\_5Gas}; it was not treated as standard total dissolved combustible gas.
+
+\subsection{Pairwise Algebraic Expansion: A4}
+
+For each unordered pair of distinct A3 variables $a$ and $b$, the expansion generated addition, subtraction in both directions, absolute difference, safe division in both directions and multiplication. All 14 original A3 variables were retained. Thus, 91 pairs and seven operations per pair produced $14+7\binom{14}{2}=651$ named candidates.
+
+Safe division was defined by
+\[
+D(a,b)=\begin{cases}a/b,&|b|>10^{-8},\\0,&|b|\le10^{-8}.\end{cases}
+\]
+Any remaining non-finite expanded values were replaced with zero. This rule is a numerical convention, so a zero returned by safe division is not necessarily a measured zero ratio. The expansion was applied independently to each observation and estimated no dataset-wide parameters. It could therefore be constructed before fold splitting without using held-out labels or learning transformation parameters from held-out observations.
+
+The candidates included algebraically related and redundant variables. Operations could also combine inputs with different units or scales. They were treated as numerical predictors, without assigning each composite an established physical interpretation.
+
+\section{Feature Selection Within Training Folds: A5}
+
+Feature selection aims to obtain a useful subset of predictors; it does not guarantee improved performance or identify every scientifically relevant variable \parencite{Guyon2003FS}. Two alternative A5 tracks selected from the same A4 candidates: FeatureWiz and MLJAR. There was no separate supervised global pre-filter fitted to the complete labelled dataset.
+
+\subsection{FeatureWiz Track}
+
+For each outer split, FeatureWiz was fitted to the training predictors and labels using \texttt{fit\_transform}. Its explicit configuration disabled additional feature engineering and target transformation. The fitted selector then transformed the held-out predictors. The variables recorded for that fold were used by each downstream classifier. Selection was repeated across the ten training partitions, rather than selecting one fixed subset using all observations before evaluation.
+
+\subsection{MLJAR Track}
+
+MLJAR was fitted only to the outer training partition, with an internal stratified 80:20 training--validation split, shuffling and random seed 42. Its objective was multiclass log loss. Random Forest, Extra Trees, Xgboost and LightGBM were available internally, and feature selection was enabled. Additional golden features, clustering features, ensembling, stacking and error-boosting stages were disabled. The configured time budget was 10,000 seconds per outer-fold AutoML call; this setting is not a measurement of actual runtime.
+
+The retained subset was derived from each fold's saved \texttt{drop\_features.json}: original A4 columns appearing in the drop list were excluded. Each of the five downstream classifiers was then fitted separately using the retained predictors. The reported MLJAR-track results therefore concern classification with MLJAR-selected variables, rather than the internal AutoML leaderboard scores. The internal holdout was confined to the outer training partition.
+
+\subsection{Selection Stability and Overlap}
+
+Selection frequency was the number of outer training folds in which a variable appeared. For two selected sets $A$ and $B$, overlap was measured using the Jaccard index,
+\[
+J(A,B)=\frac{|A\cap B|}{|A\cup B|}.
+\]
+Within-method stability used all 45 distinct pairs of the ten folds. Between-method comparisons used the corresponding outer fold, and across-fold unions and intersections were also recorded. These are comparisons of saved variable identifiers. They do not identify every algebraic equivalence, and fold-pair similarities are dependent because they share selections.
+
+\section{Cross-Validation and Classifier Training}
+
+The outer evaluation used \texttt{StratifiedKFold} with ten splits, shuffling and random state 42. Each observation belonged to one held-out fold. Feature selection, scaling and classifier fitting used training data for the respective split. For SVM-RBF, kNN and MLP, \texttt{StandardScaler} was fitted inside the classifier pipeline; tree classifiers used the selected numerical inputs without that scaling step. Cross-validation estimates performance for the specified procedure and dataset, with important distinctions between evaluation and model selection \parencite{Arlot2010CV}.
+
+Five classifiers were evaluated: Random Forest, support vector machine with a radial basis function kernel (SVM-RBF), Decision Tree, k-nearest neighbours (kNN) and multilayer perceptron (MLP). Random Forest used 300 trees and random state 42. Decision Tree also used random state 42. MLP used one hidden layer of 100 units, a maximum of 3,000 iterations and random state 42. The remaining estimator arguments followed the defaults of the experimental environments unless explicitly set in the scripts. The specified downstream configurations were evaluated using the outer folds.
+
+The same representation sequence and classifier types supported descriptive comparisons. The configuration with the highest saved mean macro-F1 was subsequently used for detailed Random Forest diagnostics and SHAP analysis. Because this choice used the cross-validation results, its reported score is not an independent confirmation on a locked external test set. The retained summaries also do not establish a training--test generalisation gap for all classifiers, since the original comparisons did not save training scores.
+
+\section{Performance Measures and Statistical Comparisons}
+
+Accuracy measured the proportion of correct predictions. Precision, recall and F1 were calculated for each class and macro-averaged across the seven classes, with undefined metric contributions set to zero. For class $c$, F1 was calculated from precision $P_c$ and recall $R_c$ as
+\[
+F_{1,c}=\frac{2P_cR_c}{P_c+R_c},\qquad
+F_{1,\mathrm{macro}}=\frac{1}{7}\sum_{c=1}^{7}F_{1,c},
+\]
+with zero used when $P_c+R_c=0$. Macro-averaging gave equal weight to each class. Fold-level measures were summarized using arithmetic means and sample standard deviations with denominator $10-1$. These standard deviations describe fold variability, rather than confidence intervals.
+
+For the selected Random Forest procedure, out-of-fold predictions were pooled to construct a confusion matrix and per-class classification report. Pooled macro-F1 and the mean of fold macro-F1 scores are different aggregations and were reported separately. The saved maximum class-probability estimates were used to choose diagnostic cases; no probability-calibration procedure was established by the outputs.
+
+The statistical script compared A4, FeatureWiz and MLJAR using paired macro-F1 scores from matching folds. It saved Wilcoxon signed-rank tests and paired t-tests. Holm correction covered 15 comparisons across five classifiers and three representation pairs, separately for each test family. Chapter~\ref{chap:results} reports the primary Wilcoxon comparisons and identifies the A4 MLP difference between the original summary and the later statistical rerun. Since folds share training observations, these tests were treated as exploratory evidence rather than definitive population-level inference or proof of equivalence.
+
+Supplementary rule-based comparisons used the implemented Duval Triangle 1, IEC 60599 and Rogers ratio procedures. Predictions were matched by sample identifier and evaluated on the cases resolved by each procedure. Duval and IEC used non-Normal reference cases, whereas Rogers included Normal and combined D1 and D2 into Discharge. The coverage denominators and label spaces therefore differed. Exact McNemar tests assessed paired correctness on the respective resolved subsets, with Holm correction across the three comparisons. Numerical agreement with these saved implementations does not establish independent standards-compliance validation.
+
+\section{SHAP-Based Interpretation and Verification Boundaries}
+
+SHapley Additive exPlanations (SHAP) provides feature-level attribution for individual model predictions \parencite{Lundberg2017SHAP}. The interpretation script reconstructed the ten outer folds and refitted a 300-tree Random Forest using each fold's saved FeatureWiz subset. It checked that the predicted labels matched the saved out-of-fold diagnostics before explaining the held-out predictors with Tree SHAP.
+
+Global importance was calculated by averaging absolute attribution over all 1,962 held-out observations and all seven model outputs, treating a variable as contributing zero in folds where it was not selected. Class-specific importance averaged the absolute attribution to one class output across all held-out observations, rather than restricting the calculation to observations with that reference class. Feature-family shares normalized sums of absolute attribution; they were not interpreted as proportions of explained variance or causal effects.
+
+Local explanations were saved for deliberately chosen correct, uncertain and high-probability incorrect predictions. Each class explanation retained only its 15 largest absolute contributions. These examples illustrated model behaviour and were not a representative sample from which error prevalence could be estimated.
+
+The original SHAP calculation disabled the additivity check. Complete attribution tensors, expected-value arrays and serialized FeatureWiz Random Forest objects were not retained. The retained summaries permit checks of aggregation, local-case metadata and reconstructed feature values, but do not support a complete replay of the fitted models or additive probability reconstruction. The input data also lacked equipment/source grouping sufficient to establish transformer-level independence. Reference-label validity and performance in an external transformer population remain outside the evidence established by these experiments.

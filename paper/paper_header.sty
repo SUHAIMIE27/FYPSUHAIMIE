@@ -1,0 +1,20 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{paper_header}[2026/11/05 Generic template header compatibility]
+\RequirePackage{etoolbox}
+% The supplied generic style has logowidth=0; its web title-page header
+% nevertheless paints an EPS logo at scale .65 and uses a tabular wider than
+% textwidth. Preserve the header font, running text, rule and page geometry
+% while expressing the generic (logo-free) header within the declared width.
+\makeatletter
+% End the centered author paragraph before the separate notice centerline.
+% Otherwise the primitive centerline is inserted into the author paragraph
+% and forces its final word into a zero-width overfull line.
+\patchcmd{\@maketitle}{\sf\@author\centerline}{\sf\@author\par\centerline}{}%
+  {\PackageError{paper_header}{Author compatibility patch failed}{Inspect the supplied class.}}
+\def\ps@titlepagestyle{%
+  \def\@oddfoot{}\def\@evenfoot{}%
+  \def\@oddhead{\vbox{%
+    \hbox to\textwidth{\scriptsize\sffamily\leftmark\hfil\thepage}%
+    \hrule height1pt width\firstpagerule}}%
+  \let\@evenhead\@oddhead}
+\makeatother

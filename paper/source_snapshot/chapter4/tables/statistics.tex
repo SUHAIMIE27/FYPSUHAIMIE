@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Saved paired Random Forest macro-F1 comparisons.}
+\label{tab:ch4:stats}
+\begin{tabular}{lrrr}
+\toprule
+Comparison & Mean difference & Raw $p$ & Holm $p$ \\
+\midrule
+A4 vs FeatureWiz & 0.002170 & 0.695312 & 1.0000 \\
+A4 vs MLJAR & -0.001477 & 0.769531 & 1.0000 \\
+FeatureWiz vs MLJAR & -0.003647 & 0.769531 & 1.0000 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\begin{minipage}{0.98\linewidth}\footnotesize Wilcoxon signed-rank tests use ten paired fold scores. Differences are second method minus first. Holm correction covers 15 comparisons across five classifiers; this table displays only the Random Forest subset; folds have overlapping training sets, which limits inferential strength.\end{minipage}
+\end{table}

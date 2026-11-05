@@ -1,0 +1,7 @@
+Comparison_Group,Comparison,Test,Metric_Tested,N,Effect,Effect_Definition,Raw_p,Holm_Adjusted_p,Significant_After_Holm
+Feature representation / selector,A4 vs FeatureWiz,Wilcoxon signed-rank,Fold-level Macro-F1,10,0.0021697174776766,Mean Macro-F1 difference (B - A),0.6953125,1.0,False
+Feature representation / selector,A4 vs MLJAR,Wilcoxon signed-rank,Fold-level Macro-F1,10,-0.0014769498898435,Mean Macro-F1 difference (B - A),0.76953125,1.0,False
+Feature representation / selector,FeatureWiz vs MLJAR,Wilcoxon signed-rank,Fold-level Macro-F1,10,-0.0036466673675202,Mean Macro-F1 difference (B - A),0.76953125,1.0,False
+Conventional method vs ML,Duval Triangle 1 vs FeatureWiz + Random Forest,Exact McNemar,Paired classification correctness,1164,0.2938144329896908,Accuracy difference (RF - conventional),4.189365198883778e-59,1.2568095596651334e-58,True
+Conventional method vs ML,IEC 60599 vs FeatureWiz + Random Forest,Exact McNemar,Paired classification correctness,668,0.312874251497006,Accuracy difference (RF - conventional),2.2147154178161227e-39,4.429430835632245e-39,True
+Conventional method vs ML,Rogers Ratio Method vs FeatureWiz + Random Forest,Exact McNemar,Paired classification correctness,615,0.1024390243902438,Accuracy difference (RF - conventional),6.375481651166933e-10,6.375481651166933e-10,True

@@ -1,0 +1,106 @@
+\chapter{Discussion and Conclusion}
+\label{chap:discussion}
+
+\section{Overview}
+
+This chapter discusses the findings of Chapter~\ref{chap:results} in relation to the three research objectives: evaluating machine learning classifiers, examining feature representations, and interpreting model predictions. The evaluation concerned 1,962 labelled observations, seven fault classes and five measured gases. Its conclusions apply to the implemented procedures under ten-fold stratified cross-validation. The discussion distinguishes observed results from possible interpretations and recommendations for further investigation.
+
+\section{Objective 1: Evaluation of Machine Learning Classifiers}
+\label{sec:ch5:classifiers}
+
+\subsection{Classification performance and its significance}
+
+The first objective was addressed through the comparison of Random Forest, SVM-RBF, Decision Tree, kNN and MLP across the six evaluated representations, including the two A5 selection tracks. Random Forest had the highest mean macro-F1 within every representation (Tables~\ref{tab:ch4:perf1}--\ref{tab:ch4:perf6}). FeatureWiz--Random Forest achieved the highest observed mean macro-F1, $0.7795\pm0.0264$, with mean accuracy $0.8568\pm0.0230$. The accompanying standard deviations describe variation across folds; they are not confidence intervals or estimates of performance in a new transformer population.
+
+This result identifies a useful configuration for the present dataset and justified its subsequent diagnostic analysis. It does not establish that Random Forest is universally superior to the other classifier families. In particular, the saved paired tests compare representations within classifiers, rather than providing a complete set of significance tests between different classifiers. The observed cross-classifier ranking therefore remains descriptive. The second hypothesis, that traditional classifiers show varying performance under the same dataset, is supported descriptively by the recorded comparisons; statistical superiority across all classifier pairs was not established.
+
+\textcite{Ekojono2022DGA} also reported strong Random Forest performance for most of their evaluated Duval-method implementations. Their six learners, generated datasets and diagnostic tasks differ from this study's seven-class evaluation. The agreement supports considering Random Forest in DGA comparisons, but it does not make the two studies a common numerical benchmark. Their task-specific finding and the present results both illustrate the importance of stating what a classifier was trained and evaluated to predict.
+
+Classifier behaviour depended on representation. MLP's best saved mean macro-F1 was 0.7422 with A3, whereas SVM-RBF benefited from FeatureWiz selection relative to A4. These observations suggest that representation and classifier should be evaluated together. They do not isolate the mechanism responsible for any performance difference: the study did not independently vary every hyperparameter, redundancy pattern or feature operation. The fixed downstream configurations also mean that the comparison concerns those implementations, rather than the best attainable performance of each algorithm family.
+
+\subsection{Class-specific weaknesses and diagnostic implications}
+
+The pooled out-of-fold predictions contained 1,681 correct classifications and 281 errors. Pooled macro-F1 was 0.779761, distinct from the mean fold macro-F1 of 0.7795 because the aggregation procedures differ. Table~\ref{tab:ch4:class} shows why the overall score alone is insufficient. Normal and T3 had F1 scores of 0.9582 and 0.9162, while T1 had F1 0.5641 and recall 0.5140. Only 55 of the 107 T1 records were correctly identified. Thus, the selected procedure's overall accuracy coexisted with a substantial weakness for one thermal category.
+
+The largest directional confusion was D2 predicted as D1, occurring in 56 records, compared with 36 errors in the reverse direction. These counts identify where further diagnostic investigation is needed. Overlapping gas profiles, uncertainty in reference labels and insufficient distinguishing information are possible explanations, but none was established as the cause by the retained results. Class imbalance also cannot be assigned as the sole explanation: the experiments did not include an intervention that isolated its effect. Macro-F1 and the confusion matrix make these limitations visible without changing the observed class distribution.
+
+The practical interpretation is that a prediction should not be treated as an independently verified diagnosis solely because aggregate accuracy is relatively high. The model's error pattern must be considered alongside the consequences of each fault category. Establishing an operational acceptance threshold would require application-specific evidence and expert assessment beyond the present experiments.
+
+\subsection{Relationship to conventional interpretation}
+
+On each matched resolved subset, the selected Random Forest had higher accuracy than the corresponding implemented conventional procedure. The saved exact McNemar comparisons remained significant after correction across the three tests (Section~\ref{sec:ch4:performance}). This supports a difference in paired correctness on those particular covered cases. It does not establish performance on cases for which the conventional procedure produced no diagnosis.
+
+Coverage and class definitions are essential to this interpretation. Duval Triangle 1 and IEC comparisons used non-Normal records, whereas Rogers included Normal and merged D1 and D2 into Discharge. Their accuracy values therefore cannot be ranked as if they concerned a common case set and taxonomy. Nor do the comparisons independently certify that the repository's rule implementations satisfy every requirement of the associated standards.
+
+\textcite{Suwarno2024MultiMethod} investigated integration of conventional interpretation methods using a scoring index and Random Forest. Their work provides a relevant example of combining diagnostic approaches rather than treating conventional and learned methods as mutually exclusive. The present study evaluated its own saved implementations; it did not test their multi-method framework or demonstrate that a learned classifier can replace the wider diagnostic context.
+
+\section{Objective 2: Influence of Feature Representations}
+\label{sec:ch5:representations}
+
+\subsection{Feature construction and classifier dependence}
+
+The second objective was addressed by progressing from five raw gas concentrations to eight predictors with existing ratios, 14 predictors with a five-gas total and shares, 651 algebraic candidates, and training-fold selection. For Random Forest, mean macro-F1 increased from 0.7171 with A1 to 0.7673 with A2, 0.7730 with A3 and 0.7773 with A4. The largest descriptive improvement followed the addition of the existing ratios. However, no saved paired significance test was established for the A1--A3 progression, so these differences should not be described as statistically confirmed improvements.
+
+More candidates did not consistently improve performance. SVM-RBF, Decision Tree, kNN and MLP all had lower saved mean macro-F1 with A4 than with A3. Algebraic expansion changes the numerical representation of existing information; it adds no independent gas measurements. Redundant or differently scaled transformations may affect how classifiers use that information, but the present comparisons do not establish which particular property caused the decreases. This distinction is consistent with the broader feature-selection problem described by \textcite{Guyon2003FS}: useful selection must be assessed in relation to prediction and the intended interpretation, rather than assuming that additional variables necessarily improve either.
+
+The first hypothesis, that different feature sets significantly influence classification performance, receives qualified support. The saved SVM-RBF comparison between A4 and FeatureWiz showed a mean macro-F1 increase of 0.095594, with Holm-adjusted Wilcoxon $p=0.029297$. In contrast, all three displayed Random Forest comparisons among A4, FeatureWiz and MLJAR had adjusted $p=1.0000$. The evidence therefore supports a representation effect for the specified SVM comparison, not a universal improvement across classifiers. These tests remain exploratory because the outer training partitions overlap.
+
+\subsection{Selection size, stability and predictive performance}
+
+FeatureWiz selected a mean of 96.1 variables from 651 candidates, a mean reduction of 85.24\%, while retaining similar observed Random Forest performance to A4. MLJAR selected a mean of 166.4 variables, a reduction of 74.44\%. These are average fold-specific subset sizes, not fixed deployable feature lists. Neither the smaller subset nor the similar scores establish reduced runtime or memory usage, because those resource outcomes were not measured.
+
+FeatureWiz subset sizes ranged from 92 to 104, compared with 16 to 264 for MLJAR. Mean within-method Jaccard similarity was 0.3946 for FeatureWiz and 0.2123 for MLJAR. These observations describe greater consistency of selected identifiers for FeatureWiz under this protocol; no separate significance test of stability was performed. Differences in selector design, internal validation or alternative redundant features are possible influences, but the saved outputs do not isolate their effects.
+
+The mean matching-fold Jaccard similarity between selectors was only 0.1633, despite their similar Random Forest scores. Five variables appeared in both methods' selections in every fold (Section~\ref{sec:ch4:overlap}). Repeated selection makes them useful candidates for further investigation, but does not demonstrate that they are uniquely necessary or independently physically meaningful. Because related algebraic expressions can carry overlapping information, low identifier agreement is compatible with similar predictions. This is an interpretation of the observed pattern, not proof that every differing selected variable is interchangeable.
+
+The most defensible conclusion is that selection substantially reduced input dimensionality without establishing a significant Random Forest performance gain. FeatureWiz provided the smallest average representation among the two selection tracks and the highest recorded mean macro-F1, making it a reasonable focus for interpretation within this study. Failure to find a significant difference does not demonstrate equivalence or justify a claim of general selector superiority.
+
+\section{Objective 3: Interpretation of Model Predictions}
+\label{sec:ch5:interpretation}
+
+The third objective was addressed using global, class-output and local SHAP summaries for the fold-specific FeatureWiz--Random Forest procedure. SHAP provides feature-level attribution to model predictions within an additive explanation framework \parencite{Lundberg2017SHAP}. Its use here concerns fitted predictive behaviour; attribution is not an independent observation of a physical fault process.
+
+The leading global variable was the safe ratio of methane share to the five-gas total, followed by the absolute difference between ethane and ethylene shares. Safe-ratio constructions accounted for 39.49\% of summed absolute attribution. This allocation describes the selected models' use of engineered gas relationships. It is not explained variance, a measure of chemical importance or evidence that raw gas measurements have become irrelevant. The derived variables still depend on those measurements, and the family totals depend on which variables were selected and how information was distributed among related predictors.
+
+Class-output summaries showed shared leading representations for D1 and D2 and a common leading ethane--ethylene share contrast for the thermal outputs. Their use is consistent with overlapping predictive representations, but cannot explain every confusion or establish a causal mechanism. Global absolute importance also does not reveal the direction of a contribution for a particular observation; the signed local cases provide a different level of evidence.
+
+The local examples expose a limitation that aggregate scores do not convey. Sample 366 had reference class T1 but was predicted PD with maximum probability 1.0000. Sample 6 had reference class D2 but was predicted D1 with probability 0.9933. These cases show that a large model probability can accompany an incorrect label. They do not estimate the prevalence of such errors, because the cases were deliberately selected, and no probability-calibration assessment was established.
+
+The third hypothesis is supported within the scope of model attribution: SHAP identified influential gas-derived predictors in the retained explanations. It is not supported as a claim that SHAP verifies physical mechanisms or operational reliability. The saved local explanations contain only the 15 largest absolute contributions for each selected output, and complete tensors, baselines and fitted model objects were unavailable. Consequently, the summaries support limited interpretation and aggregation checks, not a complete independent reconstruction of every prediction from its baseline and all contributions.
+
+\section{Contributions of the Study}
+
+The study contributes a specified comparison of five classifier types across progressively constructed DGA representations and two training-fold selection tracks. The common dataset and documented outer-fold procedure permit comparison within the experiment, while avoiding direct rankings against publications with different tasks. This contribution is methodological and empirical; it does not claim a new classification algorithm or an exhaustive optimum over all possible configurations.
+
+A second contribution is the joint reporting of predictive performance and selection behaviour. Subset counts, stability and between-selector overlap reveal distinctions that are concealed by a single accuracy score. In particular, similar observed Random Forest performance accompanied quite different selected representations. This supports examining dimensionality and stability alongside predictive scores when evaluating a feature-selection procedure.
+
+A third contribution is the integration of held-out prediction diagnostics with global and local attribution summaries. The analysis identifies weaker classes and confident errors while stating the limits of the explanation artifacts. This connects performance evaluation to interpretation without treating plausible gas-related explanations as confirmation of physical causality.
+
+\section{Limitations}
+\label{sec:ch5:limitations}
+
+The strongest limitation concerns the data and the population to which conclusions can be applied. The experiments begin with a cleaned labelled file; original collection, label verification, cleaning history and existing-ratio conventions are not fully reconstructable. Equipment and source identifiers are insufficient to establish transformer-level independence. Ten-fold stratification maintains class representation but does not establish independence between equipment or validate performance on another population. CO and CO$_2$, operating history and equipment metadata were unavailable, restricting the information assessed.
+
+Evaluation and configuration selection used the same cross-validation results. The highest observed score is therefore not an independent confirmation of a model chosen in advance. As discussed more generally by \textcite{Arlot2010CV}, risk estimation and model selection have distinct purposes. The present results require an external or otherwise separately reserved evaluation before they can establish generalisation of a selected procedure. Overlapping training folds also limit the interpretation of the exploratory paired tests; non-significance does not demonstrate equal performance.
+
+Computational evidence is incomplete for retrospective replay. Not every A1--A4 non-Random-Forest comparison retains all fold scores or sample-level predictions. The original A4 MLP summary and later statistical rerun differ, and their cause cannot be determined from the retained records. Chapter~\ref{chap:results} keeps those records distinct. Full SHAP tensors, expected-value baselines and serialized selected Random Forest models were not retained, and the original additivity check was disabled. These gaps limit reconstruction rather than authorising an explanation for the discrepancy.
+
+The model comparison used specified downstream configurations, a single outer splitting seed and the available feature construction. It does not establish optimal hyperparameters, robustness across repeated partitions, calibrated probabilities, runtime, memory requirements or deployment performance. Conventional-method comparisons concern different resolved subsets and one collapsed label taxonomy. Their significant paired-correctness results do not resolve those coverage and implementation limitations.
+
+\section{Recommendations for Future Research}
+
+The first priority is to establish traceable data provenance and an independently evaluated population. Future work should retain equipment/source identifiers, document label assignment and cleaning decisions, and reserve external or equipment-grouped evaluation data before selecting a final procedure. Temporal evaluation would also be appropriate if dated measurements become available. These additions would address generalisation questions that random stratification of the present records cannot answer.
+
+The second priority is to investigate T1 detection and D1/D2 confusion using verified reference diagnoses and case-level gas information. Additional measurements or operating context should be considered where available, rather than assuming that further algebraic expansion alone will resolve the errors. Any resampling, class weighting or representation changes should be fitted within training partitions and compared using class-specific outcomes as well as macro-F1. These are proposed experiments, not procedures already validated by this study.
+
+Future selection studies should examine repeated or grouped partitions, alternative training-only tuning strategies, and stability at both variable and feature-family levels. Comparing physically motivated representations with redundant algebraic candidates could help separate predictive usefulness from ease of interpretation. Runtime and memory measurements are needed before claiming computational savings, and a final selected subset would require its own evaluation rather than being inferred from the mean fold count.
+
+For interpretability, future experiments should retain fitted models, exact environments, fold assignments, complete attribution arrays and expected values. Additivity and reconstruction checks should be enabled and documented for the explained output scale. Calibration should be assessed separately, and a broader sample of incorrect predictions should be reviewed with domain experts. Such work could test explanation consistency and decision usefulness without assuming that agreement with expectations establishes causality.
+
+Finally, comparisons with conventional diagnoses should validate the implemented rule versions against authoritative specifications, state applicability and unresolved outputs explicitly, and use matched taxonomies and cohorts wherever possible. Any operational study should assess how model outputs complement existing diagnostic practice, including cases that require further measurement or expert review.
+
+\section{Conclusion}
+
+This study evaluated DGA-based transformer fault classification using five measured gases, progressively constructed representations and training-fold feature selection. Random Forest had the highest observed mean macro-F1 within every representation, and FeatureWiz--Random Forest achieved mean accuracy 0.8568 and mean macro-F1 0.7795 with a mean of 96.1 selected variables from 651 candidates. Its small advantage over A4 and MLJAR-selected Random Forest was not statistically significant after Holm correction. The supported benefit was substantial dimensionality reduction with similar observed predictive performance, rather than demonstrated Random Forest superiority from selection.
+
+Feature effects differed across classifiers, and overall accuracy concealed weaker T1 identification and discharge-class confusion. SHAP summaries identified engineered predictors used by the selected models and exposed confident errors, while remaining descriptions of model behaviour. The objectives were therefore addressed within the available dataset and retained evidence. Independent validation, traceable provenance and more complete computational records remain necessary before drawing conclusions about reliability in a new transformer population or practical deployment.

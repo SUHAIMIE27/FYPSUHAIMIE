@@ -1,0 +1,19 @@
+﻿\section{Feature Selection Using Featurewiz}
+\label{sec:ch4:featurewiz}
+
+FeatureWiz was applied separately to the training partition of each of ten stratified outer folds. Its internal feature engineering was disabled because A4 had already been constructed. The fitted selector transformed the corresponding held-out partition, after which each classifier was trained on the selected training variables. Consequently, the saved evaluation measures the complete fold-specific selection and classification procedure rather than a single subset selected using the full labelled dataset.
+
+FeatureWiz retained 98, 92, 96, 96, 92, 100, 96, 95, 104 and 92 variables in outer folds 1--10. Its mean subset size was $96.1\pm3.84$ variables, with a range of 92--104. Relative to the 651 candidates, the mean reduction was 85.24\%. The reduction describes average subset size; 96.1 is not an integer-sized final feature list.
+
+\input{chapter4/tables/stability}
+
+The union of the FeatureWiz selections contained 228 distinct variables, while 16 were selected in every fold. A further stability threshold of selection in at least eight folds identified 32 variables. Table~\ref{tab:ch4:stability} distinguishes this across-fold variability from variability in subset size. Although the number retained was fairly consistent, the mean pairwise Jaccard similarity was 0.3946. Similar counts therefore did not imply identical selected variables.
+
+With Random Forest, the FeatureWiz representation achieved mean accuracy $0.8568\pm0.0230$ and macro-F1 $0.7795\pm0.0264$. This was the highest mean macro-F1 in the consolidated performance table. Its advantage over the unselected A4 Random Forest was small, however, and the saved paired test did not establish a statistically significant improvement. The principal supported result is a substantial reduction in the number of input variables while retaining similar observed Random Forest performance.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{chapter4/figures/feature_counts.pdf}
+\caption{Selected-feature counts in each outer fold, reconstructed from the saved fold-specific feature lists.}
+\label{fig:ch4:counts}
+\end{figure}

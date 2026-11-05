@@ -1,0 +1,38 @@
+\documentclass[journal,twoside,web]{ieeecolor}
+\usepackage{generic}
+\usepackage{paper_header}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\makeatletter
+\AtBeginDocument{%
+\typeout{PROBE paperwidth=\the\paperwidth; paperheight=\the\paperheight}%
+\typeout{PROBE textwidth=\the\textwidth; textheight=\the\textheight; columnwidth=\the\columnwidth; columnsep=\the\columnsep}%
+\typeout{PROBE oddsidemargin=\the\oddsidemargin; evensidemargin=\the\evensidemargin; topmargin=\the\topmargin; headheight=\the\headheight; headsep=\the\headsep; footskip=\the\footskip}%
+\typeout{PROBE body font=\f@family; size=\f@size; leading=\the\baselineskip; parindent=\the\parindent; parskip=\the\parskip}%
+{\@IEEEabskeysecsize\typeout{PROBE abstract size=\f@size; leading=\the\baselineskip}}%
+{\footnotesize\typeout{PROBE footnotesize=\f@size; leading=\the\baselineskip}}%
+\typeout{PROBE floatsep=\the\floatsep; textfloatsep=\the\textfloatsep; intextsep=\the\intextsep; abovecaptionskip=\the\abovecaptionskip; belowcaptionskip=\the\belowcaptionskip}%
+}
+\makeatother
+\markboth{IEEE TRANSACTIONS AND JOURNALS TEMPLATE}{Template capacity probe}
+\title{Template Geometry and Capacity Probe}
+\author{Template Analyst}
+\newcommand{\probeparagraph}{Dissolved gas analysis supports the interpretation of transformer insulation condition. A reproducible evaluation separates training records from test records and fits each processing step using training data alone. Feature construction can combine measured gas concentrations with ratios and interactions. Classification performance should be reported together with the validation design, class distribution, and uncertainty available in the source records. A comparison of alternative feature sets can distinguish predictive gains from the effects of increasing model complexity. Interpretations of model output require care because a feature contribution explains a fitted prediction rather than establishing a physical cause. The journal paper should retain the central methodological choices, the principal numerical results, and the limitations that govern their interpretation. Figures and tables provide complementary evidence when their labels and captions remain readable at the final print size. This paragraph is synthetic typesetting material for measuring the template capacity and is not evidence or content for the manuscript.\par}
+\begin{document}
+\maketitle
+\begin{abstract}
+This document measures the supplied journal template without changing its layout. The class and supporting style are copied unchanged. Synthetic text provides a repeatable estimate of the number of prose words that fit on a page. This capacity estimate is only a planning aid because equations, references, figures, tables, and section headings consume space differently. The probe records the page dimensions, column dimensions, margins, font sizes, paragraph settings, and float spacing directly in the compiler log. It also exercises a figure caption and a table caption with the class defaults. The manuscript will use these same defaults and will meet its page limit by selecting content and shortening prose. No synthetic paragraph from this probe belongs in the journal paper, and no scientific result should be inferred from this document. The actual paper requires separate source tracing, citation checking, and review of the final rendered pages before its format can be accepted.
+\end{abstract}
+\begin{IEEEkeywords}Capacity, layout, template.\end{IEEEkeywords}
+\section{Probe}
+\probeparagraph\probeparagraph
+\begin{figure}[t]\centering\rule{0.7\columnwidth}{15mm}\caption{Probe figure caption using the supplied class.}\end{figure}
+\begin{table}[t]\caption{Probe table caption}\centering\begin{tabular}{lc}\hline Element & Value \\\hline Probe & 1 \\\hline\end{tabular}\end{table}
+\probeparagraph\probeparagraph
+\clearpage
+\newcount\probecount\probecount=0
+\loop\ifnum\probecount<24\probeparagraph\advance\probecount by1\repeat
+\end{document}

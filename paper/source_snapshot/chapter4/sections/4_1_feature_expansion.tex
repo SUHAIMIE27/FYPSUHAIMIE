@@ -1,0 +1,43 @@
+﻿\section{Feature Expansion Results}
+\label{sec:ch4:expansion}
+
+% Sources: outputs/fault_class_distribution.csv; data/DGA_clean_combined_1962.csv.
+The cleaned DGA dataset contained 1,962 labelled observations across seven classes: Normal, partial discharge (PD), discharge classes D1 and D2, and thermal classes T1, T2 and T3. Their respective counts were 707, 111, 273, 221, 107, 108 and 435. Normal was the largest class, and T1 was the smallest.
+
+% Sources: outputs/A4_feature_names.csv; outputs/A3_physical_feature_definitions.csv.
+Table~\ref{tab:ch4:expansion} summarizes the feature counts for representations A1--A4 and the operations contributing to the expanded set. A1 contained the five measured gas concentrations, H$_2$, CH$_4$, C$_2$H$_6$, C$_2$H$_4$ and C$_2$H$_2$. A2 contained these concentrations and three existing gas ratios, giving eight predictors. A3 added \texttt{Total\_5Gas} and five gas shares, giving 14 predictors. Each share was the corresponding gas concentration divided by \texttt{Total\_5Gas}, the sum of the five available gas concentrations. CO and CO$_2$ were absent from the dataset; \texttt{Total\_5Gas} therefore refers specifically to the available five-gas sum.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Feature representations and the construction of the expanded candidate set.}
+\label{tab:ch4:expansion}
+\begin{tabular}{lr}
+\toprule
+Representation or operation & Number of features \\
+\midrule
+A1: raw gas concentrations & 5 \\
+A2: raw concentrations and existing ratios & 8 \\
+A3: A2, five-gas total and five shares & 14 \\
+\midrule
+A4 retained A3 variables & 14 \\
+Pairwise addition & 91 \\
+Directed subtraction, both orders & 182 \\
+Absolute difference & 91 \\
+Safe division, both orders & 182 \\
+Pairwise multiplication & 91 \\
+\midrule
+A4 total & 651 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Feature-family counts verified from outputs/A4_feature_names.csv.
+The saved A4 feature-name list contained 651 predictors, including all 14 A3 variables. As shown in Table~\ref{tab:ch4:expansion}, the expansion contributed 91 additions, 182 directed subtractions, 91 absolute differences, 182 safe divisions and 91 multiplications. The counts correspond to 91 unordered pairs of A3 variables, with both orders retained for subtraction and division.
+
+% Sources: outputs/A1_raw_gas_baseline_results.csv;
+% outputs/A2_raw_plus_ratios_results.csv; outputs/A3_physical_features_results.csv;
+% outputs/A4_expanded_features_results.csv. Values rounded to four decimal places,
+% matching Tables tab:ch4:perf1--tab:ch4:perf4; variability is fold SD.
+Random Forest mean macro-F1 increased across the representations: $0.7171\pm0.0178$ for A1, $0.7673\pm0.0261$ for A2, $0.7730\pm0.0301$ for A3 and $0.7773\pm0.0279$ for A4, where each value is the mean $\pm$ fold standard deviation. Tables~\ref{tab:ch4:perf1}--\ref{tab:ch4:perf4} report the corresponding accuracy and macro-F1 results for all evaluated classifiers. The largest increase in Random Forest mean macro-F1 occurred between A1 and A2; the increases between A2 and A3 and between A3 and A4 were smaller.
+
+The A3-to-A4 pattern differed across classifiers. SVM-RBF mean macro-F1 decreased from $0.6300\pm0.0278$ to $0.5690\pm0.0523$, while MLP decreased from $0.7422\pm0.0320$ to $0.7259\pm0.0218$. Tables~\ref{tab:ch4:perf3} and~\ref{tab:ch4:perf4} also show lower mean macro-F1 for Decision Tree and kNN with A4 than with A3. These are descriptive comparisons of the saved cross-validation summaries. The complete classification results are reported in Section~\ref{sec:ch4:performance}.

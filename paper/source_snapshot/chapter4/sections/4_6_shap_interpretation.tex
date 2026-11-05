@@ -1,0 +1,63 @@
+\section{SHAP-Based Model Interpretation}
+\label{sec:ch4:shap}
+
+The saved SHAP analysis concerns the FeatureWiz--Random Forest procedure. The interpretation script reconstructed the ten stratified folds, refitted a 300-tree Random Forest using each fold's saved selected variables, and checked its predicted labels against the saved out-of-fold predictions. Tree SHAP was then calculated for the held-out observations. The explanations therefore concern fold-specific refitted models and held-out inputs, rather than one full-dataset fitted model.
+
+The global mean absolute SHAP importance was aggregated across all 1,962 held-out observations and seven class outputs. A feature absent from a fold's selected subset contributed zero in that fold. This ranking therefore reflects both selection frequency and attribution magnitude. The class-specific summaries instead average the contribution to one specified class output across all held-out observations; they are not restricted to observations whose reference label belongs to that class.
+
+\subsection{Global importance and feature families}
+
+\input{chapter4/tables/global_shap}
+
+The highest-ranked global feature was the safe ratio of methane share to the five-gas total, with mean absolute SHAP 0.010865. The absolute difference between ethane and ethylene shares followed at 0.010720. Both were selected in all ten folds. The inverse construction, five-gas total divided by methane share, ranked third at 0.009995 and was selected in nine folds. These results indicate repeated use of transformed gas relationships in the fitted predictions; they do not establish independent physical effects for the composite variables.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{../outputs/SHAP_FeatureWiz_RF/global_shap_top30.png}
+\caption{Original saved global SHAP ranking for the 30 highest-ranked variables. Bars show mean absolute attribution over held-out observations and class outputs, with zero contribution in folds where a variable was not selected.}
+\label{fig:ch4:globalshap}
+\end{figure}
+
+\input{chapter4/tables/shap_family}
+
+Safe-ratio features supplied 39.49\% of the summed absolute attribution, followed by multiplication at 18.85\%, directed subtraction at 16.54\%, addition at 12.85\% and absolute difference at 11.15\%. Base gas shares supplied the remaining 1.11\%. Raw concentrations, traditional ratios and the five-gas total had zero direct family attribution in these selected models, but their information remained embedded in the derived variables. Zero direct attribution therefore does not imply that the underlying gas measurements were irrelevant.
+
+Family shares summarize attribution allocation, not explained variance or causal contribution. The families contain different numbers of candidate variables, and correlated or algebraically related predictors can share predictive information. Similarly, a global absolute magnitude does not reveal whether a high feature value increases or decreases the probability of a given class. Directional interpretation requires a signed local explanation or another appropriate saved analysis.
+
+\subsection{Class-output patterns}
+
+\input{chapter4/tables/class_shap}
+
+The leading D1 output feature was the product of hydrogen share and acetylene share, whereas the leading D2 output feature was the safe ratio of acetylene share to the methane/hydrogen ratio. These same two variables occupied the first two positions in opposite order for D1 and D2. Their shared use is consistent with overlapping predictive representations for the two discharge outputs, although it does not explain every D1/D2 error.
+
+The absolute difference between ethane and ethylene shares ranked first for the T1, T2 and T3 outputs, with respective mean absolute attributions of 0.009266, 0.010465 and 0.036785. For Normal, methane share divided by the five-gas total ranked first at 0.036966; for PD, the sum of ethane and ethylene shares ranked first at 0.005741. These quantities summarize sensitivity of each output across the whole held-out dataset and should not be read as class-conditional means of measured gas values.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{../outputs/SHAP_FeatureWiz_RF/class_specific_shap_heatmap_top20.png}
+\caption{Original saved class-output SHAP heatmap for the globally highest-ranked 20 variables. The displayed variables were selected using global rank, rather than independently selecting 20 variables for each class.}
+\label{fig:ch4:classshap}
+\end{figure}
+
+\subsection{Local explanations of selected predictions}
+
+\input{chapter4/tables/local_cases}
+
+Four deliberately selected diagnostic cases illustrate correct classification, uncertain prediction and high-probability errors. They are case studies rather than a representative sample of model behaviour. Sample 1962 was correctly classified as Normal with maximum predicted probability 1.0000. Its two largest saved local contributions to the Normal output were the absolute difference between methane concentration and the five-gas total ($+0.072243$), and the total divided by methane share ($+0.065378$).
+
+Sample 17, whose reference label was T2, was predicted as PD with maximum probability 0.2267; its T2 probability was 0.1600. The low maximum probability indicated a dispersed model prediction. The largest saved PD contribution was the sum of hydrogen and methane shares ($+0.017170$). Sample 366, a T1 case predicted as PD, instead had maximum probability 1.0000 and true-class probability zero. Its largest saved PD contribution was hydrogen share minus methane share ($+0.047860$). This example demonstrates that a high predicted probability can accompany an error; the outputs do not establish probability calibration.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{../outputs/SHAP_FeatureWiz_RF/local_Wrong_High_Confidence_sample_366_class_PD.png}
+\caption{Original local SHAP explanation of the PD output for sample 366, whose reference class is T1. The plot displays the 15 saved largest absolute contributions, not a complete additive reconstruction.}
+\label{fig:ch4:localwrong}
+\end{figure}
+
+Sample 6, whose reference class was D2, was classified as D1 with maximum probability 0.9933 and D2 probability 0.0067. The largest saved D1 contribution was the methane/hydrogen ratio minus the acetylene/ethylene ratio ($+0.051474$), followed by the acetylene/ethylene ratio plus ethylene share ($+0.039502$). This local example complements the aggregate D2-to-D1 error count, but cannot establish that these features cause the broader confusion pattern.
+
+\subsection{Interpretation boundaries}
+
+The saved local tables retain only the 15 largest absolute contributions for each selected class explanation. Full SHAP arrays, expected-value baselines and serialized FeatureWiz Random Forest models were not found, and the original computation explicitly disabled the additivity check. The audit verified the saved rankings, family aggregation, local metadata and reconstructed feature values, but could not retrospectively verify every SHAP value against a stored fitted model or reconstruct baseline plus all contributions. Consequently, local interpretation is restricted to the saved contributions, rather than a complete reconstruction of model probabilities.
+
+The saved results show that engineered gas relationships dominate the selected models' attribution summaries. They also expose class-specific weaknesses and confident errors that overall accuracy alone would conceal. These conclusions are confined to the implemented procedures and recorded dataset; equipment-level independence, label validity and generalisation to external transformer populations remain unverified by the available outputs.
