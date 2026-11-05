@@ -30,5 +30,37 @@
         "fail": 0
       }
     }
+  },
+  {
+    "iteration": 2,
+    "pages": 7,
+    "all_pass": true,
+    "quality_score": 8.6,
+    "counts": {
+      "FORMAT": {
+        "pass": 10,
+        "fail": 0
+      },
+      "FIDELITY": {
+        "pass": 7,
+        "fail": 0
+      },
+      "CITATIONS": {
+        "pass": 5,
+        "fail": 0
+      },
+      "RESULTS_DISCUSSION": {
+        "pass": 5,
+        "fail": 0
+      },
+      "VISUALS": {
+        "pass": 36,
+        "fail": 0
+      },
+      "QUALITY": {
+        "pass": 5,
+        "fail": 0
+      }
+    }
   }
 ]

@@ -1,0 +1,117 @@
+﻿{
+    "iteration":  2,
+    "role":  "MONITOR: fidelity, results/discussion and overall editorial quality",
+    "reviewer":  "inventory_architect",
+    "manuscript_edited_during_review":  false,
+    "reviewed_artifacts":  [
+                               "main.tex",
+                               "section_abstract.tex",
+                               "section_introduction.tex",
+                               "section_methods.tex",
+                               "section_results.tex",
+                               "section_discussion.tex",
+                               "section_conclusion.tex",
+                               "tables/*.tex",
+                               "claims.md",
+                               "claims_used.md",
+                               "audit/monitor_iter2_pdf_text.txt",
+                               "audit/checks_iter2.json",
+                               "audit/pdfinfo_iter2.txt",
+                               "template_spec.md",
+                               "git diff 303452e -- paper/section_*.tex"
+                           ],
+    "FIDELITY":  {
+                     "numeric_claim_traceability":  {
+                                                        "status":  "pass",
+                                                        "evidence":  "Fresh iteration2 audit reports all decimal claims trace, no untraced decimals, and unchanged writing hashes. Independent command comparison with commit303452e confirms every numeric-token sequence and every citation-token sequence is unchanged in all six manuscript section files. Rechecked pooled versus mean-fold metrics, class counts, selected counts, tests, coverage and attribution against claims C01-C34 and source tables."
+                                                    },
+                     "aggregation_units_and_test_identity":  {
+                                                                 "status":  "pass",
+                                                                 "evidence":  "Methods identifies ppm, dimensionless shares/metrics, sample fold SD and pooled versus mean-fold metrics. Results retains 0.7795 fold mean versus 0.779761 pooled macro-F1. Wilcoxon family is 15 comparisons; exact McNemar family is three comparisons on resolved subsets."
+                                                             },
+                     "methods_match_active_source":  {
+                                                         "status":  "pass",
+                                                         "evidence":  "Methods agrees with writing/chap3.tex on five gases, existing ratios, A1-A5 definitions, 651 candidates, safe-division threshold, training-only selection/scaling, 10-fold seed42 evaluation, fixed classifier settings, MLJAR internal split and bounded held-out attribution. No SMOTE, locked external test cohort, measured runtime or downstream tuning is invented."
+                                                     },
+                     "no_unsupported_empirical_or_causal_claims":  {
+                                                                       "status":  "pass",
+                                                                       "evidence":  "RF selection benefit is dimensionality reduction with descriptive performance similarity, not significant superiority or equivalence. Discussion labels mechanisms as possible explanations, limits conventional comparisons by cohort/taxonomy, and denies causal/calibration/generalisation conclusions. The original/rerun A4 MLP difference is disclosed without an invented cause."
+                                                                   },
+                     "source_preservation":  {
+                                                 "status":  "pass",
+                                                 "evidence":  "audit/checks_iter1.json reports writing_unchanged=true and changed_writing=[]; active-source scope excludes unused legacy chapters/placeholders."
+                                             }
+                 },
+    "RESULTS_DISCUSSION":  {
+                               "findings_ordered_by_contribution":  {
+                                                                        "status":  "pass",
+                                                                        "evidence":  "Results orders classification/representation findings, selection/stability/overlap, held-out errors, resolved conventional comparisons and attribution. This differs from the thesis expansion-first chapter order and follows the paper contributions."
+                                                                    },
+                               "evidence_first_objective_results":  {
+                                                                        "status":  "pass",
+                                                                        "evidence":  "Results paragraphs lead with observed ranking, change, count, non-rejection, discrepancy or attribution, followed by exact evidence and relevant objects. No physical mechanism or practical deployment effect is inferred in Results."
+                                                                    },
+                               "discussion_interprets_and_compares_prior_work":  {
+                                                                                     "status":  "pass",
+                                                                                     "evidence":  "Discussion relates selection to Guyon/Elisseeff, contrasts scope with Mirowski/LeCun and Dladla/Thango, situates conventional context with Ali et al., and bounds interpretation with SHAP/TreeSHAP and CV sources. No unsupported cross-study numeric ranking is asserted. Final source support is separately owned by the citation verifier."
+                                                                                 },
+                               "limitations_no_overclaiming":  {
+                                                                   "status":  "pass",
+                                                                   "evidence":  "Explicit limitations cover provenance, labels, ratio safeguards, equipment independence, absent external cohort, model selection on reported CV, overlapping folds, single seed, fixed configurations, MLP discrepancy, missing replay artifacts, unmeasured calibration/runtime and disabled additivity. Non-significance is not called equivalence."
+                                                               },
+                               "practical_implications_specific_future_work":  {
+                                                                                   "status":  "pass",
+                                                                                   "evidence":  "Discussion prioritizes class-specific acceptance criteria and expert error review; documented provenance, external/equipment-grouped evaluation, repeated partitions, training-only tuning, runtime/memory/calibration measurements and complete attribution/model retention are concrete future experiments, expressly not completed outcomes."
+                                                                               }
+                           },
+    "QUALITY":  {
+                    "clear_contribution_in_abstract_and_introduction":  {
+                                                                            "status":  "pass",
+                                                                            "evidence":  "216-word abstract states dimensionality/performance/error/attribution question, principal numeric findings and evidence limits. Introduction asks the reduction-with-performance question and states four concrete contributions. All abstract numbers also appear in Results."
+                                                                        },
+                    "logical_flow_and_journal_register":  {
+                                                              "status":  "pass",
+                                                              "evidence":  "Compiled text progresses from bounded research question to reproducible representation/evaluation description, evidence, interpretation and concise conclusion. Tutorial classifier taxonomy and thesis chapter narration are removed. Some repeated caveats are justified by preventing a standalone Results/abstract misreading."
+                                                          },
+                    "consistent_terms_and_symbols":  {
+                                                         "status":  "pass",
+                                                         "evidence":  "A1-A5, mean fold macro-F1 versus pooled out-of-fold metrics, Jaccard, safe division D, gas shares and five-gas total remain consistently defined. The iteration2 diff normalizes labeled/labeling, behavior and generalization spelling without altering definitions, numeric evidence or citations."
+                                                     },
+                    "no_thesis_style_leftovers":  {
+                                                      "status":  "pass",
+                                                      "evidence":  "Command scan and audit/checks_iter1.json find no \u0027this chapter\u0027, \u0027this thesis\u0027, TODO or TBD in manuscript sections. No inactive thesis placeholder claims are imported."
+                                                  },
+                    "overall_score_at_least_eight":  {
+                                                         "status":  "pass",
+                                                         "evidence":  "Score8.6/10, increased from8.5 for editorial consistency. Focused contribution, complete quantitative trace and explicit inferential boundaries remain intact. Original-data provenance and incomplete replay limit the source study but are disclosed; no new empirical claim was introduced."
+                                                     }
+                },
+    "quality_score":  8.6,
+    "score_reasons":  [
+                          "The complete manuscript retains a clear and appropriately bounded empirical contribution linking dimensionality, prediction, stability and held-out attribution.",
+                          "Independent comparison against the first passing commit verifies all numerical sequences and citation sequences are unchanged in every section; source-trace commands and fresh PDF checks pass.",
+                          "The Results and Discussion preserve objective findings, corrected exploratory tests, different conventional cohorts, class weaknesses and all major validation limits.",
+                          "Editorial spelling consistency improved; the Discussion heading remains with its opening text on page6 and the document remains seven Letter pages."
+                      ],
+    "format_observation":  {
+                               "status":  "pass",
+                               "evidence":  "audit/checks_iter2.json reports latexmk0, no errors/undefined citations/references, no overfull boxes, seven612x792pt Letter pages, unchanged template class/style, no compression commands and216 abstract words. Fresh independent pdftotext of the current PDF confirms Discussion and its first subsection/body occur together. Citation and visual specialists own their final category verdicts."
+                           },
+    "failed_items":  [
+
+                     ],
+    "optional_refinements":  [
+
+                             ],
+    "verdict":  "pass for MONITOR-owned sections; full scorecard aggregation also requires the citation and visual reviewers\u0027 final verdicts",
+    "independent_delta_check":  {
+                                    "baseline_commit":  "303452e",
+                                    "sections_compared":  6,
+                                    "numeric_token_sequences_unchanged":  true,
+                                    "citation_token_sequences_unchanged":  true,
+                                    "current_pdf_sha256":  "c63aded0c9c8322547aeaf0768cfe30f5f3cf72d032bcc9c2a409db4871d40be",
+                                    "previous_quality_score":  8.5,
+                                    "quality_did_not_fall":  true,
+                                    "second_consecutive_monitor_pass":  true
+                                }
+}

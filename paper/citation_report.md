@@ -1,6 +1,10 @@
-﻿# Citation verification: iteration 1
+# Citation verification: iteration 2 (with iteration 1 evidence)
 
-Date: 5 November 2026. Auditor: reference_auditor. Verdict: PASS.
+Date: 5 November 2026. Auditor: reference_auditor. Verdict: PASS in iterations 1 and 2.
+
+## Independent iteration 2 verification
+
+The checker reread every current citation-bearing paragraph and the complete current generated bibliography, inspected the manuscript diff from iteration 1 commit `303452e`, and reran key extraction, set comparison, BibTeX warning and unresolved-reference checks. Current counts remain 20 citation commands, 12 distinct cited keys, 12 BibTeX records and 12 listed entries, with zero cited/listed or cited/BibTeX differences, zero BibTeX warnings and zero undefined references/citations. Editorial spelling changes did not change citation support. All five categories independently pass again. `citation_review_iter2.json` records fresh checks and reviewed-file hashes; the iteration 1 JSON remains intact. Primary-source metadata and URLs below remain unchanged. No fixes were assigned, and no manuscript or bibliography was edited by the checker.
 
 This checker read every citation-bearing sentence in all section files, refs.bib and generated main.bbl. No manuscript, bibliography or source file was edited during verification. Primary-source retrieval occurred during setup on the same date; metadata is unchanged. Some direct publisher fetches returned 403/429; indexed publisher records and abstracts were accessible through web search. Crawl dates were not treated as publication dates.
 

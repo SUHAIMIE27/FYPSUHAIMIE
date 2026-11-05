@@ -1,0 +1,172 @@
+{
+    "iteration":  2,
+    "role":  "CITATION VERIFIER",
+    "status":  "pass",
+    "overall":  "pass",
+    "checks":  {
+                   "existence":  {
+                                     "status":  "pass",
+                                     "evidence":  "All 12 references located in primary publisher, proceedings, standard-owner or author-submitted records; URLs below."
+                                 },
+                   "metadata":  {
+                                    "status":  "pass",
+                                    "evidence":  "Authors, titles, dates, venues, volume, pages/article identifiers and DOI fields match records; preprint version explicit."
+                                },
+                   "support":  {
+                                   "status":  "pass",
+                                   "evidence":  "Independently reread every current citation-bearing sentence (20 commands) and full generated main.bbl. Task/provenance boundaries, Tree SHAP status and literature qualifications remain supportable. git diff against 303452e confirms editorial spelling changes only; no citation attachment changed."
+                               },
+                   "style":  {
+                                 "status":  "pass",
+                                 "evidence":  "Fresh iteration 2 regex extraction: 12 cited=12 BibTeX=12 listed, zero set differences, zero unresolved citations/references, zero BibTeX warnings. Reread native IEEEtran generated entries and first-use order."
+                             },
+                   "quality":  {
+                                   "status":  "pass",
+                                   "evidence":  "No possibly fabricated entries, retraction notice or positive predatory-venue evidence found; older foundations balanced by 2023-2025 DGA application work; no known author self-citation."
+                               }
+               },
+    "read_only_paper":  true,
+    "categories":  {
+                       "existence":  "pass",
+                       "metadata":  "pass",
+                       "support":  "pass",
+                       "style":  "pass",
+                       "quality":  "pass"
+                   },
+    "counts":  {
+                   "citation_commands":  20,
+                   "unique_cited":  12,
+                   "bib_records":  12,
+                   "listed":  12,
+                   "cited_listed_difference":  0,
+                   "cited_bib_difference":  0,
+                   "bibtex_warnings":  0,
+                   "undefined_citations":  0
+               },
+    "references":  [
+                       {
+                           "key":  "IEEEC57104",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://standards.ieee.org/ieee/C57.104/7476/"
+                       },
+                       {
+                           "key":  "IEC60599",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://webstore.iec.ch/en/publication/66491"
+                       },
+                       {
+                           "key":  "Ali2023ConventionalDGA",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://www.sciencedirect.com/science/article/abs/pii/S0378779622011130"
+                       },
+                       {
+                           "key":  "Mirowski2012DGA",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://research.engineering.nyu.edu/power/sites/engineering.nyu.edu.power/files/uploads/DGOA%20predictive.pdf"
+                       },
+                       {
+                           "key":  "Dladla2025SLR",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://www.mdpi.com/2076-3417/15/5/2395"
+                       },
+                       {
+                           "key":  "Wang2023Imbalanced",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/rpg2.12733"
+                       },
+                       {
+                           "key":  "Laburu2024Insights",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://www.mdpi.com/1996-1073/17/12/2889"
+                       },
+                       {
+                           "key":  "Guyon2003FS",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://jmlr.org/papers/v3/guyon03a.html"
+                       },
+                       {
+                           "key":  "Breiman2001RF",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://doi.org/10.1023/A:1010933404324"
+                       },
+                       {
+                           "key":  "Lundberg2017SHAP",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://papers.nips.cc/paper_files/paper/2017/file/8a20a8621978632d76c43dfd28b67767-Metadata.json"
+                       },
+                       {
+                           "key":  "Lundberg2019TreeSHAP",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://arxiv.org/abs/1802.03888v3"
+                       },
+                       {
+                           "key":  "Arlot2010CV",
+                           "existence":  "pass",
+                           "metadata":  "pass",
+                           "support":  "pass",
+                           "style":  "pass",
+                           "quality":  "pass",
+                           "source_url":  "https://projecteuclid.org/journals/statistics-surveys/volume-4/issue-none/A-survey-of-cross-validation-procedures-for-model-selection/10.1214/09-SS054.pdf"
+                       }
+                   ],
+    "assigned_fixes":  [
+
+                       ],
+    "evidence":  "Independent iteration 2 rerun of key-set, warning and resolution commands; all current cited paragraphs reread; full current main.bbl reviewed; diff inspected against iteration 1 commit 303452e. Same-day primary records reused because bibliographic metadata unchanged.",
+    "limitations":  "Retraction screening uses inspected primary records and targeted searches, not an exhaustive guarantee across every index.",
+    "reviewed_hashes":  {
+                            "main.tex":  "0dfe1d0ba24a31caf567cbadc2cb0438fd4c3824e869d881eced63b9a078be8d",
+                            "section_abstract.tex":  "03fea072dcbd054cc42bbf56d9f6aab243eb5320709d13c60e92db2d3503bba1",
+                            "section_conclusion.tex":  "2ac981e1adcecfed19044fb2926b056dc7aec146bacc437652e1432ecba28bb8",
+                            "section_discussion.tex":  "3dcdc09f472b3eb77828c09619189f72ad00bd546d8567d7a4075cbaa3e1877d",
+                            "section_introduction.tex":  "df002cacfd21a7467799035fc35b31356b9d715538bda61adf2a1134b657a85f",
+                            "section_methods.tex":  "bc5c96c12319e5cc4f983f7b241f442eb46588bf9e94e9ad776cfa83b0e9f9c4",
+                            "section_results.tex":  "0f2dba773ebf6c1878a6d061a1381895be40a2ded30349c80d84cdc36c6fa984",
+                            "refs.bib":  "00ac79687b6f8656a85c6ebbdb1125ee0a38328c988e61281fe0d5624565662a",
+                            "main.bbl":  "99e4577f16c1733850863b71495fc072d18386174963bfcfaf815fcbf54c6059"
+                        }
+}

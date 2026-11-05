@@ -64,6 +64,7 @@ def run(iteration):
       'no_abstract_citations':r'\cite' not in abstract,
       'all_manuscript_decimals_trace':not untraced,
       'no_thesis_style_leftovers':not re.search(r'\bthis chapter\b|\bChapter~|\\chapter\{',text,re.I),
+      'all_deliverables_exist':all((ROOT/p).exists() for p in ['main.tex','section_abstract.tex','section_introduction.tex','section_methods.tex','section_results.tex','section_discussion.tex','section_conclusion.tex','refs.bib','figures','tables','main.pdf','scorecard.json','progress.md','issues.md','citation_report.md','visuals_report.md','claims_used.md','report.md','dashboard.html']),
     }
     aux=(ROOT/'main.aux').read_text();starts={k:int(v) for k,v in re.findall(r'\\newlabel\{sec:([^}]+)\}\{\{[^}]*\}\{(\d+)\}',aux)}
     result={'iteration':iteration,'pages':len(doc),'page_sizes_pdf_pt':sizes,'checks':checks,'build_returncode':build.returncode,'errors':errors,'overfull_pt':overfull,'abstract_word_count':abstract_words,'untraced_decimals':untraced,'changed_writing':changed,'citation_keys':sorted(cited),'section_start_pages':starts,'font_spans':[{'font':k[0],'pdf_pt':k[1],'characters':v} for k,v in fonts.most_common()]}

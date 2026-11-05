@@ -64,7 +64,7 @@ The PATH addition uses the installed Git Perl needed by latexmk. `.latexmkrc` ch
 
 ## Final review status
 
-Pending aggregation of both consecutive independent monitor iterations. The final scorecard and progress log are the machine-readable record of completion.
+All **68 scorecard items pass** in each of two consecutive independent review iterations. MONITOR quality is **8.5/10 in iteration 1** and **8.6/10 in iteration 2**. Final command checks confirm `latexmk -pdf ./paper/main.tex` exits 0, seven Letter pages, no undefined references/citations, no overfull boxes, equality of the 12 cited/BibTeX/listed reference sets, complete deliverables and unchanged original sources. `scorecard.json`, `progress.md`, independent per-iteration review JSON and `audit/` retain the evidence. Setup and each complete iteration are committed separately.
 
 ## Open author decisions and evidence limits
 

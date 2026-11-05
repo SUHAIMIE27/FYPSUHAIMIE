@@ -39,7 +39,7 @@ Classifier & A1 (5) & A2 (8) & A3 (14) & A4 (651) & A5 FeatureWiz & A5 MLJAR \\
             row=next(x for x in data if x['Model']==model and x['Representation']==rep)
             val=f"{float(row['Macro_F1_Mean']):.4f} \\pm {float(row['Macro_F1_SD']):.4f}"
             vals.append('$'+('\\mathbf{'+val+'}' if model=='Random Forest' else val)+'$')
-        text+=model+' & '+' & '.join(vals)+r' \\'+'\n'
+        text+=('RF' if model=='Random Forest' else model)+' & '+' & '.join(vals)+r' \\'+'\n'
     text+=r'\hline'+'\n'+r'\end{tabular}'+'\n'+r'\end{table*}'+'\n'
     (ROOT/'tables/performance.tex').write_text(text,encoding='utf-8')
     for source,out,label,caption in [
@@ -53,7 +53,10 @@ Classifier & A1 (5) & A2 (8) & A3 (14) & A4 (651) & A5 FeatureWiz & A5 MLJAR \\
             caption='Selected-variable count and identifier stability over ten outer training folds. Counts report mean $\\pm$ sample standard deviation; $\\overline{J}$ averages Jaccard similarity across all 45 dependent fold pairs. No stability significance test was performed.'
         a=old.index(r'\begin{tabular}'); b=old.index(r'\end{tabular}')+len(r'\end{tabular}')
         tab=old[a:b].replace(r'\toprule',r'\hline').replace(r'\midrule',r'\hline').replace(r'\bottomrule',r'\hline')
-        (ROOT/'tables'/f'{out}.tex').write_text('\\begin{table}[!t]\n\\caption{'+caption+'}\n\\label{'+label+'}\n\\centering\n'+tab+'\n\\end{table}\n')
+        if source=='conventional':
+            caption=caption.replace('Rows have different cohorts and taxonomies.','Bold marks the higher matched-row accuracy; rows have different cohorts and taxonomies.')
+            for value in ['0.8058','0.8443','0.8650']:tab=tab.replace(value,r'\textbf{'+value+'}')
+        (ROOT/'tables'/f'{out}.tex').write_text('\\begin{table}[!hb]\n\\caption{'+caption+'}\n\\label{'+label+'}\n\\centering\n'+tab+'\n\\end{table}\n')
     shap=rows(ROOT/'evidence/Table_7_Top_SHAP_Features.csv')
     print('SHAP evidence columns:',list(shap[0]))
     import matplotlib

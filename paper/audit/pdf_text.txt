@@ -15,7 +15,7 @@ ality of transformer dissolved gas analysis, but its value        tasks differ f
 depends on predictive performance, selection stability and        numerical representation of the same measurements can affect
 the diagnostic errors that remain. This study compares
 five classifiers using progressively constructed representa-      learning. A recent systematic review documents the breadth
-tions of five measured gases in 1,962 labelled observations.      of DGA classification research and the need to consider eval-
+tions of five measured gases in 1,962 labeled observations.       of DGA classification research and the need to consider eval-
 Raw concentrations, existing ratios, gas totals and shares,       uation beyond overall accuracy [5]. A classifier’s performance
 and algebraic expansion are evaluated alongside feature           therefore needs to be interpreted together with its inputs, target
 selection confined to training folds. Predictive scores are       definition and validation procedure.
@@ -35,11 +35,11 @@ classes. Selected local explanations also included incor-
 rect predictions with high model probabilities. The sup-          result can be ranked.
 ported benefit is a smaller representation with similar ob-          Feature construction and selection address related but dis-
 served predictive scores. Attribution describes fitted model      tinct questions. Construction changes how measurements are
-behaviour rather than physical causality, and probability         represented, whereas selection restricts the variables given
+behavior rather than physical causality, and probability          represented, whereas selection restricts the variables given
 calibration was not assessed. Incomplete data provenance,         to a learner. The aims of selection include predictive per-
 unverified equipment-level independence and the absence
 of external validation limit conclusions about diagnostic         formance, computational cost and improved understanding,
-generalisation.                                                   without guaranteeing that a smaller subset improves every
+generalization.                                                   without guaranteeing that a smaller subset improves every
                                                                   classifier [8]. Algebraic expansion can expose useful nonlin-
   Index Terms— Dissolved gas analysis, explainable artifi-
 cial intelligence, feature selection, random forests, trans-
@@ -107,10 +107,10 @@ tion and unverified equipment-level independence. Together,         with differi
 these analyses distinguish the practical value of a reduced         each composite was not assigned an established physical
 representation from evidence of a predictive improvement or         mechanism.
 readiness for use on new transformers.
-                II. M ATERIALS AND M ETHODS                         C. Training-Fold Selection and Stability
+               II. M ATERIALS AND M ETHODS                          C. Training-Fold Selection and Stability
 A. Data and Diagnostic Task                                            Two A5 tracks independently selected from A4. For each
    The experiments used the supplied cleaned file containing        outer split, FeatureWiz was fitted to training predictors and
-1,962 labelled observations. Predictors comprised hydrogen          labels, with additional feature engineering and target trans-
+1,962 labeled observations. Predictors comprised hydrogen           labels, with additional feature engineering and target trans-
 (H2 ), methane (CH4 ), ethane (C2 H6 ), ethylene (C2 H4 ) and       formation disabled. Its fitted transformation was then applied
 acetylene (C2 H2 ), measured in parts per million (ppm), to-        to the held-out predictors. The saved subset for that fold
 gether with three existing ratio columns. The sample identifier     was supplied to each downstream classifier. There was no
@@ -123,7 +123,7 @@ Their respective counts were 707, 111, 273, 221, 107, 108 and       was enabled;
 435.                                                                ensembling, stacking and error boosting were disabled. The
    The supplied input had no missing entries. Retained scripts      configured budget was 10,000 seconds per outer-fold call, not
 start from this cleaned file and do not establish its original      a measured runtime. A4 columns listed in each saved drop
-collection, labelling or cleaning history. Accordingly, upstream    list were excluded. Downstream classifiers were then fitted
+collection, labeling or cleaning history. Accordingly, upstream     list were excluded. Downstream classifiers were then fitted
 outlier removal, imputation and label adjudication are not          separately on retained predictors, so reported results concern
 claimed. The observed class distribution was retained; no syn-      MLJAR-selected inputs rather than AutoML leaderboard pre-
 thetic oversampling or other rebalancing was applied. Equip-        dictions. The internal holdout is not an independent test set or
@@ -158,9 +158,9 @@ these comparisons.                                                  tion and cas
 call and F1 were also calculated. Macro-F1 gave equal weight
 to the seven classes:                                                                        III. R ESULTS
                                 7
-                              1 X 2Pc Rc                               The evaluated record set contained 1,962 labelled obser-
+                              1 X 2Pc Rc                               The evaluated record set contained 1,962 labeled observa-
                  F1,macro =                   ,              (3)
-                              7 c=1 Pc + Rc                         vations across seven classes. Normal contributed 707 observa-
+                              7 c=1 Pc + Rc                         tions across seven classes. Normal contributed 707 observa-
                                                                     tions, followed by T3 with 435, D1 with 273 and D2 with 221.
 where Pc and Rc are class precision and recall, and undefined
                                                                     PD, T2 and T1 contributed 111, 108 and 107 observations,
@@ -407,10 +407,10 @@ supplies alternative numerical expressions of the available             The conf
 measurements; it supplies no independent measurement in-             probability from a verified diagnosis. Their deliberate selec-
 formation. Redundancy, scale and classifier sensitivity are          tion prevents estimating the frequency of such errors, and
 possible explanations, but the retained comparisons do not           calibration was not evaluated. Missing complete attribution
-isolate these mechanisms. This distinction follows the feature-      arrays, baselines and fitted objects, together with the disabled
-selection perspective of Guyon and Elisseeff [8]: a reduced          additivity check, preclude full retrospective probability re-
-representation must be evaluated against the predictive and          construction. The explanations support bounded inspection of
-interpretive purpose for which it is used.                           saved model behaviour rather than independent confirmation
+isolate these mechanisms. This distinction follows the feature-      arrays, baselines and fitted objects, together with the dis-
+selection perspective of Guyon and Elisseeff [8]: a reduced          abled additivity check, preclude full retrospective probability
+representation must be evaluated against the predictive and          reconstruction. The explanations support bounded inspection
+interpretive purpose for which it is used.                           of saved model behavior rather than independent confirmation
    The different selector unions, stability and matching-fold        of diagnostic reliability.
 overlap add information concealed by the leading predictive
 scores. Similar Random Forest means accompanied substan-             D. Limitations and Priorities

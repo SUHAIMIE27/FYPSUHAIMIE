@@ -1,0 +1,96 @@
+{
+  "iteration": 2,
+  "reviewer": "FIGURE & TABLE REVIEWER",
+  "manuscript_edited_by_reviewer": false,
+  "pdf_sha256": "c63aded0c9c8322547aeaf0768cfe30f5f3cf72d032bcc9c2a409db4871d40be",
+  "pages": 7,
+  "pages_reviewed": [
+    4,
+    5
+  ],
+  "object_counts": {
+    "tables": 5,
+    "figures": 1
+  },
+  "numeric_command_checks": {
+    "performance_cells": 60,
+    "shap_magnitudes": 5,
+    "confusion_total": 1962,
+    "confusion_diagonal": 1681,
+    "all_match": true
+  },
+  "readability_evidence": {
+    "table_size_template_pt": 8,
+    "figure_label_nominal_pt": 9,
+    "figure_label_final_approx_pt": 8.84,
+    "color_independent_counts": true
+  },
+  "integration_evidence": {
+    "tab:performance": "Mention p3 before top p4",
+    "tab:statistics": "Mention in p4 left column before left-column table",
+    "tab:selection": "Mention in p4 left column before bottom-right table",
+    "fig:confusion": "Mention p4 right column before lower-left p5 figure",
+    "tab:conventional": "Mention upper-left p5 before table",
+    "tab:shap": "Mention upper-right p5 before table"
+  },
+  "objects": [
+    {
+      "label": "tab:performance",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "tab:statistics",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "tab:selection",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "fig:confusion",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "labels": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "tab:conventional",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "tab:shap",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    }
+  ],
+  "pass_count": 36,
+  "fail_count": 0,
+  "overall": "pass",
+  "revision_note": "Independent inspection of iteration2 PDF and fresh rendered pages4/5. Conventional caption now explains bold matched-row maxima; numeric command checks repeated. Prior iteration JSON preserved."
+}

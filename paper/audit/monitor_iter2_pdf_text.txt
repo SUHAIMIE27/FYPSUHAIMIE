@@ -1,0 +1,519 @@
+IEEE TRANSACTIONS AND JOURNALS: SUBMISSION DRAFT                                                                                    1
+
+
+
+
+Feature Selection and Attribution for Transformer
+Fault Classification From Dissolved Gas Analysis
+                                     Mohamad Suhaimie bin Abdul Gafar Hussin
+
+
+
+
+   Abstract— Feature selection can reduce the dimension-          preprocessing for long-tailed concentrations. Their prediction
+ality of transformer dissolved gas analysis, but its value        tasks differ from fault-type classification, but illustrate that the
+depends on predictive performance, selection stability and        numerical representation of the same measurements can affect
+the diagnostic errors that remain. This study compares
+five classifiers using progressively constructed representa-      learning. A recent systematic review documents the breadth
+tions of five measured gases in 1,962 labeled observations.       of DGA classification research and the need to consider eval-
+Raw concentrations, existing ratios, gas totals and shares,       uation beyond overall accuracy [5]. A classifier’s performance
+and algebraic expansion are evaluated alongside feature           therefore needs to be interpreted together with its inputs, target
+selection confined to training folds. Predictive scores are       definition and validation procedure.
+examined jointly with selected dimensions, variable over-
+lap, held-out errors and feature attributions. FeatureWiz            Imbalance further complicates that interpretation. Wang
+selected a mean of 96.1 variables from 651 candidates,            et al. [6] compared augmentation approaches with several
+a reduction of 85.24%, while its Random Forest achieved           classifiers and showed why majority-dominated accuracy is
+mean macro-averaged F1 of 0.7795 ± 0.0264 and accuracy            insufficient for assessing minority faults. Laburú et al. [7]
+of 0.8568 ± 0.0230. The small Random Forest advantage             examined the interaction between representations, oversam-
+over the expanded representation was not significant after
+Holm correction. FeatureWiz selections had higher mean            pling and evaluation metrics in DGA diagnosis. Their merged
+identifier stability than MLJAR selections, despite limited       diagnostic categories and experimental procedures differ from
+agreement between their retained variables. Pooled errors         the present task. These studies motivate class-aware evaluation
+revealed weak identification of the lowest-temperature ther-      and explicit feature comparisons; their reported scores do not
+mal class and directional confusion between discharge             provide a common benchmark against which a new seven-class
+classes. Selected local explanations also included incor-
+rect predictions with high model probabilities. The sup-          result can be ranked.
+ported benefit is a smaller representation with similar ob-          Feature construction and selection address related but dis-
+served predictive scores. Attribution describes fitted model      tinct questions. Construction changes how measurements are
+behavior rather than physical causality, and probability          represented, whereas selection restricts the variables given
+calibration was not assessed. Incomplete data provenance,         to a learner. The aims of selection include predictive per-
+unverified equipment-level independence and the absence
+of external validation limit conclusions about diagnostic         formance, computational cost and improved understanding,
+generalization.                                                   without guaranteeing that a smaller subset improves every
+                                                                  classifier [8]. Algebraic expansion can expose useful nonlin-
+  Index Terms— Dissolved gas analysis, explainable artifi-
+cial intelligence, feature selection, random forests, trans-
+                                                                  ear relationships while creating redundant or closely related
+former diagnosis.                                                 variables. Consequently, predictive performance alone cannot
+                                                                  show whether selection is stable, whether different selectors
+                                                                  retain similar representations, or whether an apparent gain
+                     I. I NTRODUCTION                             survives correction for multiple comparisons.
+
+D     ISSOLVED gas analysis (DGA) provides evidence about
+      the condition of oil-immersed power transformers by
+measuring gases associated with insulation degradation. Its
+                                                                     Interpretation introduces another requirement. Random For-
+                                                                  est (RF) combines randomized decision trees [9], but a high
+                                                                  aggregate score does not explain an individual prediction.
+value depends on interpreting concentrations in their operating   SHapley Additive exPlanations (SHAP) assigns contributions
+and measurement context. IEEE C57.104 and IEC 60599 pro-          to the features of a particular model output [10]; Tree SHAP
+vide guidance on gas generation, interpretation and diagnostic    provides efficient attribution for tree ensembles [11]. Such
+practice; their indications require engineering judgment rather   explanations concern model behavior. They do not establish
+than guaranteeing an unambiguous diagnosis for every obser-       physical causality, validate a reference label, or guarantee
+vation [1], [2]. Conventional approaches include gas ratios and   that a confident prediction is correct. Examining incorrect and
+graphical methods. Their different applicability conditions and   uncertain predictions is therefore necessary alongside global
+diagnostic boundaries motivate careful comparisons of both        importance summaries.
+coverage and classification performance [3].                         This study asks whether training-fold selection can reduce
+   Machine learning offers an alternative representation of       an expanded gas-derived representation while retaining the
+the relationships between gas measurements and reference          observed classification performance, and what held-out di-
+labels. Mirowski and LeCun [4] evaluated statistical learning     agnostics reveal about its remaining weaknesses. The com-
+for DGA-based failure prediction and proposed logarithmic         parison uses one supplied cleaned dataset and a common
+2                                                                                IEEE TRANSACTIONS AND JOURNALS: SUBMISSION DRAFT
+
+
+
+outer-fold protocol. Its scope is an empirical comparison of        were read directly; their upstream zero-denominator treat-
+representations and selection procedures, rather than a new         ment cannot be reconstructed from the modelling scripts. A3
+learning algorithm or an independently validated diagnostic         retained A2 and added the five-gas sum and five relative
+system. Selection of a configuration from the same cross-           shares, giving 14 predictors. With gas concentration gj , these
+validation results also limits how its subsequent score should      quantities were
+be interpreted [12].                                                                                  (
+                                                                                     5
+   The design also separates selection from interpretation. A                       X                   gj /T, T ̸= 0,
+                                                                               T =      gj ,     sj =                           (1)
+variable can contribute to a prediction without being retained                                          0,     T = 0.
+                                                                                    j=1
+in every training fold, while different algebraic expressions
+can encode overlapping information. Comparing their identi-         Non-finite shares were replaced with zero. The sum T , denoted
+fiers and attribution magnitudes therefore answers a narrower       Total 5Gas, is specific to the available gases and is not
+question than identifying a unique physical fault mechanism.        standard total dissolved combustible gas.
+This distinction is essential when gas ratios, totals and shares       A4 retained A3 and expanded each unordered pair (a, b)
+are expanded together.                                              using addition, both directed subtractions, absolute difference,
+                                                                    both directed divisions and multiplication. Thus 14 + 7 14
+                                                                                                                                
+   The contributions are fourfold. First, five classifiers are                                                                 2 =
+compared using raw concentrations, existing ratios, five-gas        651 named candidates were constructed. Division used
+totals and shares, algebraic expansion, and two training-only                                  (
+selection tracks. Second, predictive performance is considered                                   a/b, |b| > 10−8 ,
+                                                                                    D(a, b) =                                    (2)
+jointly with selected dimensionality, fold variability, selection                                0,     |b| ≤ 10−8 .
+stability and between-selector overlap, supported by corrected
+exploratory representation tests. Third, pooled held-out pre-       Remaining non-finite values were replaced with zero. This is
+dictions expose class-specific errors and directional confusions    a numerical convention: a returned zero need not represent
+that aggregate accuracy conceals. Fourth, global and selected       a measured zero ratio. Expansion operated independently on
+local attributions are reported with explicit boundaries con-       each observation, estimating no population parameters and us-
+cerning redundant variables, unavailable additive reconstruc-       ing no labels. Algebraically related variables and combinations
+tion and unverified equipment-level independence. Together,         with differing units were retained as numerical predictors;
+these analyses distinguish the practical value of a reduced         each composite was not assigned an established physical
+representation from evidence of a predictive improvement or         mechanism.
+readiness for use on new transformers.
+               II. M ATERIALS AND M ETHODS                          C. Training-Fold Selection and Stability
+A. Data and Diagnostic Task                                            Two A5 tracks independently selected from A4. For each
+   The experiments used the supplied cleaned file containing        outer split, FeatureWiz was fitted to training predictors and
+1,962 labeled observations. Predictors comprised hydrogen           labels, with additional feature engineering and target trans-
+(H2 ), methane (CH4 ), ethane (C2 H6 ), ethylene (C2 H4 ) and       formation disabled. Its fitted transformation was then applied
+acetylene (C2 H2 ), measured in parts per million (ppm), to-        to the held-out predictors. The saved subset for that fold
+gether with three existing ratio columns. The sample identifier     was supplied to each downstream classifier. There was no
+was used for tracing predictions and excluded from model            supervised pre-filter fitted to all labels.
+inputs. Carbon monoxide and carbon dioxide were unavail-               MLJAR was likewise restricted to outer training data, using
+able. The classes were Normal, partial discharge (PD), low-         a shuffled stratified internal 80:20 training–validation split and
+energy discharge (D1), high-energy discharge (D2), and low-,        seed 42. It minimized multiclass log loss with RF, Extra Trees,
+medium- and high-temperature thermal faults (T1, T2 and T3).        Xgboost and LightGBM available internally. Feature selection
+Their respective counts were 707, 111, 273, 221, 107, 108 and       was enabled; additional golden features, clustering features,
+435.                                                                ensembling, stacking and error boosting were disabled. The
+   The supplied input had no missing entries. Retained scripts      configured budget was 10,000 seconds per outer-fold call, not
+start from this cleaned file and do not establish its original      a measured runtime. A4 columns listed in each saved drop
+collection, labeling or cleaning history. Accordingly, upstream     list were excluded. Downstream classifiers were then fitted
+outlier removal, imputation and label adjudication are not          separately on retained predictors, so reported results concern
+claimed. The observed class distribution was retained; no syn-      MLJAR-selected inputs rather than AutoML leaderboard pre-
+thetic oversampling or other rebalancing was applied. Equip-        dictions. The internal holdout is not an independent test set or
+ment/source identifiers sufficient to establish transformer-level   a nested tuning search for the downstream classifiers.
+independence were unavailable, and no independent external             Selection frequency counted outer folds retaining each
+test cohort was evaluated.                                          variable. Jaccard overlap was J(A, B) = |A ∩ B|/|A ∪ B|
+                                                                    for selected sets A, B. Within-method stability used all 45
+B. Representations and Algebraic Expansion                          distinct pairs of ten folds; between-method overlap compared
+   A1 contained the five gas concentrations. A2 added               matching folds. These comparisons use variable identifiers and
+the supplied methane/hydrogen, acetylene/ethylene and ethy-         do not collapse algebraic equivalents. Fold-pair overlaps are
+lene/ethane ratios, giving eight predictors. These ratio columns    dependent because they share selections.
+ABDUL GAFAR HUSSIN: FEATURE SELECTION AND ATTRIBUTION FOR TRANSFORMER FAULT CLASSIFICATION                                          3
+
+
+
+D. Classifiers and Evaluation                                       and checked predicted-label agreement with saved diagnostics
+   Ten shuffled stratified outer folds with random state 42         before applying Tree SHAP to held-out predictors [10], [11].
+assigned each observation to one held-out fold. All selection,      Global importance averaged absolute attribution across all
+scaling and fitting learned only from the corresponding train-      held-out observations and class outputs, with zero contribu-
+ing partition. The classifiers were RF, support vector machine      tion where a feature was unselected. Class-output importance
+with radial basis function kernel (SVM-RBF), Decision Tree          averaged across all observations, not only that reference class.
+(DT), k-nearest neighbors (kNN) and multilayer perceptron           Normalized feature-family shares are attribution shares, not
+(MLP). RF used 300 trees and random state 42; DT used ran-          explained variance.
+dom state 42. MLP used one hidden layer of 100 units, at most          Local cases were deliberately chosen and retained only
+3,000 iterations and random state 42. Other estimator settings      their 15 largest absolute contributions. Maximum predicted
+followed experimental-environment defaults unless explicitly        probabilities were not established as calibrated confidence. The
+configured. Standard scaling was fitted inside pipelines for        original additivity check was disabled; full attribution tensors,
+SVM-RBF, kNN and MLP; tree models used unscaled inputs.             expected-value arrays and serialized selected RF models were
+No downstream hyperparameter search was established by              not retained. Available summaries therefore support aggrega-
+these comparisons.                                                  tion and case-metadata checks, but not complete model replay
+   Accuracy measured correct predictions; class precision, re-      or additive probability reconstruction.
+call and F1 were also calculated. Macro-F1 gave equal weight
+to the seven classes:                                                                        III. R ESULTS
+                                7
+                              1 X 2Pc Rc                               The evaluated record set contained 1,962 labeled observa-
+                 F1,macro =                   ,              (3)
+                              7 c=1 Pc + Rc                         tions across seven classes. Normal contributed 707 observa-
+                                                                    tions, followed by T3 with 435, D1 with 273 and D2 with 221.
+where Pc and Rc are class precision and recall, and undefined
+                                                                    PD, T2 and T1 contributed 111, 108 and 107 observations,
+contributions were zero. Fold metrics are arithmetic means
+                                                                    respectively. These counts describe reference labels in the
+and sample standard deviations (SD), not confidence intervals.
+                                                                    supplied dataset, not numbers of distinct transformers. All
+Pooled out-of-fold predictions supplied the confusion matrix
+                                                                    reported classifier comparisons retained this observed class
+and per-class report; pooled macro-F1 and mean fold macro-
+                                                                    distribution; stratification maintained class representation with-
+F1 are different aggregations. The highest saved mean macro-
+                                                                    out applying synthetic balancing.
+F1 guided subsequent RF diagnostics, so its score is not an
+independent confirmation after model selection [12].
+   Paired representation comparisons used matching-fold             A. Classification and Representation Effects
+macro-F1 for A4, FeatureWiz and MLJAR. Wilcoxon signed-
+                                                                       Random Forest had the highest mean macro-F1 within every
+rank tests and paired t-tests were saved, with Holm correction
+                                                                    evaluated representation, and the FeatureWiz track produced
+across 15 comparisons spanning five classifiers and three
+                                                                    the highest recorded mean overall. Table I compares the five
+representation pairs, separately per test family. Primary results
+                                                                    classifiers across the six representations. FeatureWiz–Random
+use Wilcoxon tests. Overlapping training sets make this evi-
+                                                                    Forest achieved macro-F1 0.7795 ± 0.0264 and accuracy
+dence exploratory rather than definitive population inference
+                                                                    0.8568±0.0230. The corresponding MLJAR-selected Random
+or an equivalence test. Original-summary MLP A4 scores
+                                                                    Forest scores were 0.7758 ± 0.0320 and 0.8563 ± 0.0262.
+and a later statistical rerun are distinguished. Supplementary
+                                                                    Throughout this comparison, values are arithmetic means and
+rule comparisons matched predictions by sample identifier
+                                                                    sample standard deviations across the held-out folds, rather
+and used exact McNemar tests of paired correctness, with
+                                                                    than confidence intervals. These are descriptive rankings of
+Holm correction across three comparisons. Duval and IEC
+                                                                    the specified classifier configurations on the available dataset.
+used resolved non-Normal cases; Rogers included Normal and
+                                                                       Random Forest macro-F1 rose from 0.7171 ± 0.0178 with
+merged D1/D2 into Discharge. Coverage denominators and la-
+                                                                    raw gases to 0.7673 ± 0.0261 after adding the existing ratios.
+bel spaces thus differ. These comparisons do not independently
+                                                                    Adding the five-gas total and shares yielded 0.7730 ± 0.0301,
+validate standards compliance of the implemented rules.
+                                                                    and algebraic expansion yielded 0.7773 ± 0.0279. The largest
+   The compared configurations describe complete procedures:
+                                                                    observed change in this sequence occurred between A1 and
+a selector is refitted for each training partition, followed by
+                                                                    A2. No saved paired test was established for the A1–A3
+the specified classifier. Consequently, selected dimensionality
+                                                                    progression. The comparisons in Table I therefore report those
+can vary across held-out folds. A mean selected count is a
+                                                                    differences without assigning them a significance level.
+summary of that procedure and does not define a single final
+                                                                       The response to expansion and selection differed across
+feature list. Similarly, reduction in predictor count alone does
+                                                                    classifiers. SVM-RBF macro-F1 decreased from 0.6300 ±
+not establish measured training-time, memory or inference-
+                                                                    0.0278 with A3 to 0.5690 ± 0.0523 with A4, and then
+time savings.
+                                                                    reached 0.6646±0.0330 with FeatureWiz and 0.6285±0.0350
+                                                                    with MLJAR. Decision Tree, kNN and MLP also had lower
+E. Held-Out Attribution                                             saved mean macro-F1 with A4 than with A3. MLP’s highest
+    The interpretation script reconstructed the outer folds, re-    original-summary mean, 0.7422 ± 0.0320, occurred with A3.
+fitted the 300-tree RF with each saved FeatureWiz subset,           FeatureWiz exceeded MLJAR for Random Forest, SVM-RBF
+4                                                                                  IEEE TRANSACTIONS AND JOURNALS: SUBMISSION DRAFT
+
+
+
+                                                                  TABLE I
+      M ACRO -F1 ACROSS REPRESENTATIONS (1,962 OBSERVATIONS ; MEAN ± SAMPLE STANDARD DEVIATION OVER TEN STRATIFIED HELD - OUT
+     FOLDS ). B OLD IDENTIFIES THE LARGEST MEAN WITHIN EACH REPRESENTATION . T HESE ARE DESCRIPTIVE COMPARISONS , NOT CONFIDENCE
+                              INTERVALS . A1–A4 RETAIN ORIGINAL SUMMARIES ; A5 USES SAVED FOLD AGGREGATION .
+
+    Classifier            A1 (5)             A2 (8)             A3 (14)            A4 (651)        A5 FeatureWiz          A5 MLJAR
+    RF              0.7171 ± 0.0178    0.7673 ± 0.0261     0.7730 ± 0.0301    0.7773 ± 0.0279    0.7795 ± 0.0264      0.7758 ± 0.0320
+    SVM-RBF          0.2723 ± 0.0284    0.2430 ± 0.0269     0.6300 ± 0.0278    0.5690 ± 0.0523    0.6646 ± 0.0330      0.6285 ± 0.0350
+    Decision Tree    0.6309 ± 0.0265    0.7095 ± 0.0388     0.7179 ± 0.0290    0.7044 ± 0.0471    0.7126 ± 0.0387      0.7132 ± 0.0571
+    kNN              0.6586 ± 0.0349    0.6526 ± 0.0348     0.7131 ± 0.0505    0.7080 ± 0.0298    0.7115 ± 0.0432      0.7039 ± 0.0347
+    MLP              0.6104 ± 0.0292    0.6261 ± 0.0324     0.7422 ± 0.0320    0.7259 ± 0.0218    0.7264 ± 0.0386      0.7313 ± 0.0331
+
+
+
+and kNN, whereas MLJAR exceeded FeatureWiz for Decision               MLJAR selected 493 distinct variables, of which six occurred
+Tree and MLP.                                                         in every fold. No separate significance test of selection stability
+   The paired Random Forest comparisons did not reject                was reported.
+the null hypothesis at the 0.05 level after the saved Holm               The most frequently retained selections also differed in
+correction. Table II reports the Wilcoxon signed-rank tests           size. FeatureWiz selected 32 variables in at least eight folds,
+using matching fold macro-F1 scores. The FeatureWiz-minus-            compared with 18 for MLJAR. The smallest MLJAR subset
+A4 mean difference was 0.002170, with raw p = 0.695312                retained 16 variables while its largest retained 264. These oc-
+and adjusted p = 1.0000. A4 versus MLJAR and FeatureWiz               currence counts summarize training-partition selections; they
+versus MLJAR also had adjusted p = 1.0000. The correction             are separate from the number of times each reference class
+covered the original family of 15 representation comparisons          was correctly predicted.
+across five classifiers, rather than only the displayed Random           Agreement between selectors on matching folds was lim-
+Forest comparisons. For SVM-RBF, FeatureWiz minus A4 was              ited. Mean Jaccard similarity was 0.1633, with a range of
+0.095594, with raw p = 0.001953 and adjusted p = 0.029297.            0.0909–0.2087, and the number of shared variables ranged
+                                                                      from 9 to 57. Across their fold unions, 188 variables appeared
+                           TABLE II                                   in both methods, 40 appeared only in FeatureWiz and 305
+ E XPLORATORY PAIRED R ANDOM F OREST MACRO -F1 COMPARISONS            only in MLJAR; 118 candidates appeared in neither. Five
+OVER TEN FOLDS . D IFFERENCES ARE SECOND METHOD MINUS FIRST.
+ W ILCOXON SIGNED - RANK TESTS USE H OLM CORRECTION OVER 15
+                                                                      variables were selected by both methods in every fold. These
+      COMPARISONS ACROSS FIVE CLASSIFIERS . N O DISPLAYED             counts compare saved variable identifiers and do not combine
+                  COMPARISON IS SIGNIFICANT.                          algebraically equivalent constructions.
+      Comparison             Mean difference      Raw p   Holm p
+      A4 vs FeatureWiz             0.002170    0.695312    1.0000     C. Held-Out Classification Errors
+      A4 vs MLJAR                 -0.001477    0.769531    1.0000
+      FeatureWiz vs MLJAR         -0.003647    0.769531    1.0000        The pooled FeatureWiz–Random Forest predictions con-
+                                                                      tained 1,681 correct labels and 281 errors among the 1,962 ob-
+   The original A4 MLP performance summary and the                    servations. Pooled accuracy was 0.856779 and pooled macro-
+later statistical rerun contained different means. The former         F1 was 0.779761. These pooled quantities differ from arith-
+recorded macro-F1 0.725887 ± 0.021831, while the latter had           metic means over fold metrics. Figure 1 shows the reference-
+mean 0.723461. Table I retains the original summary, rounded          to-prediction counts for the pooled held-out observations, with
+consistently with the other performance cells. The available          each observation represented by its held-out prediction.
+records do not establish the cause of the discrepancy. No MLP            T1 had the lowest class-specific F1 and recall, despite
+significance claim is obtained by combining these records; the        the higher aggregate accuracy. Its F1 was 0.5641 and recall
+displayed Random Forest A4 mean agrees across them.                   was 0.5140: 55 of the 107 T1 observations were correctly
+                                                                      classified. T1 errors included 21 predictions of T3 and 13
+B. Selection Size, Stability and Overlap                              predictions of Normal. By comparison, Normal and T3 had F1
+   FeatureWiz selected fewer variables on average and had             scores of 0.9582 and 0.9162, respectively. The largest direc-
+a higher mean identifier overlap across folds than MLJAR.             tional confusion was D2 predicted as D1, with 56 observations,
+Table III reports the subset summaries from the fold-specific         compared with 36 in the reverse direction. Recall was 0.7059
+selections. FeatureWiz retained 96.1 ± 3.84 variables, ranging        for D2 and 0.8095 for D1.
+from 92 to 104, from the 651 candidates. Its mean dimension-
+ality reduction was 85.24%. MLJAR retained 166.4 ± 101.97
+variables, ranging from 16 to 264, with a mean reduction of                                       TABLE III
+                                                                        S ELECTED - VARIABLE COUNT AND IDENTIFIER STABILITY OVER TEN
+74.44%. These are averages of selected subset sizes, rather                OUTER TRAINING FOLDS . C OUNTS REPORT MEAN ± SAMPLE
+than the dimensions of a single final fitted model.                   STANDARD DEVIATION ; J AVERAGES J ACCARD SIMILARITY ACROSS ALL
+   Similar subset counts did not imply identical selected vari-        45 DEPENDENT FOLD PAIRS . N O STABILITY SIGNIFICANCE TEST WAS
+ables. The mean within-method Jaccard similarity over the                                       PERFORMED.
+
+45 distinct fold pairs was 0.3946 for FeatureWiz and 0.2123                   Method       Count (mean ± SD)     Range         J
+for MLJAR. FeatureWiz selected 228 distinct variables some-                   FeatureWiz          96.1 ± 3.84   92–104    0.3946
+where across the folds, of which 16 occurred in every fold.                   MLJAR           166.4 ± 101.97    16–264    0.2123
+ ABDUL GAFAR HUSSIN: FEATURE SELECTION AND ATTRIBUTION FOR TRANSFORMER FAULT CLASSIFICATION                                                            5
+
+
+
+ D. Comparisons on Conventionally Resolved Cases                                        E. Global Attribution and Selected Local Errors
+   Random Forest had higher accuracy than each implemented                                 Engineered gas relationships occupied the leading positions
+ conventional procedure on its corresponding resolved subset.                           in the saved global attribution ranking. Table V reports the
+ Table IV reports the matched-case comparisons. Duval Tri-                              leading variables. Methane share divided by the five-gas total
+ angle 1 resolved 1,164 of the 1,255 non-Normal cases, with                             had mean absolute attribution 0.010865, followed by the
+ coverage 0.9275, conventional accuracy 0.5120 and Random                               absolute difference between ethane and ethylene shares at
+ Forest accuracy 0.8058. IEC resolved 668 of those cases, with                          0.010720. Both occurred in every fold’s selected subset. The
+ coverage 0.5323 and accuracies 0.5314 and 0.8443. Duval                                inverse construction, total divided by methane share, ranked
+ excluded 91 mixed/DT outputs; IEC excluded 94 ambiguous                                next at 0.009995 and occurred in nine folds. Global means
+ and 493 unresolved outputs.                                                            cover all held-out observations and all class outputs, with zero
+                                                                                        contribution in folds where the variable was absent.
+                               TABLE IV
+                                                                                                                      TABLE V
+    C ONDITIONAL ACCURACY ON RESOLVED CASES : IMPLEMENTED RULES
+                                                                                        L EADING GLOBAL ATTRIBUTION MAGNITUDES FOR THE FOLD - SPECIFIC
+    VERSUS HELD - OUT F EATURE W IZ –R ANDOM F OREST. D UVAL AND IEC
+                                                                                        F EATURE W IZ –R ANDOM F OREST MODELS , AVERAGED ACROSS 1,962
+      DENOMINATORS ARE 1,255 NON -N ORMAL CASES ; R OGERS USES
+                                                                                            HELD - OUT OBSERVATIONS AND SEVEN OUTPUTS . U NSELECTED
+       1,962 CASES AND MERGES D1/D2. B OLD MARKS THE HIGHER
+                                                                                        VARIABLES CONTRIBUTE ZERO. D DENOTES SAFE DIVISION , sg A GAS
+      MATCHED - ROW ACCURACY; ROWS HAVE DIFFERENT COHORTS AND
+                                                                                              SHARE , T THE FIVE - GAS TOTAL AND rm/h THE SUPPLIED
+                             TAXONOMIES .
+                                                                                        METHANE / HYDROGEN RATIO. T HESE ARE MODEL ATTRIBUTIONS , NOT
+                  Method                    n    Coverage   Conv. acc.        RF acc.                           PHYSICAL EFFECTS .
+                  Duval Triangle 1       1164      0.9275      0.5120          0.8058
+                  IEC 60599               668      0.5323      0.5314          0.8443            Feature              Selected folds   Mean |SHAP|
+                  Rogers Ratio Method     615      0.3135      0.7626          0.8650            D(sCH4 , T )                     10       0.010865
+                                                                                                 |sC2 H6 − sC2 H4 |               10       0.010720
+                                                                                                 D(T, sCH4 )                       9       0.009995
+    Rogers resolved 615 of all 1,962 observations, giving                                        D(sC2 H2 , rm/h )                10       0.008698
+                                                                                                 s H 2 s C2 H 2                   10       0.008552
+ coverage 0.3135. On this subset, its accuracy was 0.7626
+ and Random Forest accuracy was 0.8650. This comparison
+ included Normal and combined D1 and D2 into Discharge in                                  Safe-ratio constructions accounted for 39.49% of summed
+ both reference and predicted labels. The rows therefore have                           absolute attribution. Products accounted for 18.85%, directed
+ different coverage denominators and label spaces. Saved exact                          subtraction 16.54%, addition 12.85%, absolute differences
+ McNemar tests of paired correctness gave Holm-adjusted p-                              11.15% and base gas shares 1.11%. These are shares of
+ values of 1.257 × 10−58 , 4.429 × 10−39 and 6.375 × 10−10                              absolute model attribution, rather than explained variance.
+ for Duval, IEC and Rogers, respectively, with correction across                        Class-output summaries identified the ethane–ethylene share
+ these three tests.                                                                     absolute difference as the leading variable for each thermal
+                                                                                        output. Those summaries average contributions to the spec-
+                                                                                        ified output over all held-out observations, rather than only
+                                                                                        observations with that reference class.
+                      D1     221        36       4     7      1          0         4
+                                                                                           The deliberately selected local cases included both dispersed
+                                                                                        and high-probability incorrect predictions. Observation 17 had
+                      D2      56        156      0     1      0          1         7    reference class T2 but was predicted PD with maximum
+                                                                                        probability 0.2267; its T2 probability was 0.1600. Observa-
+                                                                                        tion 366 had reference class T1 but was predicted PD with
+Reference class
+
+
+
+
+                  Normal       5         2      677    4      9          4         6
+                                                                                        maximum probability 1.0000 and true-class probability zero.
+                                                                                        Observation 6 had reference class D2 but was predicted D1
+                       PD      6         5       5    89      3          3         0    with probability 0.9933. These cases are selected illustra-
+                                                                                        tions, not a prevalence estimate. Each saved local explanation
+                       T1      0         2      13     6     55      10           21    contains only its 15 largest absolute contributions; complete
+                                                                                        attribution tensors, expected-value baselines and serialized
+                       T2      0         2       3     5     13      73           12    selected Random Forest models were unavailable, and the
+                                                                                        original additivity check was disabled.
+                                                                                           For observation 366, the largest saved contribution to the
+                       T3      4         3       4     2      7          5       410    predicted PD output was hydrogen share minus methane share,
+                                                                                        at +0.047860. For observation 6, the largest D1 contribution
+                              D1        D2 Normal PD      T1             T2       T3    was the methane/hydrogen ratio minus the acetylene/ethylene
+                                             Predicted class                            ratio, at +0.051474. These are signed local attribution values
+                                                                                        for the specified outputs, distinct from global mean absolute
+ Fig. 1. Pooled held-out FeatureWiz–Random Forest confusion counts
+ for 1,962 observations in ten stratified folds. Rows are reference labels,             rankings.
+ columns are predictions, and all cells show counts. The largest direc-
+ tional confusion is D2 predicted as D1 (56 observations); T1 recall is
+ 55/107. Darker shading indicates larger counts.
+6                                                                                IEEE TRANSACTIONS AND JOURNALS: SUBMISSION DRAFT
+
+
+
+                       IV. D ISCUSSION                               remain relevant sources of diagnostic context [3]. Higher
+A. What Feature Selection Contributes                                paired correctness on their resolved subsets supports the
+                                                                     reported implementation-scoped comparison, while differing
+   The principal supported benefit of training-fold selection is
+                                                                     coverage and taxonomies prevent a universal ranking or an
+lower dimensionality with similar observed Random Forest
+                                                                     inference about unresolved cases. Independent validation of
+performance. FeatureWiz had the smallest average selected
+                                                                     the rule implementations is also needed.
+representation and the highest recorded mean macro-F1, but
+its small Random Forest advantage was not significant after
+correction. Non-significance does not establish equivalence.         C. Meaning and Boundaries of Attribution
+Nor does retaining fewer predictors demonstrate faster training         The attribution summaries describe how the fitted mod-
+or lower memory use: those outcomes were not measured. The           els used gas-derived predictors. SHAP supplies an additive
+contribution is therefore a joint account of predictive scores       feature-attribution framework [10], with tree-specific algo-
+and selected representations under a common protocol, rather         rithms supporting tree-model interpretation [11]. Here, cor-
+than proof of selector superiority.                                  related and algebraically related candidates complicate any
+   Representation must be assessed together with the learner.        assignment of unique importance. A zero direct attribution to
+The SVM-RBF comparison provides exploratory evidence that            a raw-input family does not make its measurements irrelevant:
+selection can help a specified expanded representation, while        they remain embedded in the engineered variables. Family
+the other classifier patterns show that adding candidates does       shares depend on the selected representation and cannot es-
+not consistently improve performance. Algebraic expansion            tablish chemical importance or physical causality.
+supplies alternative numerical expressions of the available             The confident incorrect examples also distinguish a model
+measurements; it supplies no independent measurement in-             probability from a verified diagnosis. Their deliberate selec-
+formation. Redundancy, scale and classifier sensitivity are          tion prevents estimating the frequency of such errors, and
+possible explanations, but the retained comparisons do not           calibration was not evaluated. Missing complete attribution
+isolate these mechanisms. This distinction follows the feature-      arrays, baselines and fitted objects, together with the dis-
+selection perspective of Guyon and Elisseeff [8]: a reduced          abled additivity check, preclude full retrospective probability
+representation must be evaluated against the predictive and          reconstruction. The explanations support bounded inspection
+interpretive purpose for which it is used.                           of saved model behavior rather than independent confirmation
+   The different selector unions, stability and matching-fold        of diagnostic reliability.
+overlap add information concealed by the leading predictive
+scores. Similar Random Forest means accompanied substan-             D. Limitations and Priorities
+tially different selected identifiers. Algebraically related vari-
+                                                                        The main limitation is the evidence boundary of the input
+ables can carry overlapping information, so low identifier
+                                                                     data. Collection history, label verification, cleaning decisions
+agreement need not imply equally large predictive differences.
+                                                                     and existing-ratio safeguards are incompletely reconstructable.
+However, no equivalence analysis of the candidate expressions
+                                                                     Equipment identifiers do not establish transformer-level in-
+was performed. Repeatedly selected variables are candidates
+                                                                     dependence, and no external cohort was evaluated. Stratifi-
+for further investigation, rather than uniquely necessary or
+                                                                     cation preserves class representation without resolving these
+independently physical fault indicators.
+                                                                     uncertainties. The available gases also omit carbon monoxide,
+                                                                     carbon dioxide and operating context.
+B. Relation to DGA Research and Diagnostic Use                          Configuration choice used the same cross-validation re-
+   These findings complement DGA work that emphasizes                sults reported for evaluation. As distinguished in the cross-
+the effect of preprocessing and representation. Mirowski and         validation review by Arlot and Celisse [12], model selection
+LeCun [4] considered statistical methods, logarithmic pre-           and risk estimation require separate consideration; the selected
+processing and equipment information for failure prediction.         score is not independent confirmation. Overlapping training
+The present comparison concerns fault classes from a cleaned         folds limit the paired tests, and one partitioning seed does not
+record set, so its scores cannot be ranked directly against their    establish robustness. Original non-Random-Forest summaries
+different prediction tasks. Likewise, the heterogeneous datasets     lack complete replay records, while the disclosed MLP dis-
+and evaluation settings surveyed by Dladla and Thango [5]            crepancy remains unresolved.
+motivate a clearly specified within-study comparison; they do           The next studies should document provenance and reference
+not supply a common external benchmark for this experiment.          diagnoses, reserve external or equipment-grouped evaluation
+The observed classifier ranking remains conditional on the           before configuration choice, and examine T1 and discharge
+selected configurations and available data.                          errors with domain experts. Repeated partitions and training-
+   The weak T1 results and directional discharge confusion           only tuning should assess both predictive and selection sta-
+show why aggregate accuracy is insufficient for diagnostic           bility. Runtime, memory and probability calibration require
+assessment. Label uncertainty, overlapping gas profiles and          separate measurement. Retaining fitted models, environments,
+missing operating context are plausible influences, but the ex-      fold assignments, complete attributions and baselines would
+periment does not determine their causes. Practical use would        permit additivity checks and reproducible explanation assess-
+require class-specific acceptance criteria, verified diagnoses       ment. These are specific validation needs before operational
+and domain review of errors. Conventional DGA procedures             conclusions can follow.
+ABDUL GAFAR HUSSIN: FEATURE SELECTION AND ATTRIBUTION FOR TRANSFORMER FAULT CLASSIFICATION   7
+
+
+
+                           V. C ONCLUSION
+   Training-fold feature selection reduced the expanded gas-
+derived representation while retaining similar observed Ran-
+dom Forest performance on the available dataset. Its value was
+dimensionality reduction with descriptive predictive compara-
+bility; the corrected exploratory comparisons did not establish
+a Random Forest improvement or equivalence. Selection sta-
+bility and between-method overlap added information beyond
+aggregate scores, while held-out diagnostics exposed weak
+thermal-class recognition and confident incorrect predictions.
+Global and local attribution summaries helped describe model
+behavior within the limits of the retained explanation artifacts.
+The combined analysis makes the benefits and remaining
+weaknesses of the selected procedure explicit. These findings
+support further evaluation of reduced representations under
+a locked validation protocol. Independent equipment-grouped
+data, verified labels, calibration assessment and complete ex-
+planation artifacts are needed before extending the conclusions
+to new transformers or operational decision support.
+
+                                R EFERENCES
+
+
+ [1] IEEE, “IEEE guide for the interpretation of gases generated in mineral
+     oil-immersed transformers,” IEEE Std C57.104-2019, 2019.
+ [2] International Electrotechnical Commission, “Mineral oil-filled electrical
+     equipment in service—guidance on the interpretation of dissolved
+     and free gases analysis,” IEC 60599:2022, ed. 4.0, 2022. [Online].
+     Available: https://webstore.iec.ch/en/publication/66491
+ [3] M. S. Ali, A. H. Abu Bakar, A. Omar, A. S. Abdul Jaafar, and S. H.
+     Mohamed, “Conventional methods of dissolved gas analysis using oil-
+     immersed power transformer for fault diagnosis: A review,” Electric
+     Power Systems Research, vol. 216, 2023, art. no. 109064.
+ [4] P. Mirowski and Y. LeCun, “Statistical machine learning and dissolved
+     gas analysis: A review,” IEEE Transactions on Power Delivery, vol. 27,
+     no. 4, pp. 1791–1799, 2012.
+ [5] V. M. N. Dladla and B. A. Thango, “Fault classification in power
+     transformers via dissolved gas analysis and machine learning algorithms:
+     A systematic literature review,” Applied Sciences, vol. 15, no. 5, 2025,
+     art. no. 2395.
+ [6] L. Wang, T. Littler, and X. Liu, “Hybrid AI model for power transformer
+     assessment using imbalanced DGA datasets,” IET Renewable Power
+     Generation, vol. 17, no. 8, pp. 1912–1922, 2023.
+ [7] F. M. Laburú, T. W. Cabral, F. V. Gomes, E. R. de Lima, J. C. S. S.
+     Filho, and L. G. P. Meloni, “New insights into gas-in-oil-based fault
+     diagnosis of power transformers,” Energies, vol. 17, no. 12, 2024, art.
+     no. 2889.
+ [8] I. Guyon and A. Elisseeff, “An introduction to variable and feature
+     selection,” Journal of Machine Learning Research, vol. 3, pp. 1157–
+     1182, 2003. [Online]. Available: https://jmlr.org/papers/v3/guyon03a.
+     html
+ [9] L. Breiman, “Random forests,” Machine Learning, vol. 45, no. 1, pp.
+     5–32, 2001.
+[10] S. M. Lundberg and S.-I. Lee, “A unified approach to
+     interpreting model predictions,” in Advances in Neural Information
+     Processing Systems, vol. 30. Curran Associates, Inc., 2017, pp.
+     4765–4774. [Online]. Available: https://papers.nips.cc/paper/2017/hash/
+     8a20a8621978632d76c43dfd28b67767-Abstract.html
+[11] S. M. Lundberg, G. G. Erion, and S.-I. Lee, “Consistent individual-
+     ized feature attribution for tree ensembles,” arXiv:1802.03888v3, 2019,
+     preprint; version 3, March 7, 2019.
+[12] S. Arlot and A. Celisse, “A survey of cross-validation procedures for
+     model selection,” Statistics Surveys, vol. 4, pp. 40–79, 2010.
+
