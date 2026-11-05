@@ -1,3 +1,336 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper execution dashboard</title><style>body{background:#101924;color:#edf2f7;font:16px system-ui;margin:0;padding:36px;max-width:1300px}h1{font-size:32px}p{color:#b6c5d6}a{color:#70cfff} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{background:#1c2b3b;border:1px solid #385169;border-radius:12px;padding:20px}.tag{color:#7ce3bb;text-transform:uppercase;font-size:12px;letter-spacing:1px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #385169;text-align:left}small{color:#a8b9ca}</style></head><body><div class="tag">FYP → journal paper · live local monitor</div><h1>Paper execution dashboard</h1><p>Refreshes every 8 seconds. Status reflects recorded agent milestones; checker verdicts appear only after review.</p><p><a href="main.pdf">Paper PDF</a> · <a href="progress.md">Progress log</a> · <a href="issues.md">Issues</a> · <a href="report.md">Final report</a></p><div class="grid"><article class="card"><div class="tag">running</div><h2>orchestrator</h2><p>Generated merged performance tables and vector confusion matrix from saved numerical evidence; hashed all 338 source files.</p><small>2026-11-05T13:58:08+08:00</small><p><a href="agent_runs/orchestrator.html">Execution history →</a></p></article><article class="card"><div class="tag">running</div><h2>template_analyst</h2><p>Probe compiled; correcting a supplied header overflow without changing layout.</p><small>2026-11-05T13:56:17+08:00</small><p><a href="agent_runs/template_analyst.html">Execution history →</a></p></article><article class="card"><div class="tag">running</div><h2>inventory_architect</h2><p>Inventory complete: 34 core claims with source locations; now drafting Results and Discussion.</p><small>2026-11-05T13:56:16+08:00</small><p><a href="agent_runs/inventory_architect.html">Execution history →</a></p></article><article class="card"><div class="tag">running</div><h2>reference_auditor</h2><p>Verified 12 primary-source references; now drafting Introduction, Methods and Conclusion.</p><small>2026-11-05T13:58:08+08:00</small><p><a href="agent_runs/reference_auditor.html">Execution history →</a></p></article></div><h2>Monitor scorecard</h2><pre>{
-  &quot;status&quot;: &quot;Setup underway; no monitor verdict yet.&quot;
-}</pre><h2>Execution history</h2><table><tr><th>Time</th><th>Agent / role</th><th>Status</th><th>Activity</th></tr><tr><td>2026-11-05T13:58:08+08:00</td><td>orchestrator</td><td>running</td><td>Generated merged performance tables and vector confusion matrix from saved numerical evidence; hashed all 338 source files.</td></tr><tr><td>2026-11-05T13:58:08+08:00</td><td>reference_auditor</td><td>running</td><td>Verified 12 primary-source references; now drafting Introduction, Methods and Conclusion.</td></tr><tr><td>2026-11-05T13:56:37+08:00</td><td>reference_auditor</td><td>reviewed</td><td>Verified 12 retained references against primary records; cleaned refs.bib and setup citation report ready; awaiting manuscript support check.</td></tr><tr><td>2026-11-05T13:56:17+08:00</td><td>orchestrator</td><td>running</td><td>Dashboard opened; curating compact tables and a print-readable confusion matrix.</td></tr><tr><td>2026-11-05T13:56:17+08:00</td><td>template_analyst</td><td>running</td><td>Probe compiled; correcting a supplied header overflow without changing layout.</td></tr><tr><td>2026-11-05T13:56:16+08:00</td><td>inventory_architect</td><td>running</td><td>Inventory complete: 34 core claims with source locations; now drafting Results and Discussion.</td></tr><tr><td>2026-11-05T13:54:14+08:00</td><td>reference_auditor</td><td>running</td><td>Verifying retained source bibliography through primary web records.</td></tr><tr><td>2026-11-05T13:54:14+08:00</td><td>inventory_architect</td><td>running</td><td>Mapping source claims, figures, tables, and section budgets.</td></tr><tr><td>2026-11-05T13:54:13+08:00</td><td>template_analyst</td><td>running</td><td>Extracting exact class layout and compiling a measurement probe.</td></tr><tr><td>2026-11-05T13:54:12+08:00</td><td>orchestrator</td><td>running</td><td>Inspecting source and coordinating setup; writing remains read-only.</td></tr></table></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper execution dashboard</title><style>body{background:#101924;color:#edf2f7;font:16px system-ui;margin:0;padding:36px;max-width:1300px}h1{font-size:32px}p{color:#b6c5d6}a{color:#70cfff} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{background:#1c2b3b;border:1px solid #385169;border-radius:12px;padding:20px}.tag{color:#7ce3bb;text-transform:uppercase;font-size:12px;letter-spacing:1px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #385169;text-align:left}small{color:#a8b9ca}</style></head><body><div class="tag">FYP → journal paper · live local monitor</div><h1>Paper execution dashboard</h1><p>Refreshes every 8 seconds. Status reflects recorded agent milestones; checker verdicts appear only after review.</p><p><a href="main.pdf">Paper PDF</a> · <a href="progress.md">Progress log</a> · <a href="issues.md">Issues</a> · <a href="report.md">Final report</a></p><div class="grid"><article class="card"><div class="tag">passed</div><h2>orchestrator</h2><p>Iteration 1: seven Letter pages; all command and independent checker items pass; monitor quality 8.5/10.</p><small>2026-11-05T14:11:12+08:00</small><p><a href="agent_runs/orchestrator.html">Execution history →</a></p></article><article class="card"><div class="tag">passed</div><h2>template_analyst</h2><p>Iteration 1: all 36 visual checks pass; template geometry preserved.</p><small>2026-11-05T14:11:12+08:00</small><p><a href="agent_runs/template_analyst.html">Execution history →</a></p></article><article class="card"><div class="tag">passed</div><h2>inventory_architect</h2><p>Iteration 1: fidelity, Results/Discussion and quality all pass; independent score 8.5/10.</p><small>2026-11-05T14:11:12+08:00</small><p><a href="agent_runs/inventory_architect.html">Execution history →</a></p></article><article class="card"><div class="tag">passed</div><h2>reference_auditor</h2><p>Iteration 1: all five citation categories pass; 20 citation commands and 12 real references verified.</p><small>2026-11-05T14:11:12+08:00</small><p><a href="agent_runs/reference_auditor.html">Execution history →</a></p></article></div><h2>Monitor scorecard</h2><pre>{
+  &quot;iteration&quot;: 1,
+  &quot;updated&quot;: &quot;2026-11-05T14:11:12+08:00&quot;,
+  &quot;FORMAT&quot;: {
+    &quot;paper_size&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;pdfinfo: 612 x 792 pt Letter on every page.&quot;
+    },
+    &quot;margins&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Unchanged supplied class; measured geometry in template_spec.md.&quot;
+    },
+    &quot;columns&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;journal,twoside,web with native two columns.&quot;
+    },
+    &quot;font_sizes_per_element&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Class-native body/title/abstract/headings/captions/table/reference sizes; template_spec.md and visual audit.&quot;
+    },
+    &quot;heading_style&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Native section/subsection commands and unnumbered References heading.&quot;
+    },
+    &quot;caption_style&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Native figure/table captions; final-size independent visual audit.&quot;
+    },
+    &quot;reference_format&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;cite + vendored official IEEEtran.bst; independent citation audit.&quot;
+    },
+    &quot;page_count_at_most_eight&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;7 pages including references.&quot;
+    },
+    &quot;build_no_errors_undefined_or_large_overfull&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;latexmk exit 0; overfull boxes []; errors [].&quot;
+    },
+    &quot;abstract&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;216 counted words; single paragraph without citations.&quot;
+    }
+  },
+  &quot;FIDELITY&quot;: {
+    &quot;numeric_claim_traceability&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;All manuscript decimals trace in audit/checks_iter1.json; every Results paragraph maps to C01-C34 in claims_used.md. Table macro-F1 means/SD match the six original performance tables, selection summaries match stability.tex and evidence CSV, and conventional/SHAP entries match the source rows. Observation 17 probability 0.1600 is explicitly recorded at writing/chapter4/sections/4_6_shap_interpretation.tex:48; expanded validator source coverage now recognizes it.&quot;
+    },
+    &quot;aggregation_units_and_test_identity&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Methods identifies ppm, dimensionless shares/metrics, sample fold SD and pooled versus mean-fold metrics. Results retains 0.7795 fold mean versus 0.779761 pooled macro-F1. Wilcoxon family is 15 comparisons; exact McNemar family is three comparisons on resolved subsets.&quot;
+    },
+    &quot;methods_match_active_source&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Methods agrees with writing/chap3.tex on five gases, existing ratios, A1-A5 definitions, 651 candidates, safe-division threshold, training-only selection/scaling, 10-fold seed42 evaluation, fixed classifier settings, MLJAR internal split and bounded held-out attribution. No SMOTE, locked external test cohort, measured runtime or downstream tuning is invented.&quot;
+    },
+    &quot;no_unsupported_empirical_or_causal_claims&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;RF selection benefit is dimensionality reduction with descriptive performance similarity, not significant superiority or equivalence. Discussion labels mechanisms as possible explanations, limits conventional comparisons by cohort/taxonomy, and denies causal/calibration/generalisation conclusions. The original/rerun A4 MLP difference is disclosed without an invented cause.&quot;
+    },
+    &quot;source_preservation&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;audit/checks_iter1.json reports writing_unchanged=true and changed_writing=[]; active-source scope excludes unused legacy chapters/placeholders.&quot;
+    },
+    &quot;command_decimal_trace&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;All manuscript decimal values traced to active-source copies or saved evidence with explicit rounding.&quot;
+    },
+    &quot;command_source_hashes&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;All 338 original source file hashes unchanged.&quot;
+    }
+  },
+  &quot;CITATIONS&quot;: {
+    &quot;existence&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;All 12 references located in primary publisher, proceedings, standard-owner or author-submitted records; URLs below.&quot;
+    },
+    &quot;metadata&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Authors, titles, dates, venues, volume, pages/article identifiers and DOI fields match records; preprint version explicit.&quot;
+    },
+    &quot;support&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;All 20 citation commands checked sentence by sentence; citation_report.md maps every occurrence to scope; no assigned fixes.&quot;
+    },
+    &quot;style&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;12 cited = 12 BibTeX = 12 generated entries; symmetric differences zero; first-citation ordering; native IEEEtran output; BibTeX warnings zero.&quot;
+    },
+    &quot;quality&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;No possibly fabricated entries, retraction notice or positive predatory-venue evidence found; older foundations balanced by 2023-2025 DGA application work; no known author self-citation.&quot;
+    }
+  },
+  &quot;RESULTS_DISCUSSION&quot;: {
+    &quot;findings_ordered_by_contribution&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Results orders classification/representation findings, selection/stability/overlap, held-out errors, resolved conventional comparisons and attribution. This differs from the thesis expansion-first chapter order and follows the paper contributions.&quot;
+    },
+    &quot;evidence_first_objective_results&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Results paragraphs lead with observed ranking, change, count, non-rejection, discrepancy or attribution, followed by exact evidence and relevant objects. No physical mechanism or practical deployment effect is inferred in Results.&quot;
+    },
+    &quot;discussion_interprets_and_compares_prior_work&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Discussion relates selection to Guyon/Elisseeff, contrasts scope with Mirowski/LeCun and Dladla/Thango, situates conventional context with Ali et al., and bounds interpretation with SHAP/TreeSHAP and CV sources. No unsupported cross-study numeric ranking is asserted. Final source support is separately owned by the citation verifier.&quot;
+    },
+    &quot;limitations_no_overclaiming&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Explicit limitations cover provenance, labels, ratio safeguards, equipment independence, absent external cohort, model selection on reported CV, overlapping folds, single seed, fixed configurations, MLP discrepancy, missing replay artifacts, unmeasured calibration/runtime and disabled additivity. Non-significance is not called equivalence.&quot;
+    },
+    &quot;practical_implications_specific_future_work&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Discussion prioritizes class-specific acceptance criteria and expert error review; documented provenance, external/equipment-grouped evaluation, repeated partitions, training-only tuning, runtime/memory/calibration measurements and complete attribution/model retention are concrete future experiments, expressly not completed outcomes.&quot;
+    }
+  },
+  &quot;VISUALS&quot;: {
+    &quot;0.purpose&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;0.caption&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;0.readability&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;0.table_quality&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;0.accuracy&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;0.integration&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;1.purpose&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;1.caption&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;1.readability&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;1.table_quality&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;1.accuracy&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;1.integration&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;2.purpose&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;2.caption&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;2.readability&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;2.table_quality&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;2.accuracy&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;2.integration&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;3.purpose&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;3.caption&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;3.readability&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;3.labels&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;3.accuracy&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;3.integration&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;4.purpose&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;4.caption&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;4.readability&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;4.table_quality&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;4.accuracy&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;4.integration&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;5.purpose&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;5.caption&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;5.readability&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;5.table_quality&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;5.accuracy&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    },
+    &quot;5.integration&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer artifact.&quot;
+    }
+  },
+  &quot;QUALITY&quot;: {
+    &quot;clear_contribution_in_abstract_and_introduction&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;216-word abstract states dimensionality/performance/error/attribution question, principal numeric findings and evidence limits. Introduction asks the reduction-with-performance question and states four concrete contributions. All abstract numbers also appear in Results.&quot;
+    },
+    &quot;logical_flow_and_journal_register&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Compiled text progresses from bounded research question to reproducible representation/evaluation description, evidence, interpretation and concise conclusion. Tutorial classifier taxonomy and thesis chapter narration are removed. Some repeated caveats are justified by preventing a standalone Results/abstract misreading.&quot;
+    },
+    &quot;consistent_terms_and_symbols&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;A1-A5, fold-specific selected variables, mean macro-F1, pooled predictions, Jaccard, safe division D, gas shares and five-gas total are consistently defined and used. RF/SVM-RBF/kNN/MLP and class codes are defined in body. Minor mixed behavior/behaviour spelling is cosmetic, not a terminology inconsistency.&quot;
+    },
+    &quot;no_thesis_style_leftovers&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Command scan and audit/checks_iter1.json find no &#x27;this chapter&#x27;, &#x27;this thesis&#x27;, TODO or TBD in manuscript sections. No inactive thesis placeholder claims are imported.&quot;
+    },
+    &quot;overall_score_at_least_eight&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Score 8.5/10: the paper has a focused empirical contribution, complete numerical trace, clear separation of findings and interpretation, and unusually explicit validation limits. It is limited by the source&#x27;s unverified data provenance and incomplete retrospective computational artifacts; these are honestly disclosed rather than repaired through invented evidence.&quot;
+    }
+  },
+  &quot;overall_quality_score&quot;: 8.5,
+  &quot;quality_reasons&quot;: [
+    &quot;Focused contribution combines dimensionality, prediction, stability and error attribution instead of claiming a new algorithm.&quot;,
+    &quot;All principal numbers are source-traceable and key aggregation/statistical distinctions are preserved.&quot;,
+    &quot;Discussion compares prior work by task and supports practical validation priorities without causal or external-performance claims.&quot;,
+    &quot;The source study still has limited provenance and retrospective replay, honestly disclosed. The assembler has resolved the isolated Discussion heading without changing the seven-page count or compressing layout. Mixed British/American spelling is cosmetic.&quot;
+  ],
+  &quot;pages&quot;: 7,
+  &quot;all_pass&quot;: true,
+  &quot;consecutive_passing_iterations&quot;: 1,
+  &quot;summary_counts&quot;: {
+    &quot;FORMAT&quot;: {
+      &quot;pass&quot;: 10,
+      &quot;fail&quot;: 0
+    },
+    &quot;FIDELITY&quot;: {
+      &quot;pass&quot;: 7,
+      &quot;fail&quot;: 0
+    },
+    &quot;CITATIONS&quot;: {
+      &quot;pass&quot;: 5,
+      &quot;fail&quot;: 0
+    },
+    &quot;RESULTS_DISCUSSION&quot;: {
+      &quot;pass&quot;: 5,
+      &quot;fail&quot;: 0
+    },
+    &quot;VISUALS&quot;: {
+      &quot;pass&quot;: 36,
+      &quot;fail&quot;: 0
+    },
+    &quot;QUALITY&quot;: {
+      &quot;pass&quot;: 5,
+      &quot;fail&quot;: 0
+    }
+  },
+  &quot;checks_evidence&quot;: &quot;audit/checks_iter1.json&quot;,
+  &quot;independent_reports&quot;: [
+    &quot;monitor_review_iter1.json&quot;,
+    &quot;citation_review_iter1.json&quot;,
+    &quot;visuals_review_iter1.json&quot;
+  ],
+  &quot;definition_of_done&quot;: {
+    &quot;build&quot;: true,
+    &quot;pages_and_size&quot;: true,
+    &quot;two_consecutive_passing_monitor_iterations&quot;: false,
+    &quot;report_exists&quot;: true
+  }
+}</pre><h2>Execution history</h2><table><tr><th>Time</th><th>Agent / role</th><th>Status</th><th>Activity</th></tr><tr><td>2026-11-05T14:11:12+08:00</td><td>inventory_architect</td><td>passed</td><td>Iteration 1: fidelity, Results/Discussion and quality all pass; independent score 8.5/10.</td></tr><tr><td>2026-11-05T14:11:12+08:00</td><td>template_analyst</td><td>passed</td><td>Iteration 1: all 36 visual checks pass; template geometry preserved.</td></tr><tr><td>2026-11-05T14:11:12+08:00</td><td>reference_auditor</td><td>passed</td><td>Iteration 1: all five citation categories pass; 20 citation commands and 12 real references verified.</td></tr><tr><td>2026-11-05T14:11:12+08:00</td><td>orchestrator</td><td>passed</td><td>Iteration 1: seven Letter pages; all command and independent checker items pass; monitor quality 8.5/10.</td></tr><tr><td>2026-11-05T14:09:24+08:00</td><td>reference_auditor</td><td>pass</td><td>Iteration 1 citation verification passes: 12 real references, 20 supported citation commands, matching cited/listed sets, native IEEE style, no fixes.</td></tr><tr><td>2026-11-05T14:06:35+08:00</td><td>reference_auditor</td><td>reviewing</td><td>Checking all final citation sentences and IEEE reference rendering.</td></tr><tr><td>2026-11-05T14:06:35+08:00</td><td>template_analyst</td><td>reviewing</td><td>Checking every final-size visual, caption, value and printed first-mention order.</td></tr><tr><td>2026-11-05T14:06:35+08:00</td><td>orchestrator</td><td>checking</td><td>Complete paper compiles to seven Letter pages. Independent citation, visuals, fidelity and quality checks running.</td></tr><tr><td>2026-11-05T13:59:21+08:00</td><td>template_analyst</td><td>running</td><td>Measured template capacity and fixed supplied header; drafting source-grounded abstract.</td></tr><tr><td>2026-11-05T13:59:21+08:00</td><td>inventory_architect</td><td>reviewing</td><td>Results and Discussion complete with source trace; checking fidelity and quality pending assembly.</td></tr><tr><td>2026-11-05T13:59:11+08:00</td><td>reference_auditor</td><td>writing_complete</td><td>Introduction, Methods and Conclusion drafted from source with verified citations and explicit validation limits; awaiting assembly and final citation check.</td></tr><tr><td>2026-11-05T13:58:08+08:00</td><td>orchestrator</td><td>running</td><td>Generated merged performance tables and vector confusion matrix from saved numerical evidence; hashed all 338 source files.</td></tr><tr><td>2026-11-05T13:58:08+08:00</td><td>reference_auditor</td><td>running</td><td>Verified 12 primary-source references; now drafting Introduction, Methods and Conclusion.</td></tr><tr><td>2026-11-05T13:56:37+08:00</td><td>reference_auditor</td><td>reviewed</td><td>Verified 12 retained references against primary records; cleaned refs.bib and setup citation report ready; awaiting manuscript support check.</td></tr><tr><td>2026-11-05T13:56:17+08:00</td><td>orchestrator</td><td>running</td><td>Dashboard opened; curating compact tables and a print-readable confusion matrix.</td></tr><tr><td>2026-11-05T13:56:17+08:00</td><td>template_analyst</td><td>running</td><td>Probe compiled; correcting a supplied header overflow without changing layout.</td></tr><tr><td>2026-11-05T13:56:16+08:00</td><td>inventory_architect</td><td>running</td><td>Inventory complete: 34 core claims with source locations; now drafting Results and Discussion.</td></tr><tr><td>2026-11-05T13:54:14+08:00</td><td>reference_auditor</td><td>running</td><td>Verifying retained source bibliography through primary web records.</td></tr><tr><td>2026-11-05T13:54:14+08:00</td><td>inventory_architect</td><td>running</td><td>Mapping source claims, figures, tables, and section budgets.</td></tr><tr><td>2026-11-05T13:54:13+08:00</td><td>template_analyst</td><td>running</td><td>Extracting exact class layout and compiling a measurement probe.</td></tr><tr><td>2026-11-05T13:54:12+08:00</td><td>orchestrator</td><td>running</td><td>Inspecting source and coordinating setup; writing remains read-only.</td></tr></table></body></html>

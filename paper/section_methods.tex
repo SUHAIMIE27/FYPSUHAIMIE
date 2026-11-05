@@ -1,0 +1,46 @@
+\section{Materials and Methods}
+\label{sec:methods}
+\subsection{Data and Diagnostic Task}
+The experiments used the supplied cleaned file containing 1,962 labelled observations. Predictors comprised hydrogen (H$_2$), methane (CH$_4$), ethane (C$_2$H$_6$), ethylene (C$_2$H$_4$) and acetylene (C$_2$H$_2$), measured in parts per million (ppm), together with three existing ratio columns. The sample identifier was used for tracing predictions and excluded from model inputs. Carbon monoxide and carbon dioxide were unavailable. The classes were Normal, partial discharge (PD), low-energy discharge (D1), high-energy discharge (D2), and low-, medium- and high-temperature thermal faults (T1, T2 and T3). Their respective counts were 707, 111, 273, 221, 107, 108 and 435.
+
+The supplied input had no missing entries. Retained scripts start from this cleaned file and do not establish its original collection, labelling or cleaning history. Accordingly, upstream outlier removal, imputation and label adjudication are not claimed. The observed class distribution was retained; no synthetic oversampling or other rebalancing was applied. Equipment/source identifiers sufficient to establish transformer-level independence were unavailable, and no independent external test cohort was evaluated.
+
+\subsection{Representations and Algebraic Expansion}
+A1 contained the five gas concentrations. A2 added the supplied methane/hydrogen, acetylene/ethylene and ethylene/ethane ratios, giving eight predictors. These ratio columns were read directly; their upstream zero-denominator treatment cannot be reconstructed from the modelling scripts. A3 retained A2 and added the five-gas sum and five relative shares, giving 14 predictors. With gas concentration $g_j$, these quantities were
+\begin{equation}
+ T=\sum_{j=1}^{5}g_j,\qquad
+ s_j=\begin{cases}g_j/T,&T\ne0,\\0,&T=0.\end{cases}
+\end{equation}
+Non-finite shares were replaced with zero. The sum $T$, denoted \texttt{Total\_5Gas}, is specific to the available gases and is not standard total dissolved combustible gas.
+
+A4 retained A3 and expanded each unordered pair $(a,b)$ using addition, both directed subtractions, absolute difference, both directed divisions and multiplication. Thus $14+7\binom{14}{2}=651$ named candidates were constructed. Division used
+\begin{equation}
+ D(a,b)=\begin{cases}a/b,&|b|>10^{-8},\\0,&|b|\le10^{-8}.\end{cases}
+\end{equation}
+Remaining non-finite values were replaced with zero. This is a numerical convention: a returned zero need not represent a measured zero ratio. Expansion operated independently on each observation, estimating no population parameters and using no labels. Algebraically related variables and combinations with differing units were retained as numerical predictors; each composite was not assigned an established physical mechanism.
+
+\subsection{Training-Fold Selection and Stability}
+Two A5 tracks independently selected from A4. For each outer split, FeatureWiz was fitted to training predictors and labels, with additional feature engineering and target transformation disabled. Its fitted transformation was then applied to the held-out predictors. The saved subset for that fold was supplied to each downstream classifier. There was no supervised pre-filter fitted to all labels.
+
+MLJAR was likewise restricted to outer training data, using a shuffled stratified internal 80:20 training--validation split and seed 42. It minimized multiclass log loss with RF, Extra Trees, Xgboost and LightGBM available internally. Feature selection was enabled; additional golden features, clustering features, ensembling, stacking and error boosting were disabled. The configured budget was 10,000 seconds per outer-fold call, not a measured runtime. A4 columns listed in each saved drop list were excluded. Downstream classifiers were then fitted separately on retained predictors, so reported results concern MLJAR-selected inputs rather than AutoML leaderboard predictions. The internal holdout is not an independent test set or a nested tuning search for the downstream classifiers.
+
+Selection frequency counted outer folds retaining each variable. Jaccard overlap was $J(A,B)=|A\cap B|/|A\cup B|$ for selected sets $A,B$. Within-method stability used all 45 distinct pairs of ten folds; between-method overlap compared matching folds. These comparisons use variable identifiers and do not collapse algebraic equivalents. Fold-pair overlaps are dependent because they share selections.
+
+\subsection{Classifiers and Evaluation}
+Ten shuffled stratified outer folds with random state 42 assigned each observation to one held-out fold. All selection, scaling and fitting learned only from the corresponding training partition. The classifiers were RF, support vector machine with radial basis function kernel (SVM-RBF), Decision Tree (DT), $k$-nearest neighbors (kNN) and multilayer perceptron (MLP). RF used 300 trees and random state 42; DT used random state 42. MLP used one hidden layer of 100 units, at most 3,000 iterations and random state 42. Other estimator settings followed experimental-environment defaults unless explicitly configured. Standard scaling was fitted inside pipelines for SVM-RBF, kNN and MLP; tree models used unscaled inputs. No downstream hyperparameter search was established by these comparisons.
+
+Accuracy measured correct predictions; class precision, recall and F1 were also calculated. Macro-F1 gave equal weight to the seven classes:
+\begin{equation}
+ F_{1,\mathrm{macro}}=\frac{1}{7}\sum_{c=1}^{7}
+ \frac{2P_cR_c}{P_c+R_c},
+\end{equation}
+where $P_c$ and $R_c$ are class precision and recall, and undefined contributions were zero. Fold metrics are arithmetic means and sample standard deviations (SD), not confidence intervals. Pooled out-of-fold predictions supplied the confusion matrix and per-class report; pooled macro-F1 and mean fold macro-F1 are different aggregations. The highest saved mean macro-F1 guided subsequent RF diagnostics, so its score is not an independent confirmation after model selection~\cite{Arlot2010CV}.
+
+Paired representation comparisons used matching-fold macro-F1 for A4, FeatureWiz and MLJAR. Wilcoxon signed-rank tests and paired $t$-tests were saved, with Holm correction across 15 comparisons spanning five classifiers and three representation pairs, separately per test family. Primary results use Wilcoxon tests. Overlapping training sets make this evidence exploratory rather than definitive population inference or an equivalence test. Original-summary MLP A4 scores and a later statistical rerun are distinguished. Supplementary rule comparisons matched predictions by sample identifier and used exact McNemar tests of paired correctness, with Holm correction across three comparisons. Duval and IEC used resolved non-Normal cases; Rogers included Normal and merged D1/D2 into Discharge. Coverage denominators and label spaces thus differ. These comparisons do not independently validate standards compliance of the implemented rules.
+
+The compared configurations describe complete procedures: a selector is refitted for each training partition, followed by the specified classifier. Consequently, selected dimensionality can vary across held-out folds. A mean selected count is a summary of that procedure and does not define a single final feature list. Similarly, reduction in predictor count alone does not establish measured training-time, memory or inference-time savings.
+
+\subsection{Held-Out Attribution}
+The interpretation script reconstructed the outer folds, refitted the 300-tree RF with each saved FeatureWiz subset, and checked predicted-label agreement with saved diagnostics before applying Tree SHAP to held-out predictors~\cite{Lundberg2017SHAP,Lundberg2019TreeSHAP}. Global importance averaged absolute attribution across all held-out observations and class outputs, with zero contribution where a feature was unselected. Class-output importance averaged across all observations, not only that reference class. Normalized feature-family shares are attribution shares, not explained variance.
+
+Local cases were deliberately chosen and retained only their 15 largest absolute contributions. Maximum predicted probabilities were not established as calibrated confidence. The original additivity check was disabled; full attribution tensors, expected-value arrays and serialized selected RF models were not retained. Available summaries therefore support aggregation and case-metadata checks, but not complete model replay or additive probability reconstruction.

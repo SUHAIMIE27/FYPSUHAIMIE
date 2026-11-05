@@ -1,0 +1,336 @@
+{
+  "iteration": 1,
+  "updated": "2026-11-05T14:11:12+08:00",
+  "FORMAT": {
+    "paper_size": {
+      "status": "pass",
+      "evidence": "pdfinfo: 612 x 792 pt Letter on every page."
+    },
+    "margins": {
+      "status": "pass",
+      "evidence": "Unchanged supplied class; measured geometry in template_spec.md."
+    },
+    "columns": {
+      "status": "pass",
+      "evidence": "journal,twoside,web with native two columns."
+    },
+    "font_sizes_per_element": {
+      "status": "pass",
+      "evidence": "Class-native body/title/abstract/headings/captions/table/reference sizes; template_spec.md and visual audit."
+    },
+    "heading_style": {
+      "status": "pass",
+      "evidence": "Native section/subsection commands and unnumbered References heading."
+    },
+    "caption_style": {
+      "status": "pass",
+      "evidence": "Native figure/table captions; final-size independent visual audit."
+    },
+    "reference_format": {
+      "status": "pass",
+      "evidence": "cite + vendored official IEEEtran.bst; independent citation audit."
+    },
+    "page_count_at_most_eight": {
+      "status": "pass",
+      "evidence": "7 pages including references."
+    },
+    "build_no_errors_undefined_or_large_overfull": {
+      "status": "pass",
+      "evidence": "latexmk exit 0; overfull boxes []; errors []."
+    },
+    "abstract": {
+      "status": "pass",
+      "evidence": "216 counted words; single paragraph without citations."
+    }
+  },
+  "FIDELITY": {
+    "numeric_claim_traceability": {
+      "status": "pass",
+      "evidence": "All manuscript decimals trace in audit/checks_iter1.json; every Results paragraph maps to C01-C34 in claims_used.md. Table macro-F1 means/SD match the six original performance tables, selection summaries match stability.tex and evidence CSV, and conventional/SHAP entries match the source rows. Observation 17 probability 0.1600 is explicitly recorded at writing/chapter4/sections/4_6_shap_interpretation.tex:48; expanded validator source coverage now recognizes it."
+    },
+    "aggregation_units_and_test_identity": {
+      "status": "pass",
+      "evidence": "Methods identifies ppm, dimensionless shares/metrics, sample fold SD and pooled versus mean-fold metrics. Results retains 0.7795 fold mean versus 0.779761 pooled macro-F1. Wilcoxon family is 15 comparisons; exact McNemar family is three comparisons on resolved subsets."
+    },
+    "methods_match_active_source": {
+      "status": "pass",
+      "evidence": "Methods agrees with writing/chap3.tex on five gases, existing ratios, A1-A5 definitions, 651 candidates, safe-division threshold, training-only selection/scaling, 10-fold seed42 evaluation, fixed classifier settings, MLJAR internal split and bounded held-out attribution. No SMOTE, locked external test cohort, measured runtime or downstream tuning is invented."
+    },
+    "no_unsupported_empirical_or_causal_claims": {
+      "status": "pass",
+      "evidence": "RF selection benefit is dimensionality reduction with descriptive performance similarity, not significant superiority or equivalence. Discussion labels mechanisms as possible explanations, limits conventional comparisons by cohort/taxonomy, and denies causal/calibration/generalisation conclusions. The original/rerun A4 MLP difference is disclosed without an invented cause."
+    },
+    "source_preservation": {
+      "status": "pass",
+      "evidence": "audit/checks_iter1.json reports writing_unchanged=true and changed_writing=[]; active-source scope excludes unused legacy chapters/placeholders."
+    },
+    "command_decimal_trace": {
+      "status": "pass",
+      "evidence": "All manuscript decimal values traced to active-source copies or saved evidence with explicit rounding."
+    },
+    "command_source_hashes": {
+      "status": "pass",
+      "evidence": "All 338 original source file hashes unchanged."
+    }
+  },
+  "CITATIONS": {
+    "existence": {
+      "status": "pass",
+      "evidence": "All 12 references located in primary publisher, proceedings, standard-owner or author-submitted records; URLs below."
+    },
+    "metadata": {
+      "status": "pass",
+      "evidence": "Authors, titles, dates, venues, volume, pages/article identifiers and DOI fields match records; preprint version explicit."
+    },
+    "support": {
+      "status": "pass",
+      "evidence": "All 20 citation commands checked sentence by sentence; citation_report.md maps every occurrence to scope; no assigned fixes."
+    },
+    "style": {
+      "status": "pass",
+      "evidence": "12 cited = 12 BibTeX = 12 generated entries; symmetric differences zero; first-citation ordering; native IEEEtran output; BibTeX warnings zero."
+    },
+    "quality": {
+      "status": "pass",
+      "evidence": "No possibly fabricated entries, retraction notice or positive predatory-venue evidence found; older foundations balanced by 2023-2025 DGA application work; no known author self-citation."
+    }
+  },
+  "RESULTS_DISCUSSION": {
+    "findings_ordered_by_contribution": {
+      "status": "pass",
+      "evidence": "Results orders classification/representation findings, selection/stability/overlap, held-out errors, resolved conventional comparisons and attribution. This differs from the thesis expansion-first chapter order and follows the paper contributions."
+    },
+    "evidence_first_objective_results": {
+      "status": "pass",
+      "evidence": "Results paragraphs lead with observed ranking, change, count, non-rejection, discrepancy or attribution, followed by exact evidence and relevant objects. No physical mechanism or practical deployment effect is inferred in Results."
+    },
+    "discussion_interprets_and_compares_prior_work": {
+      "status": "pass",
+      "evidence": "Discussion relates selection to Guyon/Elisseeff, contrasts scope with Mirowski/LeCun and Dladla/Thango, situates conventional context with Ali et al., and bounds interpretation with SHAP/TreeSHAP and CV sources. No unsupported cross-study numeric ranking is asserted. Final source support is separately owned by the citation verifier."
+    },
+    "limitations_no_overclaiming": {
+      "status": "pass",
+      "evidence": "Explicit limitations cover provenance, labels, ratio safeguards, equipment independence, absent external cohort, model selection on reported CV, overlapping folds, single seed, fixed configurations, MLP discrepancy, missing replay artifacts, unmeasured calibration/runtime and disabled additivity. Non-significance is not called equivalence."
+    },
+    "practical_implications_specific_future_work": {
+      "status": "pass",
+      "evidence": "Discussion prioritizes class-specific acceptance criteria and expert error review; documented provenance, external/equipment-grouped evaluation, repeated partitions, training-only tuning, runtime/memory/calibration measurements and complete attribution/model retention are concrete future experiments, expressly not completed outcomes."
+    }
+  },
+  "VISUALS": {
+    "0.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "0.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "0.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "0.table_quality": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "0.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "0.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.table_quality": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.table_quality": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.labels": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.table_quality": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.table_quality": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    }
+  },
+  "QUALITY": {
+    "clear_contribution_in_abstract_and_introduction": {
+      "status": "pass",
+      "evidence": "216-word abstract states dimensionality/performance/error/attribution question, principal numeric findings and evidence limits. Introduction asks the reduction-with-performance question and states four concrete contributions. All abstract numbers also appear in Results."
+    },
+    "logical_flow_and_journal_register": {
+      "status": "pass",
+      "evidence": "Compiled text progresses from bounded research question to reproducible representation/evaluation description, evidence, interpretation and concise conclusion. Tutorial classifier taxonomy and thesis chapter narration are removed. Some repeated caveats are justified by preventing a standalone Results/abstract misreading."
+    },
+    "consistent_terms_and_symbols": {
+      "status": "pass",
+      "evidence": "A1-A5, fold-specific selected variables, mean macro-F1, pooled predictions, Jaccard, safe division D, gas shares and five-gas total are consistently defined and used. RF/SVM-RBF/kNN/MLP and class codes are defined in body. Minor mixed behavior/behaviour spelling is cosmetic, not a terminology inconsistency."
+    },
+    "no_thesis_style_leftovers": {
+      "status": "pass",
+      "evidence": "Command scan and audit/checks_iter1.json find no 'this chapter', 'this thesis', TODO or TBD in manuscript sections. No inactive thesis placeholder claims are imported."
+    },
+    "overall_score_at_least_eight": {
+      "status": "pass",
+      "evidence": "Score 8.5/10: the paper has a focused empirical contribution, complete numerical trace, clear separation of findings and interpretation, and unusually explicit validation limits. It is limited by the source's unverified data provenance and incomplete retrospective computational artifacts; these are honestly disclosed rather than repaired through invented evidence."
+    }
+  },
+  "overall_quality_score": 8.5,
+  "quality_reasons": [
+    "Focused contribution combines dimensionality, prediction, stability and error attribution instead of claiming a new algorithm.",
+    "All principal numbers are source-traceable and key aggregation/statistical distinctions are preserved.",
+    "Discussion compares prior work by task and supports practical validation priorities without causal or external-performance claims.",
+    "The source study still has limited provenance and retrospective replay, honestly disclosed. The assembler has resolved the isolated Discussion heading without changing the seven-page count or compressing layout. Mixed British/American spelling is cosmetic."
+  ],
+  "pages": 7,
+  "all_pass": true,
+  "consecutive_passing_iterations": 1,
+  "summary_counts": {
+    "FORMAT": {
+      "pass": 10,
+      "fail": 0
+    },
+    "FIDELITY": {
+      "pass": 7,
+      "fail": 0
+    },
+    "CITATIONS": {
+      "pass": 5,
+      "fail": 0
+    },
+    "RESULTS_DISCUSSION": {
+      "pass": 5,
+      "fail": 0
+    },
+    "VISUALS": {
+      "pass": 36,
+      "fail": 0
+    },
+    "QUALITY": {
+      "pass": 5,
+      "fail": 0
+    }
+  },
+  "checks_evidence": "audit/checks_iter1.json",
+  "independent_reports": [
+    "monitor_review_iter1.json",
+    "citation_review_iter1.json",
+    "visuals_review_iter1.json"
+  ],
+  "definition_of_done": {
+    "build": true,
+    "pages_and_size": true,
+    "two_consecutive_passing_monitor_iterations": false,
+    "report_exists": true
+  }
+}

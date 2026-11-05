@@ -1,0 +1,75 @@
+{
+  "iteration": 1,
+  "reviewer": "FIGURE & TABLE REVIEWER",
+  "manuscript_edited_by_reviewer": false,
+  "pages_reviewed": [
+    4,
+    5
+  ],
+  "numeric_command_checks": {
+    "performance_cells": 60,
+    "shap_magnitudes": 5,
+    "confusion_total": 1962,
+    "confusion_diagonal": 1681,
+    "all_match": true
+  },
+  "objects": [
+    {
+      "label": "tab:performance",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "tab:statistics",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "tab:selection",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "fig:confusion",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "labels": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "tab:conventional",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass",
+      "resolution": "Curator bolded larger matched-row RF accuracies; PDF page5 inspected. Values unchanged."
+    },
+    {
+      "label": "tab:shap",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    }
+  ],
+  "overall": "pass",
+  "revision_note": "Final iteration1 rereview after curator fixes and Results/Discussion page break; all36 checks pass."
+}
