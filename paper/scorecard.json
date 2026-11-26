@@ -1,6 +1,6 @@
 {
-  "iteration": 3,
-  "updated": "2026-11-27T00:53:08+08:00",
+  "iteration": 4,
+  "updated": "2026-11-27T00:56:07+08:00",
   "FORMAT": {
     "paper_size": {
       "status": "pass",
@@ -46,7 +46,7 @@
   "FIDELITY": {
     "numeric_claim_traceability": {
       "status": "pass",
-      "evidence": "All 120 distinct manuscript decimals occur in the current active source with file/line/text matches in audit/fidelity_trace_iter3.json. Exact 30-cell macro-F1 comparison passes. Contextual reading confirms class, selection, error, coverage, test and local-attribution quantities match their source meanings; all abstract result numbers recur in Results."
+      "evidence": "All 120 distinct manuscript decimals occur in the current active source with file/line/text matches in audit/fidelity_trace_iter4.json. Exact 30-cell macro-F1 comparison passes. Contextual reading confirms class, selection, error, coverage, test and local-attribution quantities match their source meanings; all abstract result numbers recur in Results."
     },
     "aggregation_units_and_test_identity": {
       "status": "pass",
@@ -62,7 +62,7 @@
     },
     "source_preservation": {
       "status": "pass",
-      "evidence": "Current execution baseline contains338 writing files; checks_iter3.json confirms identical contents and membership. Historical19-file drift is preserved separately in source_hashes_original.json and source_drift_20261127.json; six framing-only changes were reviewed and copied under paper. No writing edits occurred."
+      "evidence": "Current execution baseline contains338 writing files; checks_iter4.json confirms identical contents and membership. Historical19-file drift is preserved separately in source_hashes_original.json and source_drift_20261127.json; six framing-only changes were reviewed and copied under paper. No writing edits occurred."
     },
     "command_decimal_trace": {
       "status": "pass",
@@ -294,7 +294,7 @@
   ],
   "pages": 7,
   "all_pass": true,
-  "consecutive_passing_iterations": 3,
+  "consecutive_passing_iterations": 4,
   "summary_counts": {
     "FORMAT": {
       "pass": 10,
@@ -321,11 +321,11 @@
       "fail": 0
     }
   },
-  "checks_evidence": "audit/checks_iter3.json",
+  "checks_evidence": "audit/checks_iter4.json",
   "independent_reports": [
-    "monitor_review_iter3.json",
-    "citation_review_iter3.json",
-    "visuals_review_iter3.json"
+    "monitor_review_iter4.json",
+    "citation_review_iter4.json",
+    "visuals_review_iter4.json"
   ],
   "definition_of_done": {
     "build": true,

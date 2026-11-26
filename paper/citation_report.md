@@ -1,5 +1,7 @@
 # Citation verification: current review, 27 November 2026
 
+Iteration 4: PASS after iteration 3 commit `bc0a974` and the iteration 4 rebuild. The checker reread all current citation-bearing Introduction, Methods and Discussion text, checked no manuscript/bibliography diff from that commit, reran citation/key/warning checks and verified that all reviewed source, bibliography and PDF hashes match iteration 3. The final PDF SHA256 is `7743c8c3072cc47af0f900b115c404d7dc871f12c38e8ae3f0ebcb72d84229be`. Counts remain 20 citation commands, 12 cited/BibTeX/listed entries and zero warnings or unresolved references/citations. `citation_review_iter4.json` binds this second review to that final artifact. Same-session primary evidence below remains applicable; fresh IEEE/arXiv retrieval confirmed records again, while repeated MDPI notes requests returned HTTP 429, so the earlier same-session version-note results were retained. No checker edits to paper or bibliography were needed.
+
 Iteration 3: PASS. The independent citation checker reread all 20 current citation commands, the 12 cleaned BibTeX records and the generated IEEE bibliography. Fresh web search and primary-record retrieval confirmed existence, metadata and sentence support for all 12 retained references. No manuscript or bibliography was edited. `citation_review_iter3.json` records current file hashes; `audit/review_citations_current.py --iteration 3` records executable completeness and warning checks.
 
 | Reference | Exists | Metadata | Supports claim | Style | Fresh primary evidence / fix |

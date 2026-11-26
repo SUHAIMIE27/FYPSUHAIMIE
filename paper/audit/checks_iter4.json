@@ -1,0 +1,225 @@
+{
+  "iteration": 4,
+  "pages": 7,
+  "page_sizes_pdf_pt": [
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ]
+  ],
+  "checks": {
+    "latexmk_exit_zero": true,
+    "pdfinfo_exit_zero": true,
+    "no_errors_or_undefined_references_citations": true,
+    "no_overfull_box_above_5pt": true,
+    "page_limit": true,
+    "template_paper_size": true,
+    "class_unchanged": true,
+    "generic_style_unchanged": true,
+    "no_layout_compression_commands": true,
+    "writing_unchanged": true,
+    "cited_bib_list_equality": true,
+    "abstract_word_limit": true,
+    "no_abstract_citations": true,
+    "all_manuscript_decimals_trace": true,
+    "no_thesis_style_leftovers": true,
+    "all_deliverables_exist": true
+  },
+  "build_returncode": 0,
+  "errors": [],
+  "overfull_pt": [],
+  "abstract_word_count": 216,
+  "untraced_decimals": [],
+  "changed_writing": [],
+  "citation_keys": [
+    "Ali2023ConventionalDGA",
+    "Arlot2010CV",
+    "Breiman2001RF",
+    "Dladla2025SLR",
+    "Guyon2003FS",
+    "IEC60599",
+    "IEEEC57104",
+    "Laburu2024Insights",
+    "Lundberg2017SHAP",
+    "Lundberg2019TreeSHAP",
+    "Mirowski2012DGA",
+    "Wang2023Imbalanced"
+  ],
+  "section_start_pages": {
+    "introduction": 1,
+    "methods": 2,
+    "results": 3,
+    "discussion": 6,
+    "conclusion": 7
+  },
+  "font_spans": [
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 8.91,
+      "characters": 25090
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 7.13,
+      "characters": 2319
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 8.42,
+      "characters": 1553
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 5.9,
+      "characters": 1116
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 8.85,
+      "characters": 678
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 7.37,
+      "characters": 496
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 9.22,
+      "characters": 486
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 6.45,
+      "characters": 407
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 7.08,
+      "characters": 390
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 6.87,
+      "characters": 226
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 10.3,
+      "characters": 117
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 22.12,
+      "characters": 89
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 7.52,
+      "characters": 45
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 6.19,
+      "characters": 36
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 10.14,
+      "characters": 34
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 7.96,
+      "characters": 32
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 9.4,
+      "characters": 28
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 5.31,
+      "characters": 20
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 7.17,
+      "characters": 18
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 6.58,
+      "characters": 13
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 4.42,
+      "characters": 11
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 8.59,
+      "characters": 10
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 7.69,
+      "characters": 10
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 44.54,
+      "characters": 9
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 21.95,
+      "characters": 5
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 6.38,
+      "characters": 4
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 8.46,
+      "characters": 2
+    },
+    {
+      "font": "extracted_word_height",
+      "pdf_pt": 26.46,
+      "characters": 1
+    }
+  ],
+  "pdf_sha256": "7743c8c3072cc47af0f900b115c404d7dc871f12c38e8ae3f0ebcb72d84229be",
+  "template_authority": "C:\\Users\\USER\\Downloads\\JBHI_LaTex_Template_f\\IEEE-TJ-color-latex-template",
+  "source_file_count": 338,
+  "added_writing": []
+}

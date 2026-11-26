@@ -1,0 +1,336 @@
+{
+  "iteration": 4,
+  "updated": "2026-11-27T00:56:07+08:00",
+  "FORMAT": {
+    "paper_size": {
+      "status": "pass",
+      "evidence": "pdfinfo: 612 x 792 pt Letter on every page."
+    },
+    "margins": {
+      "status": "pass",
+      "evidence": "Unchanged supplied class; measured geometry in template_spec.md."
+    },
+    "columns": {
+      "status": "pass",
+      "evidence": "journal,twoside,web with native two columns."
+    },
+    "font_sizes_per_element": {
+      "status": "pass",
+      "evidence": "Class-native body/title/abstract/headings/captions/table/reference sizes; template_spec.md and visual audit."
+    },
+    "heading_style": {
+      "status": "pass",
+      "evidence": "Native section/subsection commands and unnumbered References heading."
+    },
+    "caption_style": {
+      "status": "pass",
+      "evidence": "Native figure/table captions; final-size independent visual audit."
+    },
+    "reference_format": {
+      "status": "pass",
+      "evidence": "cite + vendored official IEEEtran.bst; independent citation audit."
+    },
+    "page_count_at_most_eight": {
+      "status": "pass",
+      "evidence": "7 pages including references."
+    },
+    "build_no_errors_undefined_or_large_overfull": {
+      "status": "pass",
+      "evidence": "latexmk exit 0; overfull boxes []; errors []."
+    },
+    "abstract": {
+      "status": "pass",
+      "evidence": "216 counted words; single paragraph without citations."
+    }
+  },
+  "FIDELITY": {
+    "numeric_claim_traceability": {
+      "status": "pass",
+      "evidence": "All 120 distinct manuscript decimals occur in the current active source with file/line/text matches in audit/fidelity_trace_iter4.json. Exact 30-cell macro-F1 comparison passes. Contextual reading confirms class, selection, error, coverage, test and local-attribution quantities match their source meanings; all abstract result numbers recur in Results."
+    },
+    "aggregation_units_and_test_identity": {
+      "status": "pass",
+      "evidence": "Methods defines ppm, dimensionless shares/metrics, sample fold SD, seven-class macro-F1, pooled versus fold aggregates. Tests retain 15 Wilcoxon comparisons and three exact McNemar comparisons; resolved-set coverage denominators and collapsed Rogers taxonomy are explicit."
+    },
+    "methods_match_active_source": {
+      "status": "pass",
+      "evidence": "Read current chap3 against Methods: A1-A5 dimensions/operations, 1e-8 division convention, training-only selectors/scalers, 10 folds and seed42, RF300/MLP100/3000 settings, internal stratified80:20 log-loss MLJAR selection, configured10000-second budget and held-out attribution agree. No oversampling, new tuning, measured runtime or external evaluation is asserted."
+    },
+    "no_unsupported_empirical_or_causal_claims": {
+      "status": "pass",
+      "evidence": "Results retains original/rerun MLP discrepancy with no inferred cause; RF non-rejection is not called equivalence or superiority. Discussion identifies possible redundancy/scale mechanisms as untested, distinguishes conditional conventional comparisons and rules out causal, calibrated, population or deployment conclusions."
+    },
+    "source_preservation": {
+      "status": "pass",
+      "evidence": "Current execution baseline contains338 writing files; checks_iter4.json confirms identical contents and membership. Historical19-file drift is preserved separately in source_hashes_original.json and source_drift_20261127.json; six framing-only changes were reviewed and copied under paper. No writing edits occurred."
+    },
+    "command_decimal_trace": {
+      "status": "pass",
+      "evidence": "All manuscript decimal values traced to active-source copies or saved evidence with explicit rounding."
+    },
+    "command_source_hashes": {
+      "status": "pass",
+      "evidence": "All 338 writing files unchanged against this execution's baseline; historical drift retained separately."
+    }
+  },
+  "CITATIONS": {
+    "existence": {
+      "status": "pass",
+      "evidence": "Fresh primary web search/open on 27 November 2026 located all 12 standards, publisher, proceedings or author-submitted records; URLs and support mapping in citation_report.md."
+    },
+    "metadata": {
+      "status": "pass",
+      "evidence": "Compared all 12 BibTeX entries with primary author/title/year/venue/volume/pages/article identifier and DOI records. IEC edition 4.0 and Tree SHAP v3 date explicitly confirmed. No mismatch found."
+    },
+    "support": {
+      "status": "pass",
+      "evidence": "Read all current citation-bearing sentences and primary abstracts/relevant text. All 20 commands retain support: Wang augmentation/class metrics; Laburu sections 3-7 representations/oversampling/four merged classes; Mirowski failure prediction/log transform; feature selection, RF, SHAP and CV sources support their bounded attachments."
+    },
+    "style": {
+      "status": "pass",
+      "evidence": "Current command extraction confirms 12 cited=12 BibTeX=12 generated entries, zero symmetric differences, zero BibTeX warnings and zero undefined references/citations. Full IEEEtran-generated bibliography read in citation order."
+    },
+    "quality": {
+      "status": "pass",
+      "evidence": "No possibly fabricated reference or retraction notice found in inspected primary records and targeted recent-paper searches. MDPI version notes show updates without retraction. Older algorithm/validation foundations are balanced by 2023-2025 DGA work; no FYP-author self-citation identified."
+    }
+  },
+  "RESULTS_DISCUSSION": {
+    "findings_ordered_by_contribution": {
+      "status": "pass",
+      "evidence": "Classification and representation effects precede dimensionality/stability/overlap, held-out class errors, resolved conventional comparisons and attribution. This follows the four Introduction contributions rather than the source chapter order."
+    },
+    "evidence_first_objective_results": {
+      "status": "pass",
+      "evidence": "Each Results subsection leads with observed data or a descriptive finding, then supplies exact quantities and a table/figure where relevant. Physical explanations and operational recommendations occur in Discussion. Inferential qualifications remain adjacent to tests and case evidence."
+    },
+    "discussion_interprets_and_compares_prior_work": {
+      "status": "pass",
+      "evidence": "Discussion explains what lower dimension and low identifier agreement support, compares task/representation scope with Guyon, Mirowski and Dladla, situates conventional context with Ali, and bounds explanation/evaluation with SHAP and CV sources. It supplies no cross-study numeric ranking."
+    },
+    "limitations_no_overclaiming": {
+      "status": "pass",
+      "evidence": "Provenance, labels, ratio safeguards, equipment independence, missing external cohort, same-CV configuration choice, overlapping folds, single seed, default settings, MLP discrepancy, calibration/runtime and missing explanation replay are explicit. Causes of class errors remain unestablished."
+    },
+    "practical_implications_specific_future_work": {
+      "status": "pass",
+      "evidence": "Concrete future work covers verified diagnoses, equipment-grouped/external evaluation reserved before model choice, expert T1/discharge review, repeated training-only tuning and selection assessment, resource/calibration measurements and complete model/SHAP retention. These are proposed, not claimed outcomes."
+    }
+  },
+  "VISUALS": {
+    "0.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "0.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "0.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "0.table_quality": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "0.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "0.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.table_quality": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "1.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.table_quality": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "2.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.labels": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "3.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.table_quality": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "4.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.purpose": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.caption": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.readability": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.table_quality": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.accuracy": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    },
+    "5.integration": {
+      "status": "pass",
+      "evidence": "Independent reviewer artifact."
+    }
+  },
+  "QUALITY": {
+    "clear_contribution_in_abstract_and_introduction": {
+      "status": "pass",
+      "evidence": "Abstract and Introduction state a bounded representation-selection question and four contributions covering predictive scores, dimensionality/stability, class errors and attribution. The revised title accurately names explainable machine learning, transformer fault classification and DGA."
+    },
+    "logical_flow_and_journal_register": {
+      "status": "pass",
+      "evidence": "The full manuscript has a coherent problem-methods-findings-interpretation-conclusion progression with technical definitions and a concise conclusion. Some caution is repeated, but it prevents common misreadings of descriptive similarity and selected explanation cases."
+    },
+    "consistent_terms_and_symbols": {
+      "status": "pass",
+      "evidence": "A1-A5, five-gas total T, gas shares s, safe division D, identifier Jaccard, mean fold macro-F1 and pooled out-of-fold metrics are consistently distinguished across prose, equations and captions."
+    },
+    "no_thesis_style_leftovers": {
+      "status": "pass",
+      "evidence": "Full source reading and validator scan find no chapter narration, thesis front matter, placeholder outcomes or unperformed methods. Source framing additions were condensed appropriately rather than imported."
+    },
+    "overall_score_at_least_eight": {
+      "status": "pass",
+      "evidence": "8.6/10: strong quantitative traceability, clear bounded contribution, reproducible procedure description and careful inferential limits. Repeated caveats and source provenance/replay limits prevent a higher score; these limits are disclosed, not resolved by invented evidence."
+    }
+  },
+  "overall_quality_score": 8.6,
+  "quality_reasons": [
+    "Clear four-part contribution integrates prediction, dimension/stability, error analysis and model attribution.",
+    "Current source revalidation independently confirms all30 reported macro-F1 cells and120 distinct decimal values, with explicit historical drift disclosure.",
+    "Results states observed evidence; Discussion distinguishes plausible mechanisms, study scope and concrete validation priorities.",
+    "Original-data provenance, incomplete retrospective model replay and repeated caveats remain limitations despite strong reporting."
+  ],
+  "pages": 7,
+  "all_pass": true,
+  "consecutive_passing_iterations": 4,
+  "summary_counts": {
+    "FORMAT": {
+      "pass": 10,
+      "fail": 0
+    },
+    "FIDELITY": {
+      "pass": 7,
+      "fail": 0
+    },
+    "CITATIONS": {
+      "pass": 5,
+      "fail": 0
+    },
+    "RESULTS_DISCUSSION": {
+      "pass": 5,
+      "fail": 0
+    },
+    "VISUALS": {
+      "pass": 36,
+      "fail": 0
+    },
+    "QUALITY": {
+      "pass": 5,
+      "fail": 0
+    }
+  },
+  "checks_evidence": "audit/checks_iter4.json",
+  "independent_reports": [
+    "monitor_review_iter4.json",
+    "citation_review_iter4.json",
+    "visuals_review_iter4.json"
+  ],
+  "definition_of_done": {
+    "build": true,
+    "pages_and_size": true,
+    "two_consecutive_passing_monitor_iterations": true,
+    "report_exists": true
+  }
+}

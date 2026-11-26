@@ -1,45 +1,45 @@
 ﻿# Source claim register
 
-Source boundary: the active FYP is `writing/main.tex`, which includes `chap0.tex`â€“`chap5.tex`, with Chapter 4 loading six section files and fifteen table files. `chap2_0.tex`, `chap6.tex`, `chap7.tex`, and the unused appendix are not current evidence. All locations below are source-file line numbers. Writing is read-only. Numeric precision must remain as reported; any alternative rounding must be explicit.
+Source boundary: the active FYP is `writing/main.tex`, which includes `chap0.tex`–`chap5.tex`, with Chapter 4 loading six section files and fifteen table files. `chap2_0.tex`, `chap6.tex`, `chap7.tex`, and the unused appendix are not current evidence. All locations below are source-file line numbers. Writing is read-only. Numeric precision must remain as reported; any alternative rounding must be explicit.
 
 ## Core quantitative claims
 
 | ID | Claim/value and meaning | Source location | Conditions and allowed interpretation |
 |---|---|---|---|
-| C01 | 1,962 labelled observations; five measured gases (ppm), three existing ratios; seven reference classes | `writing/chap3.tex:13`â€“19; `writing/chapter4/sections/4_1_feature_expansion.tex:7` | Begins from cleaned input; collection, labels and cleaning provenance not established |
+| C01 | 1,962 labelled observations; five measured gases (ppm), three existing ratios; seven reference classes | `writing/chap3.tex:12`–16; `writing/chapter4/sections/4_1_feature_expansion.tex:7` | Begins from cleaned input; collection, labels and cleaning provenance not established |
 | C02 | Normal 707; PD 111; D1 273; D2 221; T1 107; T2 108; T3 435 | `writing/chapter4/sections/4_1_feature_expansion.tex:7` | Counts, not equipment counts; equipment-level independence unverified |
-| C03 | A1 5; A2 8; A3 14; A4 651 predictors | `writing/chapter4/sections/4_1_feature_expansion.tex:20`â€“29; `writing/chap3.tex:29`â€“53 | CO/CO2 absent; five-gas total is not standard total dissolved combustible gas |
-| C04 | 91 unordered pairs; 91 additions, 182 subtractions, 91 absolute differences, 182 divisions, 91 products; 14 originals retained | `writing/chapter4/sections/4_1_feature_expansion.tex:24`â€“35 | Seven operations per pair; observationwise deterministic expansion |
-| C05 | Safe-division threshold 10^-8; zero if denominator absolute value at or below threshold | `writing/chap3.tex:49`â€“53 | Numerical convention; zero is not necessarily a measured ratio |
-| C06 | Ten shuffled stratified outer folds; random state 42; scaler fitted in pipeline for SVM-RBF/kNN/MLP | `writing/chap3.tex:81`â€“87 | Selection and fitting training-only; no independent test cohort |
+| C03 | A1 5; A2 8; A3 14; A4 651 predictors | `writing/chapter4/sections/4_1_feature_expansion.tex:20`–31; `writing/chap3.tex:24`–43 | CO/CO2 absent; five-gas total is not standard total dissolved combustible gas |
+| C04 | 91 unordered pairs; 91 additions, 182 subtractions, 91 absolute differences, 182 divisions, 91 products; 14 originals retained | `writing/chapter4/sections/4_1_feature_expansion.tex:24`–37 | Seven operations per pair; observationwise deterministic expansion |
+| C05 | Safe-division threshold 10^-8; zero if denominator absolute value at or below threshold | `writing/chap3.tex:39`–43 | Numerical convention; zero is not necessarily a measured ratio |
+| C06 | Ten shuffled stratified outer folds; random state 42; scaler fitted in pipeline for SVM-RBF/kNN/MLP | `writing/chap3.tex:71`–75 | Selection and fitting training-only; no independent test cohort |
 | C07 | RF 300 trees; MLP one 100-unit hidden layer and maximum 3,000 iterations | `writing/chap3.tex:73` | Fixed recorded configurations; no claim of optimal tuning |
-| C08 | MLJAR internal stratified 80:20 split, seed 42, 10,000-second configured time budget | `writing/chap3.tex:67`â€“71 | Budget is not measured runtime; downstream results are not AutoML leaderboard scores |
-| C09 | FeatureWiz selected counts folds 1â€“10: 98,92,96,96,92,100,96,95,104,92; mean 96.1Â±3.84, range 92â€“104; 85.24% reduction | `writing/chapter4/sections/4_2_featurewiz.tex:6` | Sample SD across ten folds; mean count is not a deployable fixed subset |
-| C10 | MLJAR selected counts: 42,16,256,260,261,264,123,50,235,157; mean 166.4Â±101.97, range 16â€“264; 74.44% reduction | `writing/chapter4/sections/4_3_mljar.tex:6` | Sample SD across ten folds; resource savings unmeasured |
+| C08 | MLJAR internal stratified 80:20 split, seed 42, 10,000-second configured time budget | `writing/chap3.tex:57`–59 | Budget is not measured runtime; downstream results are not AutoML leaderboard scores |
+| C09 | FeatureWiz selected counts folds 1–10: 98,92,96,96,92,100,96,95,104,92; mean 96.1±3.84, range 92–104; 85.24% reduction | `writing/chapter4/sections/4_2_featurewiz.tex:6` | Sample SD across ten folds; mean count is not a deployable fixed subset |
+| C10 | MLJAR selected counts: 42,16,256,260,261,264,123,50,235,157; mean 166.4±101.97, range 16–264; 74.44% reduction | `writing/chapter4/sections/4_3_mljar.tex:6` | Sample SD across ten folds; resource savings unmeasured |
 | C11 | FeatureWiz union 228, always-selected core 16, >=8-fold count 32; MLJAR union 493, core 6, >=8-fold count 18 | `writing/chapter4/sections/4_2_featurewiz.tex:10`; `4_3_mljar.tex:8` | Variable identifiers, not algebraic-equivalence classes |
-| C12 | Mean within-method Jaccard .3946 FeatureWiz vs .2123 MLJAR; 45 fold pairs | `writing/chapter4/tables/stability.tex:9`â€“15 | Descriptive; pair similarities dependent; no stability significance test |
-| C13 | Matching-fold shared count 9â€“57; Jaccard .0909â€“.2087, mean .1633; five features always shared | `writing/chapter4/sections/4_4_feature_overlap.tex:8`â€“12 | Same-fold comparison; five shared core variables are not proven necessary |
+| C12 | Mean within-method Jaccard .3946 FeatureWiz vs .2123 MLJAR; 45 fold pairs | `writing/chapter4/tables/stability.tex:9`–15 | Descriptive; pair similarities dependent; no stability significance test |
+| C13 | Matching-fold shared count 9–57; Jaccard .0909–.2087, mean .1633; five features always shared | `writing/chapter4/sections/4_4_feature_overlap.tex:8`–12 | Same-fold comparison; five shared core variables are not proven necessary |
 | C14 | Across-fold unions: shared 188; FeatureWiz only 40; MLJAR only 305; neither 118 | `writing/chapter4/sections/4_4_feature_overlap.tex:10` | Occurred somewhere across folds, not common model subset |
-| C15 | RF A1 macro-F1 .7171Â±.0178; A2 .7673Â±.0261; A3 .7730Â±.0301; A4 .7773Â±.0279 | `writing/chapter4/sections/4_1_feature_expansion.tex:43`; `writing/chapter4/tables/performance_1.tex`â€“`performance_4.tex` | Fold meansÂ±sample SD; A1â€“A3 progression descriptive, no paired test saved |
-| C16 | FeatureWiz RF accuracy .8568Â±.0230; macro-F1 .7795Â±.0264; MLJAR RF .8563Â±.0262 and .7758Â±.0320 | `writing/chapter4/tables/performance_5.tex:9`; `performance_6.tex:9` | Highest observed mean is not independent model confirmation |
+| C15 | RF A1 macro-F1 .7171±.0178; A2 .7673±.0261; A3 .7730±.0301; A4 .7773±.0279 | `writing/chapter4/sections/4_1_feature_expansion.tex:43`; `writing/chapter4/tables/performance_1.tex`–`performance_4.tex` | Fold means±sample SD; A1–A3 progression descriptive, no paired test saved |
+| C16 | FeatureWiz RF accuracy .8568±.0230; macro-F1 .7795±.0264; MLJAR RF .8563±.0262 and .7758±.0320 | `writing/chapter4/tables/performance_5.tex:9`; `performance_6.tex:9` | Highest observed mean is not independent model confirmation |
 | C17 | RF highest macro-F1 in each representation | All six `writing/chapter4/tables/performance_*.tex` | Descriptive cross-classifier ranking; no complete significance testing between classifiers |
-| C18 | SVM macro-F1 A3 .6300Â±.0278; A4 .5690Â±.0523; FeatureWiz .6646Â±.0330; MLJAR .6285Â±.0350 | `writing/chapter4/tables/performance_3.tex:10`â€“`performance_6.tex:10` | See ledger for every classifier and accuracy, exact original cells |
-| C19 | MLP best original-summary macro-F1 A3 .7422Â±.0320; A4 .7259Â±.0218 | `writing/chapter4/tables/performance_3.tex:13`; `performance_4.tex:13` | A4 original .725887Â±.021831 versus later rerun .723461; do not combine with rerun tests |
-| C20 | RF A4â†’FeatureWiz difference .002170, raw Wilcoxon p=.695312, Holm p=1.0000 | `writing/chapter4/tables/statistics.tex:9` | Second minus first; ten paired folds; exploratory overlapping training sets |
-| C21 | RF A4â†’MLJAR difference -.001477, raw p=.769531, Holm p=1; FeatureWizâ†’MLJAR -.003647, raw p=.769531, Holm p=1 | `writing/chapter4/tables/statistics.tex:10`â€“11 | Holm family 15 comparisons across five classifiers; no equivalence claim |
-| C22 | SVM A4â†’FeatureWiz difference .095594, raw p=.001953, Holm p=.029297 | `writing/chapter4/sections/4_5_classification_performance.tex:34` | Only specified representation comparison; no population-level inference |
+| C18 | SVM macro-F1 A3 .6300±.0278; A4 .5690±.0523; FeatureWiz .6646±.0330; MLJAR .6285±.0350 | `writing/chapter4/tables/performance_3.tex:10`–`performance_6.tex:10` | See ledger for every classifier and accuracy, exact original cells |
+| C19 | MLP best original-summary macro-F1 A3 .7422±.0320; A4 .7259±.0218 | `writing/chapter4/tables/performance_3.tex:13`; `performance_4.tex:13` | A4 original .725887±.021831 versus later rerun .723461; do not combine with rerun tests |
+| C20 | RF A4→FeatureWiz difference .002170, raw Wilcoxon p=.695312, Holm p=1.0000 | `writing/chapter4/tables/statistics.tex:9` | Second minus first; ten paired folds; exploratory overlapping training sets |
+| C21 | RF A4→MLJAR difference -.001477, raw p=.769531, Holm p=1; FeatureWiz→MLJAR -.003647, raw p=.769531, Holm p=1 | `writing/chapter4/tables/statistics.tex:10`–11 | Holm family 15 comparisons across five classifiers; no equivalence claim |
+| C22 | SVM A4→FeatureWiz difference .095594, raw p=.001953, Holm p=.029297 | `writing/chapter4/sections/4_5_classification_performance.tex:34` | Only specified representation comparison; no population-level inference |
 | C23 | Pooled OOF: 1,681 correct, 281 errors; accuracy .856779; macro-F1 .779761 | `writing/chapter4/sections/4_5_classification_performance.tex:42` | Distinct aggregation from arithmetic fold mean |
 | C24 | Normal F1 .9582; T3 .9162; T1 F1 .5641/recall .5140; T1 correct 55/107, errors to T3 21 and Normal 13 | `writing/chapter4/sections/4_5_classification_performance.tex:53`; `writing/chapter4/tables/per_class.tex` | Pooled held-out observations; not causal diagnosis of weakness |
-| C25 | D2â†’D1 56; D1â†’D2 36; D2 recall .7059 vs D1 .8095 | `writing/chapter4/sections/4_5_classification_performance.tex:55` | Direction must remain explicit |
-| C26 | Duval resolved 1,164/.9275 coverage/.5120 conventional accuracy/.8058 RF; IEC 668/.5323/.5314/.8443; Rogers 615/.3135/.7626/.8650 | `writing/chapter4/tables/conventional.tex:9`â€“15 | Duval/IEC denominator 1,255 non-Normal; Rogers denominator 1,962 with D1/D2 collapsed |
+| C25 | D2→D1 56; D1→D2 36; D2 recall .7059 vs D1 .8095 | `writing/chapter4/sections/4_5_classification_performance.tex:55` | Direction must remain explicit |
+| C26 | Duval resolved 1,164/.9275 coverage/.5120 conventional accuracy/.8058 RF; IEC 668/.5323/.5314/.8443; Rogers 615/.3135/.7626/.8650 | `writing/chapter4/tables/conventional.tex:9`–15 | Duval/IEC denominator 1,255 non-Normal; Rogers denominator 1,962 with D1/D2 collapsed |
 | C27 | Duval excludes 91 mixed/DT; IEC excludes 94 ambiguous and 493 unresolved; Rogers resolves 615 | `writing/chapter4/sections/4_5_classification_performance.tex:63` | No common-cohort ranking; independently validated standards compliance not established |
-| C28 | Holm exact McNemar p Duval 1.257Ã—10^-58; IEC 4.429Ã—10^-39; Rogers 6.375Ã—10^-10 | `writing/chapter4/sections/4_5_classification_performance.tex:65` | Paired correctness on each resolved subset, family three tests |
+| C28 | Holm exact McNemar p Duval 1.257×10^-58; IEC 4.429×10^-39; Rogers 6.375×10^-10 | `writing/chapter4/sections/4_5_classification_performance.tex:65` | Paired correctness on each resolved subset, family three tests |
 | C29 | Global SHAP methane-share/total .010865; absolute ethane/ethylene-share difference .010720 (both ten folds); total/methane-share .009995 (nine folds) | `writing/chapter4/sections/4_6_shap_interpretation.tex:14`; `writing/chapter4/tables/global_shap.tex` | All held-out observations and seven outputs; absent selected feature contributes zero |
-| C30 | SHAP family shares safe ratio 39.49%, product 18.85%, subtraction 16.54%, addition 12.85%, absolute difference 11.15%, base shares 1.11% | `writing/chapter4/tables/shap_family.tex:9`â€“17 | Rounded shares, not explained variance/causal importance; zero direct base-family attribution not irrelevance |
-| C31 | Local ID1962 Normalâ†’Normal max probability 1.0000; Normal contributions +.072243 and +.065378 | `writing/chapter4/sections/4_6_shap_interpretation.tex:52` | Deliberately chosen example; retained 15 largest contributions only |
-| C32 | ID17 T2â†’PD max .2267, T2 .1600, top PD contribution +.017170; ID366 T1â†’PD max 1.0000, true-class 0, top PD +.047860 | `writing/chapter4/sections/4_6_shap_interpretation.tex:54` | No calibration or error-prevalence inference |
-| C33 | ID6 D2â†’D1 max .9933, D2 .0067, top D1 contributions +.051474, +.039502 | `writing/chapter4/sections/4_6_shap_interpretation.tex:63` | Illustrative, not cause of aggregate confusion |
-| C34 | Local explanation retains top 15 terms; original additivity check disabled; full tensors, baselines and serialized selected RF models not retained | `writing/chapter4/sections/4_6_shap_interpretation.tex:69`; `writing/chap3.tex:119`â€“125 | Restricts reconstruction; do not claim complete replay or additive probability verification |
+| C30 | SHAP family shares safe ratio 39.49%, product 18.85%, subtraction 16.54%, addition 12.85%, absolute difference 11.15%, base shares 1.11% | `writing/chapter4/tables/shap_family.tex:9`–17 | Rounded shares, not explained variance/causal importance; zero direct base-family attribution not irrelevance |
+| C31 | Local ID1962 Normal→Normal max probability 1.0000; Normal contributions +.072243 and +.065378 | `writing/chapter4/sections/4_6_shap_interpretation.tex:52` | Deliberately chosen example; retained 15 largest contributions only |
+| C32 | ID17 T2→PD max .2267, T2 .1600, top PD contribution +.017170; ID366 T1→PD max 1.0000, true-class 0, top PD +.047860 | `writing/chapter4/sections/4_6_shap_interpretation.tex:54` | No calibration or error-prevalence inference |
+| C33 | ID6 D2→D1 max .9933, D2 .0067, top D1 contributions +.051474, +.039502 | `writing/chapter4/sections/4_6_shap_interpretation.tex:63` | Illustrative, not cause of aggregate confusion |
+| C34 | Local explanation retains top 15 terms; original additivity check disabled; full tensors, baselines and serialized selected RF models not retained | `writing/chapter4/sections/4_6_shap_interpretation.tex:69`; `writing/chap3.tex:94`–100 | Restricts reconstruction; do not claim complete replay or additive probability verification |
 
 ## Numerical and interpretive rules
 
@@ -52,7 +52,7 @@ Results paragraphs must start with the finding and state evidence and object ref
 | `writing/chapter4/figures/feature_counts.pdf` | `writing/chapter4/sections/4_2_featurewiz.tex:17` | Merge into compact selection/stability table | Table conveys count mean/range and identifier stability together |
 | `writing/chapter4/figures/performance_comparison.pdf` | `writing/chapter4/sections/4_5_classification_performance.tex:18` | Replace by one merged macro-F1 table or retain only if table omitted | Avoid redundant metric displays; table preserves SD |
 | `writing/chapter4/figures/confusion_matrix.pdf` | `writing/chapter4/sections/4_5_classification_performance.tex:49` | Keep/redraw with readable text at final size | Exposes directional error pattern that overall score conceals |
-| `outputs/SHAP_FeatureWiz_RF/global_shap_top30.png` referenced from active FYP | `writing/chapter4/sections/4_6_shap_interpretation.tex:19` | Redraw top 5â€“6 or replace with compact top-feature/family table | Original 30 long identifiers are difficult at journal size |
+| `outputs/SHAP_FeatureWiz_RF/global_shap_top30.png` referenced from active FYP | `writing/chapter4/sections/4_6_shap_interpretation.tex:19` | Redraw top 5–6 or replace with compact top-feature/family table | Original 30 long identifiers are difficult at journal size |
 | `outputs/SHAP_FeatureWiz_RF/class_specific_shap_heatmap_top20.png` | `writing/chapter4/sections/4_6_shap_interpretation.tex:42` | Drop | Secondary and overlaps global attribution; retain thermal contrast in prose if needed |
 | `outputs/SHAP_FeatureWiz_RF/local_Wrong_High_Confidence_sample_366_class_PD.png` | `writing/chapter4/sections/4_6_shap_interpretation.tex:59` | Replace with concise local-case evidence | Top-15 truncation and long labels make full plot weak at print size |
 
@@ -60,12 +60,12 @@ Results paragraphs must start with the finding and state evidence and object ref
 
 | Source table | Source location | Journal action |
 |---|---|---|
-| Conventional methods literature overview | `writing/chap2.tex:20`â€“40 | Condense into cited introduction sentences |
-| Feature representations literature overview | `writing/chap2.tex:273`â€“286 | Replace with exact experimental feature definitions |
-| Published performance comparisons | `writing/chap2.tex:293`â€“308 | Drop unrelated numerical comparison; retain task-qualified discussion |
-| Existing XAI approaches | `writing/chap2.tex:317`â€“328 | Condense into cited context |
-| Feature expansion | `writing/chapter4/sections/4_1_feature_expansion.tex:12`â€“32 | Merge into methods representation table |
-| Six accuracy/macro-F1 tables | `writing/chapter4/tables/performance_1.tex`â€“`performance_6.tex` | Merge macro-F1 for all five learners and six representations; retain principal RF accuracy in text |
+| Conventional methods literature overview | `writing/chap2.tex:20`–40 | Condense into cited introduction sentences |
+| Feature representations literature overview | `writing/chap2.tex:273`–286 | Replace with exact experimental feature definitions |
+| Published performance comparisons | `writing/chap2.tex:293`–308 | Drop unrelated numerical comparison; retain task-qualified discussion |
+| Existing XAI approaches | `writing/chap2.tex:317`–328 | Condense into cited context |
+| Feature expansion | `writing/chapter4/sections/4_1_feature_expansion.tex:12`–34 | Merge into methods representation table |
+| Six accuracy/macro-F1 tables | `writing/chapter4/tables/performance_1.tex`–`performance_6.tex` | Merge macro-F1 for all five learners and six representations; retain principal RF accuracy in text |
 | Selection stability | `writing/chapter4/tables/stability.tex` | Keep compact; merge counts and overlap summary |
 | Matching-fold overlap | `writing/chapter4/tables/overlap.tex` | Drop ten-row table; retain mean Jaccard and shared core in text |
 | RF statistics | `writing/chapter4/tables/statistics.tex` | Keep small table or compact prose with family correction |

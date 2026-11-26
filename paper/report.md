@@ -64,12 +64,14 @@ The PATH addition uses the installed Git Perl needed by latexmk. `.latexmkrc` ch
 
 ## Final review status
 
-All **68 scorecard items pass** in each of two consecutive independent review iterations. MONITOR quality is **8.5/10 in iteration 1** and **8.6/10 in iteration 2**. Final command checks confirm `latexmk -pdf ./paper/main.tex` exits 0, seven Letter pages, no undefined references/citations, no overfull boxes, equality of the 12 cited/BibTeX/listed reference sets, complete deliverables and unchanged original sources. `scorecard.json`, `progress.md`, independent per-iteration review JSON and `audit/` retain the evidence. Setup and each complete iteration are committed separately.
+Historical iterations 1 and 2 passed all **68 scorecard items**, with MONITOR quality 8.5/10 and 8.6/10. Current-source revalidation uses iterations **3 and 4**, with independent citation, visual and MONITOR reviews bound to the current manuscript/PDF SHA-256 hashes; aggregation rejects stale reviews. Command evidence is retained in `audit/checks_iter3.json` and `audit/checks_iter4.json`, with final verdicts in `scorecard.json` and `progress.md`. Validation checks `latexmk -pdf ./paper/main.tex` exits 0, seven Letter pages including references, no undefined references/citations, no overfull boxes, equality of the 12 cited/BibTeX/listed reference sets, complete deliverables, and all 338 source files unchanged against this execution's baseline. Setup and each complete iteration are committed separately.
 
 ## Open author decisions and evidence limits
+
+Final aggregation command `paper/monitor.py --iteration 4 --require-done` exited 0: all 68 scorecard items pass; current iterations 3 and 4 each score **8.6/10**. All four Definition of Done flags are true. Historical iterations 1 and 2 remain in the progress record, giving four consecutive passes overall. The two current-source reviews independently bind the final PDF hash `7743c8c3072cc47af0f900b115c404d7dc871f12c38e8ae3f0ebcb72d84229be`.
 
 The supplied JBHI template is followed. Confirm author affiliation, any coauthorship or funding, and journal submission metadata before submission; none has been inferred.
 
 Source limitations remain disclosed: unknown original provenance/label verification and ratio safeguards; no equipment-grouped or external validation; model choice using the reported cross-validation results; overlapping training folds; an unresolved original/rerun A4 MLP discrepancy; absent runtime/calibration measurements; disabled SHAP additivity check and incomplete retained model/attribution artifacts. These are evidence limits, not fabricated fixes or reasons to hide findings. No remaining human decision blocks compiling or reviewing this generic-template paper.
 
-The local monitoring dashboard is `dashboard.html`, with a page for each agent execution under `agent_runs/`. It was opened in the default browser. Its local-only implementation followed the [Sites skill](C:/Users/USER/.codex/plugins/cache/openai-curated-remote/sites/1.1.3/skills/sites/SKILL.md).
+The local monitoring dashboard is `dashboard.html`, with a page for each agent execution under `agent_runs/`. It was opened in the default browser during this execution. The self-refreshing HTML is local and requires no server or external publication.
