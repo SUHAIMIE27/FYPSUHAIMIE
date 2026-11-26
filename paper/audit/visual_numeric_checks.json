@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "performance_RF": true,
+    "performance_SVM-RBF": true,
+    "performance_Decision Tree": true,
+    "performance_kNN": true,
+    "performance_MLP": true,
+    "shap_5_values_and_selected_folds": true,
+    "confusion_total": true,
+    "confusion_correct": true,
+    "confusion_error_caption": true,
+    "selection_rows_match_current_writing": true,
+    "statistics_rows_match_current_writing": true,
+    "conventional_rows_match_current_writing": true,
+    "Table_1_A1_to_A5_Model_Performance.csv_matches_retained_source": true,
+    "Table_7_Top_SHAP_Features.csv_matches_retained_source": true,
+    "confusion_matches_retained_source": true,
+    "ieeecolor.cls_matches_downloaded_template": true,
+    "generic.sty_matches_downloaded_template": true
+  },
+  "all_pass": true,
+  "performance_cells": 60,
+  "shap_magnitudes": 5,
+  "confusion_total": 1962,
+  "confusion_diagonal": 1681,
+  "pdf_sha256": "7743c8c3072cc47af0f900b115c404d7dc871f12c38e8ae3f0ebcb72d84229be"
+}

@@ -1,6 +1,6 @@
 # Supplied template specification (iteration 0)
 
-Authority: `../IEEE-TJ-color-latex-template/main.tex`, `ieeecolor.cls`, and `generic.sty`. The supplied example selects `journal,twoside,web`; this exact class configuration is retained. `<<JOURNAL NAME>>` was not supplied and the template is generic. The manuscript therefore follows the supplied IEEE Transactions/Journals generic layout without asserting acceptance by a named journal. This is a journal-selection issue, not a reason to change the layout.
+Authority: `C:/Users/USER/Downloads/JBHI_LaTex_Template_f/IEEE-TJ-color-latex-template/main.tex`, `ieeecolor.cls`, and `generic.sty`, explicitly supplied for the JBHI paper. The supplied example selects `journal,twoside,web`; this exact class configuration is retained. The downloaded bundle contains the generic IEEE Transactions/Journals layout. The journal target is JBHI; no additional journal-specific layout rule is inferred beyond this supplied bundle. On 2026-11-27 the independent template reviewer compared the downloaded class and style byte-for-byte against the paper copies: both match. The class SHA-256 is `C7487D9130B5617874F8933911727834235855C9115D43E0589EDC9C9DADEDBB` and the style SHA-256 is `D9A5538427803AD2F6E3059ACFE72B24EE93392B4C40AC7C22D34DFD3C843B30`; `audit/check_visual_numbers.py` repeats this comparison by command.
 
 ## Measured geometry
 

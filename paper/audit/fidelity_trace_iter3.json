@@ -1,0 +1,1394 @@
+{
+  "iteration": 3,
+  "decimal_count": 120,
+  "all_current_source_matches": true,
+  "decimal_locations": {
+    "0.001477": [
+      {
+        "path": "writing/chapter4/tables/statistics.tex",
+        "line": 10,
+        "text": "A4 vs MLJAR & -0.001477 & 0.769531 & 1.0000 \\\\"
+      }
+    ],
+    "0.001953": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 34,
+        "text": "Across that full Wilcoxon family, the SVM-RBF comparison of A4 with FeatureWiz was significant after correction: the mean macro-F1 increase was 0.095594, the raw $p$-value was 0.001953 and the adjusted value was 0.029297. These fold-based tests remain exploratory because the training partitions overlap; they do not provide external validation or establish performance in a new equipment population."
+      }
+    ],
+    "0.002170": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 22,
+        "text": "Random Forest had the highest mean macro-F1 within every representation. Its best observed configuration, FeatureWiz--Random Forest, achieved mean macro-F1 0.7795 and mean accuracy 0.8568. Relative to A4 Random Forest, its mean macro-F1 increase was only 0.002170. MLJAR--Random Forest gave comparable descriptive results with a larger average subset. These findings support FeatureWiz--Random Forest as the configuration used for the subsequent diagnostic and interpretation analyses, while leaving the strength of its advantage subject to the paired comparisons below."
+      },
+      {
+        "path": "writing/chapter4/tables/statistics.tex",
+        "line": 9,
+        "text": "A4 vs FeatureWiz & 0.002170 & 0.695312 & 1.0000 \\\\"
+      }
+    ],
+    "0.003647": [
+      {
+        "path": "writing/chapter4/tables/statistics.tex",
+        "line": 11,
+        "text": "FeatureWiz vs MLJAR & -0.003647 & 0.769531 & 1.0000 \\\\"
+      }
+    ],
+    "0.008552": [
+      {
+        "path": "writing/chapter4/tables/global_shap.tex",
+        "line": 13,
+        "text": "\\texttt{H2\\_\\allowbreak{}share\\_\\allowbreak{}\\_\\allowbreak{}MUL\\_\\allowbreak{}\\_\\allowbreak{}C2H2\\_\\allowbreak{}share} & 10 & 0.008552 \\\\"
+      }
+    ],
+    "0.008698": [
+      {
+        "path": "writing/chapter4/tables/global_shap.tex",
+        "line": 12,
+        "text": "\\texttt{C2H2\\_\\allowbreak{}share\\_\\allowbreak{}\\_\\allowbreak{}DIV\\_\\allowbreak{}\\_\\allowbreak{}Ratio\\_\\allowbreak{}CH4\\_\\allowbreak{}H2} & 10 & 0.008698 \\\\"
+      }
+    ],
+    "0.009995": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 14,
+        "text": "The highest-ranked global feature was the safe ratio of methane share to the five-gas total, with mean absolute SHAP 0.010865. The absolute difference between ethane and ethylene shares followed at 0.010720. Both were selected in all ten folds. The inverse construction, five-gas total divided by methane share, ranked third at 0.009995 and was selected in nine folds. These results indicate repeated use of transformed gas relationships in the fitted predictions; they do not establish independent physical effects for the composite variables."
+      },
+      {
+        "path": "writing/chapter4/tables/global_shap.tex",
+        "line": 11,
+        "text": "\\texttt{Total\\_\\allowbreak{}5Gas\\_\\allowbreak{}\\_\\allowbreak{}DIV\\_\\allowbreak{}\\_\\allowbreak{}CH4\\_\\allowbreak{}share} & 9 & 0.009995 \\\\"
+      }
+    ],
+    "0.010720": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 14,
+        "text": "The highest-ranked global feature was the safe ratio of methane share to the five-gas total, with mean absolute SHAP 0.010865. The absolute difference between ethane and ethylene shares followed at 0.010720. Both were selected in all ten folds. The inverse construction, five-gas total divided by methane share, ranked third at 0.009995 and was selected in nine folds. These results indicate repeated use of transformed gas relationships in the fitted predictions; they do not establish independent physical effects for the composite variables."
+      },
+      {
+        "path": "writing/chapter4/tables/global_shap.tex",
+        "line": 10,
+        "text": "\\texttt{C2H6\\_\\allowbreak{}share\\_\\allowbreak{}\\_\\allowbreak{}ABSDIFF\\_\\allowbreak{}\\_\\allowbreak{}C2H4\\_\\allowbreak{}share} & 10 & 0.010720 \\\\"
+      }
+    ],
+    "0.010865": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 14,
+        "text": "The highest-ranked global feature was the safe ratio of methane share to the five-gas total, with mean absolute SHAP 0.010865. The absolute difference between ethane and ethylene shares followed at 0.010720. Both were selected in all ten folds. The inverse construction, five-gas total divided by methane share, ranked third at 0.009995 and was selected in nine folds. These results indicate repeated use of transformed gas relationships in the fitted predictions; they do not establish independent physical effects for the composite variables."
+      },
+      {
+        "path": "writing/chapter4/tables/global_shap.tex",
+        "line": 9,
+        "text": "\\texttt{CH4\\_\\allowbreak{}share\\_\\allowbreak{}\\_\\allowbreak{}DIV\\_\\allowbreak{}\\_\\allowbreak{}Total\\_\\allowbreak{}5Gas} & 10 & 0.010865 \\\\"
+      }
+    ],
+    "0.0178": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 43,
+        "text": "Random Forest mean macro-F1 increased across the representations: $0.7171\\pm0.0178$ for A1, $0.7673\\pm0.0261$ for A2, $0.7730\\pm0.0301$ for A3 and $0.7773\\pm0.0279$ for A4, where each value is the mean $\\pm$ fold standard deviation. Tables~\\ref{tab:ch4:perf1}--\\ref{tab:ch4:perf4} report the corresponding accuracy and macro-F1 results for all evaluated classifiers. The largest increase in Random Forest mean macro-F1 occurred between A1 and A2; the increases between A2 and A3 and between A3 and A4 were smaller."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_1.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8180 $\\pm$ 0.0187 & 0.7171 $\\pm$ 0.0178 \\\\"
+      }
+    ],
+    "0.0218": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 45,
+        "text": "The A3-to-A4 pattern differed across classifiers. SVM-RBF mean macro-F1 decreased from $0.6300\\pm0.0278$ to $0.5690\\pm0.0523$, while MLP decreased from $0.7422\\pm0.0320$ to $0.7259\\pm0.0218$. Tables~\\ref{tab:ch4:perf3} and~\\ref{tab:ch4:perf4} also show lower mean macro-F1 for Decision Tree and kNN with A4 than with A3. These are descriptive comparisons of the saved cross-validation summaries. The complete classification results are reported in Section~\\ref{sec:ch4:performance}."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 36,
+        "text": "A provenance discrepancy was found for A4 MLP. The original performance summary and workbook report macro-F1 $0.725887\\pm0.021831$, while the later saved A4 fold-level statistical rerun has mean 0.723461. The cause is not established by the saved files. The performance tables retain the original workbook values, and Table~\\ref{tab:ch4:stats} uses only Random Forest comparisons, whose A4 means agree across the two records. No MLP significance claim is inferred by combining these distinct saved results."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 13,
+        "text": "MLP & 0.8191 $\\pm$ 0.0137 & 0.7259 $\\pm$ 0.0218 \\\\"
+      }
+    ],
+    "0.0261": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 43,
+        "text": "Random Forest mean macro-F1 increased across the representations: $0.7171\\pm0.0178$ for A1, $0.7673\\pm0.0261$ for A2, $0.7730\\pm0.0301$ for A3 and $0.7773\\pm0.0279$ for A4, where each value is the mean $\\pm$ fold standard deviation. Tables~\\ref{tab:ch4:perf1}--\\ref{tab:ch4:perf4} report the corresponding accuracy and macro-F1 results for all evaluated classifiers. The largest increase in Random Forest mean macro-F1 occurred between A1 and A2; the increases between A2 and A3 and between A3 and A4 were smaller."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_2.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8507 $\\pm$ 0.0184 & 0.7673 $\\pm$ 0.0261 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.8053 $\\pm$ 0.0261 & 0.7044 $\\pm$ 0.0471 \\\\"
+      }
+    ],
+    "0.0264": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 13,
+        "text": "The first objective was addressed through the comparison of Random Forest, SVM-RBF, Decision Tree, kNN and MLP across the six evaluated representations, including the two A5 selection tracks. Random Forest had the highest mean macro-F1 within every representation (Tables~\\ref{tab:ch4:perf1}--\\ref{tab:ch4:perf6}). FeatureWiz--Random Forest achieved the highest observed mean macro-F1, $0.7795\\pm0.0264$, with mean accuracy $0.8568\\pm0.0230$. The accompanying standard deviations describe variation across folds; they are not confidence intervals or estimates of performance in a new transformer population."
+      },
+      {
+        "path": "writing/chapter4/sections/4_2_featurewiz.tex",
+        "line": 12,
+        "text": "With Random Forest, the FeatureWiz representation achieved mean accuracy $0.8568\\pm0.0230$ and macro-F1 $0.7795\\pm0.0264$. This was the highest mean macro-F1 in the consolidated performance table. Its advantage over the unselected A4 Random Forest was small, however, and the saved paired test did not establish a statistically significant improvement. The principal supported result is a substantial reduction in the number of input variables while retaining similar observed Random Forest performance."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_5.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8568 $\\pm$ 0.0230 & 0.7795 $\\pm$ 0.0264 \\\\"
+      }
+    ],
+    "0.0265": [
+      {
+        "path": "writing/chapter4/tables/performance_1.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.7446 $\\pm$ 0.0175 & 0.6309 $\\pm$ 0.0265 \\\\"
+      }
+    ],
+    "0.0269": [
+      {
+        "path": "writing/chapter4/tables/performance_2.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.5020 $\\pm$ 0.0205 & 0.2430 $\\pm$ 0.0269 \\\\"
+      }
+    ],
+    "0.0278": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 45,
+        "text": "The A3-to-A4 pattern differed across classifiers. SVM-RBF mean macro-F1 decreased from $0.6300\\pm0.0278$ to $0.5690\\pm0.0523$, while MLP decreased from $0.7422\\pm0.0320$ to $0.7259\\pm0.0218$. Tables~\\ref{tab:ch4:perf3} and~\\ref{tab:ch4:perf4} also show lower mean macro-F1 for Decision Tree and kNN with A4 than with A3. These are descriptive comparisons of the saved cross-validation summaries. The complete classification results are reported in Section~\\ref{sec:ch4:performance}."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.7783 $\\pm$ 0.0195 & 0.6300 $\\pm$ 0.0278 \\\\"
+      }
+    ],
+    "0.0279": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 43,
+        "text": "Random Forest mean macro-F1 increased across the representations: $0.7171\\pm0.0178$ for A1, $0.7673\\pm0.0261$ for A2, $0.7730\\pm0.0301$ for A3 and $0.7773\\pm0.0279$ for A4, where each value is the mean $\\pm$ fold standard deviation. Tables~\\ref{tab:ch4:perf1}--\\ref{tab:ch4:perf4} report the corresponding accuracy and macro-F1 results for all evaluated classifiers. The largest increase in Random Forest mean macro-F1 occurred between A1 and A2; the increases between A2 and A3 and between A3 and A4 were smaller."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8547 $\\pm$ 0.0228 & 0.7773 $\\pm$ 0.0279 \\\\"
+      }
+    ],
+    "0.0284": [
+      {
+        "path": "writing/chapter4/tables/performance_1.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.5239 $\\pm$ 0.0232 & 0.2723 $\\pm$ 0.0284 \\\\"
+      }
+    ],
+    "0.0290": [
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.8073 $\\pm$ 0.0199 & 0.7179 $\\pm$ 0.0290 \\\\"
+      }
+    ],
+    "0.0292": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 46,
+        "text": "The first hypothesis, that different feature sets significantly influence classification performance, receives qualified support. The saved SVM-RBF comparison between A4 and FeatureWiz showed a mean macro-F1 increase of 0.095594, with Holm-adjusted Wilcoxon $p=0.029297$. In contrast, all three displayed Random Forest comparisons among A4, FeatureWiz and MLJAR had adjusted $p=1.0000$. The evidence therefore supports a representation effect for the specified SVM comparison, not a universal improvement across classifiers. These tests remain exploratory because the outer training partitions overlap."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 34,
+        "text": "Across that full Wilcoxon family, the SVM-RBF comparison of A4 with FeatureWiz was significant after correction: the mean macro-F1 increase was 0.095594, the raw $p$-value was 0.001953 and the adjusted value was 0.029297. These fold-based tests remain exploratory because the training partitions overlap; they do not provide external validation or establish performance in a new equipment population."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_1.tex",
+        "line": 13,
+        "text": "MLP & 0.7564 $\\pm$ 0.0138 & 0.6104 $\\pm$ 0.0292 \\\\"
+      }
+    ],
+    "0.029297": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 46,
+        "text": "The first hypothesis, that different feature sets significantly influence classification performance, receives qualified support. The saved SVM-RBF comparison between A4 and FeatureWiz showed a mean macro-F1 increase of 0.095594, with Holm-adjusted Wilcoxon $p=0.029297$. In contrast, all three displayed Random Forest comparisons among A4, FeatureWiz and MLJAR had adjusted $p=1.0000$. The evidence therefore supports a representation effect for the specified SVM comparison, not a universal improvement across classifiers. These tests remain exploratory because the outer training partitions overlap."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 34,
+        "text": "Across that full Wilcoxon family, the SVM-RBF comparison of A4 with FeatureWiz was significant after correction: the mean macro-F1 increase was 0.095594, the raw $p$-value was 0.001953 and the adjusted value was 0.029297. These fold-based tests remain exploratory because the training partitions overlap; they do not provide external validation or establish performance in a new equipment population."
+      }
+    ],
+    "0.0298": [
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 12,
+        "text": "kNN & 0.8068 $\\pm$ 0.0282 & 0.7080 $\\pm$ 0.0298 \\\\"
+      }
+    ],
+    "0.0301": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 43,
+        "text": "Random Forest mean macro-F1 increased across the representations: $0.7171\\pm0.0178$ for A1, $0.7673\\pm0.0261$ for A2, $0.7730\\pm0.0301$ for A3 and $0.7773\\pm0.0279$ for A4, where each value is the mean $\\pm$ fold standard deviation. Tables~\\ref{tab:ch4:perf1}--\\ref{tab:ch4:perf4} report the corresponding accuracy and macro-F1 results for all evaluated classifiers. The largest increase in Random Forest mean macro-F1 occurred between A1 and A2; the increases between A2 and A3 and between A3 and A4 were smaller."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8537 $\\pm$ 0.0230 & 0.7730 $\\pm$ 0.0301 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 12,
+        "text": "kNN & 0.8063 $\\pm$ 0.0301 & 0.7131 $\\pm$ 0.0505 \\\\"
+      }
+    ],
+    "0.0320": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 45,
+        "text": "The A3-to-A4 pattern differed across classifiers. SVM-RBF mean macro-F1 decreased from $0.6300\\pm0.0278$ to $0.5690\\pm0.0523$, while MLP decreased from $0.7422\\pm0.0320$ to $0.7259\\pm0.0218$. Tables~\\ref{tab:ch4:perf3} and~\\ref{tab:ch4:perf4} also show lower mean macro-F1 for Decision Tree and kNN with A4 than with A3. These are descriptive comparisons of the saved cross-validation summaries. The complete classification results are reported in Section~\\ref{sec:ch4:performance}."
+      },
+      {
+        "path": "writing/chapter4/sections/4_3_mljar.tex",
+        "line": 10,
+        "text": "The MLJAR-selected Random Forest achieved mean accuracy $0.8563\\pm0.0262$ and macro-F1 $0.7758\\pm0.0320$. FeatureWiz had higher mean macro-F1 for Random Forest, SVM-RBF and kNN, while MLJAR had higher means for Decision Tree and MLP. Thus, the downstream classifier influenced which selector had the higher observed score. The Random Forest difference alone does not establish general superiority of one selection method."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 13,
+        "text": "MLP & 0.8313 $\\pm$ 0.0157 & 0.7422 $\\pm$ 0.0320 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8563 $\\pm$ 0.0262 & 0.7758 $\\pm$ 0.0320 \\\\"
+      }
+    ],
+    "0.0324": [
+      {
+        "path": "writing/chapter4/tables/performance_2.tex",
+        "line": 13,
+        "text": "MLP & 0.7620 $\\pm$ 0.0195 & 0.6261 $\\pm$ 0.0324 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/shap_family.tex",
+        "line": 13,
+        "text": "Absolute difference & 0.032493 & 11.15 \\\\"
+      }
+    ],
+    "0.0330": [
+      {
+        "path": "writing/chapter4/tables/performance_5.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.7864 $\\pm$ 0.0236 & 0.6646 $\\pm$ 0.0330 \\\\"
+      }
+    ],
+    "0.0331": [
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 13,
+        "text": "MLP & 0.8221 $\\pm$ 0.0236 & 0.7313 $\\pm$ 0.0331 \\\\"
+      }
+    ],
+    "0.0347": [
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 12,
+        "text": "kNN & 0.8073 $\\pm$ 0.0231 & 0.7039 $\\pm$ 0.0347 \\\\"
+      }
+    ],
+    "0.0348": [
+      {
+        "path": "writing/chapter4/tables/performance_2.tex",
+        "line": 12,
+        "text": "kNN & 0.7753 $\\pm$ 0.0207 & 0.6526 $\\pm$ 0.0348 \\\\"
+      }
+    ],
+    "0.0349": [
+      {
+        "path": "writing/chapter4/tables/performance_1.tex",
+        "line": 12,
+        "text": "kNN & 0.7788 $\\pm$ 0.0208 & 0.6586 $\\pm$ 0.0349 \\\\"
+      }
+    ],
+    "0.0350": [
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.7747 $\\pm$ 0.0274 & 0.6285 $\\pm$ 0.0350 \\\\"
+      }
+    ],
+    "0.0386": [
+      {
+        "path": "writing/chapter4/tables/performance_5.tex",
+        "line": 13,
+        "text": "MLP & 0.8201 $\\pm$ 0.0273 & 0.7264 $\\pm$ 0.0386 \\\\"
+      }
+    ],
+    "0.0387": [
+      {
+        "path": "writing/chapter4/tables/performance_5.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.8043 $\\pm$ 0.0249 & 0.7126 $\\pm$ 0.0387 \\\\"
+      }
+    ],
+    "0.0388": [
+      {
+        "path": "writing/chapter4/tables/performance_2.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.7997 $\\pm$ 0.0252 & 0.7095 $\\pm$ 0.0388 \\\\"
+      }
+    ],
+    "0.0432": [
+      {
+        "path": "writing/chapter4/tables/performance_5.tex",
+        "line": 12,
+        "text": "kNN & 0.8104 $\\pm$ 0.0286 & 0.7115 $\\pm$ 0.0432 \\\\"
+      }
+    ],
+    "0.0471": [
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.8053 $\\pm$ 0.0261 & 0.7044 $\\pm$ 0.0471 \\\\"
+      }
+    ],
+    "0.047860": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 54,
+        "text": "Sample 17, whose reference label was T2, was predicted as PD with maximum probability 0.2267; its T2 probability was 0.1600. The low maximum probability indicated a dispersed model prediction. The largest saved PD contribution was the sum of hydrogen and methane shares ($+0.017170$). Sample 366, a T1 case predicted as PD, instead had maximum probability 1.0000 and true-class probability zero. Its largest saved PD contribution was hydrogen share minus methane share ($+0.047860$). This example demonstrates that a high predicted probability can accompany an error; the outputs do not establish probability calibration."
+      }
+    ],
+    "0.05": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 45,
+        "text": "The A3-to-A4 pattern differed across classifiers. SVM-RBF mean macro-F1 decreased from $0.6300\\pm0.0278$ to $0.5690\\pm0.0523$, while MLP decreased from $0.7422\\pm0.0320$ to $0.7259\\pm0.0218$. Tables~\\ref{tab:ch4:perf3} and~\\ref{tab:ch4:perf4} also show lower mean macro-F1 for Decision Tree and kNN with A4 than with A3. These are descriptive comparisons of the saved cross-validation summaries. The complete classification results are reported in Section~\\ref{sec:ch4:performance}."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 32,
+        "text": "The saved analysis compared A4, FeatureWiz and MLJAR using paired fold macro-F1 scores. Table~\\ref{tab:ch4:stats} presents the Random Forest subset of the Wilcoxon signed-rank results. All three Holm-adjusted $p$-values were 1.0000, so these comparisons did not establish an improvement at the 0.05 level. Failure to reject does not establish equivalence. The saved Holm correction covered 15 comparisons: three representation comparisons for each of five classifiers. It was not recalculated solely for the three displayed Random Forest rows."
+      },
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 63,
+        "text": "Sample 6, whose reference class was D2, was classified as D1 with maximum probability 0.9933 and D2 probability 0.0067. The largest saved D1 contribution was the methane/hydrogen ratio minus the acetylene/ethylene ratio ($+0.051474$), followed by the acetylene/ethylene ratio plus ethylene share ($+0.039502$). This local example complements the aggregate D2-to-D1 error count, but cannot establish that these features cause the broader confusion pattern."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 12,
+        "text": "kNN & 0.8063 $\\pm$ 0.0301 & 0.7131 $\\pm$ 0.0505 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.7584 $\\pm$ 0.0300 & 0.5690 $\\pm$ 0.0523 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.8058 $\\pm$ 0.0289 & 0.7132 $\\pm$ 0.0571 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/shap_family.tex",
+        "line": 10,
+        "text": "Multiplication & 0.054939 & 18.85 \\\\"
+      }
+    ],
+    "0.0505": [
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 12,
+        "text": "kNN & 0.8063 $\\pm$ 0.0301 & 0.7131 $\\pm$ 0.0505 \\\\"
+      }
+    ],
+    "0.051474": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 63,
+        "text": "Sample 6, whose reference class was D2, was classified as D1 with maximum probability 0.9933 and D2 probability 0.0067. The largest saved D1 contribution was the methane/hydrogen ratio minus the acetylene/ethylene ratio ($+0.051474$), followed by the acetylene/ethylene ratio plus ethylene share ($+0.039502$). This local example complements the aggregate D2-to-D1 error count, but cannot establish that these features cause the broader confusion pattern."
+      }
+    ],
+    "0.0523": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 45,
+        "text": "The A3-to-A4 pattern differed across classifiers. SVM-RBF mean macro-F1 decreased from $0.6300\\pm0.0278$ to $0.5690\\pm0.0523$, while MLP decreased from $0.7422\\pm0.0320$ to $0.7259\\pm0.0218$. Tables~\\ref{tab:ch4:perf3} and~\\ref{tab:ch4:perf4} also show lower mean macro-F1 for Decision Tree and kNN with A4 than with A3. These are descriptive comparisons of the saved cross-validation summaries. The complete classification results are reported in Section~\\ref{sec:ch4:performance}."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.7584 $\\pm$ 0.0300 & 0.5690 $\\pm$ 0.0523 \\\\"
+      }
+    ],
+    "0.0571": [
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.8058 $\\pm$ 0.0289 & 0.7132 $\\pm$ 0.0571 \\\\"
+      }
+    ],
+    "0.0909": [
+      {
+        "path": "writing/chapter4/sections/4_4_feature_overlap.tex",
+        "line": 8,
+        "text": "For matching folds, the number of shared variables ranged from 9 to 57 and Jaccard similarity ranged from 0.0909 to 0.2087. The mean matching-fold Jaccard similarity was 0.1633. The overlap was therefore limited even though both selectors produced similar Random Forest scores. In fold 2, nine of MLJAR's 16 selected variables were also selected by FeatureWiz, but the union contained 99 variables, giving the lowest matching-fold Jaccard value. This example illustrates why intersection size and normalized overlap should be read together."
+      },
+      {
+        "path": "writing/chapter4/tables/overlap.tex",
+        "line": 10,
+        "text": "2 & 92 & 16 & 9 & 99 & 0.0909 \\\\"
+      }
+    ],
+    "0.095594": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 46,
+        "text": "The first hypothesis, that different feature sets significantly influence classification performance, receives qualified support. The saved SVM-RBF comparison between A4 and FeatureWiz showed a mean macro-F1 increase of 0.095594, with Holm-adjusted Wilcoxon $p=0.029297$. In contrast, all three displayed Random Forest comparisons among A4, FeatureWiz and MLJAR had adjusted $p=1.0000$. The evidence therefore supports a representation effect for the specified SVM comparison, not a universal improvement across classifiers. These tests remain exploratory because the outer training partitions overlap."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 34,
+        "text": "Across that full Wilcoxon family, the SVM-RBF comparison of A4 with FeatureWiz was significant after correction: the mean macro-F1 increase was 0.095594, the raw $p$-value was 0.001953 and the adjusted value was 0.029297. These fold-based tests remain exploratory because the training partitions overlap; they do not provide external validation or establish performance in a new equipment population."
+      }
+    ],
+    "0.1600": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 54,
+        "text": "Sample 17, whose reference label was T2, was predicted as PD with maximum probability 0.2267; its T2 probability was 0.1600. The low maximum probability indicated a dispersed model prediction. The largest saved PD contribution was the sum of hydrogen and methane shares ($+0.017170$). Sample 366, a T1 case predicted as PD, instead had maximum probability 1.0000 and true-class probability zero. Its largest saved PD contribution was hydrogen share minus methane share ($+0.047860$). This example demonstrates that a high predicted probability can accompany an error; the outputs do not establish probability calibration."
+      }
+    ],
+    "0.1633": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 54,
+        "text": "The mean matching-fold Jaccard similarity between selectors was only 0.1633, despite their similar Random Forest scores. Five variables appeared in both methods' selections in every fold (Section~\\ref{sec:ch4:overlap}). Repeated selection makes them useful candidates for further investigation, but does not demonstrate that they are uniquely necessary or independently physically meaningful. Because related algebraic expressions can carry overlapping information, low identifier agreement is compatible with similar predictions. This is an interpretation of the observed pattern, not proof that every differing selected variable is interchangeable."
+      },
+      {
+        "path": "writing/chapter4/sections/4_4_feature_overlap.tex",
+        "line": 8,
+        "text": "For matching folds, the number of shared variables ranged from 9 to 57 and Jaccard similarity ranged from 0.0909 to 0.2087. The mean matching-fold Jaccard similarity was 0.1633. The overlap was therefore limited even though both selectors produced similar Random Forest scores. In fold 2, nine of MLJAR's 16 selected variables were also selected by FeatureWiz, but the union contained 99 variables, giving the lowest matching-fold Jaccard value. This example illustrates why intersection size and normalized overlap should be read together."
+      }
+    ],
+    "0.2087": [
+      {
+        "path": "writing/chapter4/sections/4_4_feature_overlap.tex",
+        "line": 8,
+        "text": "For matching folds, the number of shared variables ranged from 9 to 57 and Jaccard similarity ranged from 0.0909 to 0.2087. The mean matching-fold Jaccard similarity was 0.1633. The overlap was therefore limited even though both selectors produced similar Random Forest scores. In fold 2, nine of MLJAR's 16 selected variables were also selected by FeatureWiz, but the union contained 99 variables, giving the lowest matching-fold Jaccard value. This example illustrates why intersection size and normalized overlap should be read together."
+      },
+      {
+        "path": "writing/chapter4/tables/overlap.tex",
+        "line": 18,
+        "text": "10 & 92 & 157 & 43 & 206 & 0.2087 \\\\"
+      }
+    ],
+    "0.2123": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 52,
+        "text": "FeatureWiz subset sizes ranged from 92 to 104, compared with 16 to 264 for MLJAR. Mean within-method Jaccard similarity was 0.3946 for FeatureWiz and 0.2123 for MLJAR. These observations describe greater consistency of selected identifiers for FeatureWiz under this protocol; no separate significance test of stability was performed. Differences in selector design, internal validation or alternative redundant features are possible influences, but the saved outputs do not isolate their effects."
+      },
+      {
+        "path": "writing/chapter4/sections/4_3_mljar.tex",
+        "line": 8,
+        "text": "Across all folds, MLJAR retained 493 distinct variables. Six appeared in every fold and 18 appeared in at least eight folds. Its mean within-method pairwise Jaccard similarity was 0.2123 (Table~\\ref{tab:ch4:stability}), below the corresponding FeatureWiz value. This difference is descriptive and was not accompanied by a separate significance test of selection stability."
+      },
+      {
+        "path": "writing/chapter4/tables/stability.tex",
+        "line": 10,
+        "text": "MLJAR & 166.4 $\\pm$ 101.97 & 16--264 & 0.2123 & 6 & 493 \\\\"
+      }
+    ],
+    "0.2267": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 54,
+        "text": "Sample 17, whose reference label was T2, was predicted as PD with maximum probability 0.2267; its T2 probability was 0.1600. The low maximum probability indicated a dispersed model prediction. The largest saved PD contribution was the sum of hydrogen and methane shares ($+0.017170$). Sample 366, a T1 case predicted as PD, instead had maximum probability 1.0000 and true-class probability zero. Its largest saved PD contribution was hydrogen share minus methane share ($+0.047860$). This example demonstrates that a high predicted probability can accompany an error; the outputs do not establish probability calibration."
+      },
+      {
+        "path": "writing/chapter4/tables/local_cases.tex",
+        "line": 9,
+        "text": "17 & 1 & T2 & PD & 0.2267 \\\\"
+      }
+    ],
+    "0.2430": [
+      {
+        "path": "writing/chapter4/tables/performance_2.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.5020 $\\pm$ 0.0205 & 0.2430 $\\pm$ 0.0269 \\\\"
+      }
+    ],
+    "0.2723": [
+      {
+        "path": "writing/chapter4/tables/performance_1.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.5239 $\\pm$ 0.0232 & 0.2723 $\\pm$ 0.0284 \\\\"
+      }
+    ],
+    "0.3135": [
+      {
+        "path": "writing/chapter4/tables/conventional.tex",
+        "line": 11,
+        "text": "Rogers Ratio Method & 615 & 0.3135 & 0.7626 & 0.8650 \\\\"
+      }
+    ],
+    "0.3946": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 52,
+        "text": "FeatureWiz subset sizes ranged from 92 to 104, compared with 16 to 264 for MLJAR. Mean within-method Jaccard similarity was 0.3946 for FeatureWiz and 0.2123 for MLJAR. These observations describe greater consistency of selected identifiers for FeatureWiz under this protocol; no separate significance test of stability was performed. Differences in selector design, internal validation or alternative redundant features are possible influences, but the saved outputs do not isolate their effects."
+      },
+      {
+        "path": "writing/chapter4/sections/4_2_featurewiz.tex",
+        "line": 10,
+        "text": "The union of the FeatureWiz selections contained 228 distinct variables, while 16 were selected in every fold. A further stability threshold of selection in at least eight folds identified 32 variables. Table~\\ref{tab:ch4:stability} distinguishes this across-fold variability from variability in subset size. Although the number retained was fairly consistent, the mean pairwise Jaccard similarity was 0.3946. Similar counts therefore did not imply identical selected variables."
+      },
+      {
+        "path": "writing/chapter4/tables/stability.tex",
+        "line": 9,
+        "text": "FeatureWiz & 96.1 $\\pm$ 3.84 & 92--104 & 0.3946 & 16 & 228 \\\\"
+      }
+    ],
+    "0.5120": [
+      {
+        "path": "writing/chapter4/tables/conventional.tex",
+        "line": 9,
+        "text": "Duval Triangle 1 & 1164 & 0.9275 & 0.5120 & 0.8058 \\\\"
+      }
+    ],
+    "0.5140": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 23,
+        "text": "The pooled out-of-fold predictions contained 1,681 correct classifications and 281 errors. Pooled macro-F1 was 0.779761, distinct from the mean fold macro-F1 of 0.7795 because the aggregation procedures differ. Table~\\ref{tab:ch4:class} shows why the overall score alone is insufficient. Normal and T3 had F1 scores of 0.9582 and 0.9162, while T1 had F1 0.5641 and recall 0.5140. Only 55 of the 107 T1 records were correctly identified. Thus, the selected procedure's overall accuracy coexisted with a substantial weakness for one thermal category."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 53,
+        "text": "Normal and T3 had the highest class-specific F1 scores, 0.9582 and 0.9162, respectively. T1 had the lowest F1, 0.5641, and recall, 0.5140: only 55 of its 107 records were classified correctly. Its errors included 21 predictions of T3 and 13 of Normal. High overall accuracy therefore coexisted with appreciably weaker identification of T1."
+      },
+      {
+        "path": "writing/chapter4/tables/per_class.tex",
+        "line": 13,
+        "text": "T1 & 0.6250 & 0.5140 & 0.5641 & 107 \\\\"
+      }
+    ],
+    "0.5314": [
+      {
+        "path": "writing/chapter4/tables/conventional.tex",
+        "line": 10,
+        "text": "IEC 60599 & 668 & 0.5323 & 0.5314 & 0.8443 \\\\"
+      }
+    ],
+    "0.5323": [
+      {
+        "path": "writing/chapter4/tables/conventional.tex",
+        "line": 10,
+        "text": "IEC 60599 & 668 & 0.5323 & 0.5314 & 0.8443 \\\\"
+      }
+    ],
+    "0.5641": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 23,
+        "text": "The pooled out-of-fold predictions contained 1,681 correct classifications and 281 errors. Pooled macro-F1 was 0.779761, distinct from the mean fold macro-F1 of 0.7795 because the aggregation procedures differ. Table~\\ref{tab:ch4:class} shows why the overall score alone is insufficient. Normal and T3 had F1 scores of 0.9582 and 0.9162, while T1 had F1 0.5641 and recall 0.5140. Only 55 of the 107 T1 records were correctly identified. Thus, the selected procedure's overall accuracy coexisted with a substantial weakness for one thermal category."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 53,
+        "text": "Normal and T3 had the highest class-specific F1 scores, 0.9582 and 0.9162, respectively. T1 had the lowest F1, 0.5641, and recall, 0.5140: only 55 of its 107 records were classified correctly. Its errors included 21 predictions of T3 and 13 of Normal. High overall accuracy therefore coexisted with appreciably weaker identification of T1."
+      },
+      {
+        "path": "writing/chapter4/tables/per_class.tex",
+        "line": 13,
+        "text": "T1 & 0.6250 & 0.5140 & 0.5641 & 107 \\\\"
+      }
+    ],
+    "0.5690": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 45,
+        "text": "The A3-to-A4 pattern differed across classifiers. SVM-RBF mean macro-F1 decreased from $0.6300\\pm0.0278$ to $0.5690\\pm0.0523$, while MLP decreased from $0.7422\\pm0.0320$ to $0.7259\\pm0.0218$. Tables~\\ref{tab:ch4:perf3} and~\\ref{tab:ch4:perf4} also show lower mean macro-F1 for Decision Tree and kNN with A4 than with A3. These are descriptive comparisons of the saved cross-validation summaries. The complete classification results are reported in Section~\\ref{sec:ch4:performance}."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 24,
+        "text": "The response to selection differed across classifiers. SVM-RBF improved from mean macro-F1 0.5690 with A4 to 0.6646 with FeatureWiz and 0.6285 with MLJAR. In contrast, MLP's best saved mean macro-F1, 0.7422, occurred with A3. Adding more candidate variables or selecting from A4 therefore did not produce a consistent improvement across all model types."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.7584 $\\pm$ 0.0300 & 0.5690 $\\pm$ 0.0523 \\\\"
+      }
+    ],
+    "0.6104": [
+      {
+        "path": "writing/chapter4/tables/performance_1.tex",
+        "line": 13,
+        "text": "MLP & 0.7564 $\\pm$ 0.0138 & 0.6104 $\\pm$ 0.0292 \\\\"
+      }
+    ],
+    "0.6261": [
+      {
+        "path": "writing/chapter4/tables/performance_2.tex",
+        "line": 13,
+        "text": "MLP & 0.7620 $\\pm$ 0.0195 & 0.6261 $\\pm$ 0.0324 \\\\"
+      }
+    ],
+    "0.6285": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 24,
+        "text": "The response to selection differed across classifiers. SVM-RBF improved from mean macro-F1 0.5690 with A4 to 0.6646 with FeatureWiz and 0.6285 with MLJAR. In contrast, MLP's best saved mean macro-F1, 0.7422, occurred with A3. Adding more candidate variables or selecting from A4 therefore did not produce a consistent improvement across all model types."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.7747 $\\pm$ 0.0274 & 0.6285 $\\pm$ 0.0350 \\\\"
+      }
+    ],
+    "0.6300": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 45,
+        "text": "The A3-to-A4 pattern differed across classifiers. SVM-RBF mean macro-F1 decreased from $0.6300\\pm0.0278$ to $0.5690\\pm0.0523$, while MLP decreased from $0.7422\\pm0.0320$ to $0.7259\\pm0.0218$. Tables~\\ref{tab:ch4:perf3} and~\\ref{tab:ch4:perf4} also show lower mean macro-F1 for Decision Tree and kNN with A4 than with A3. These are descriptive comparisons of the saved cross-validation summaries. The complete classification results are reported in Section~\\ref{sec:ch4:performance}."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.7783 $\\pm$ 0.0195 & 0.6300 $\\pm$ 0.0278 \\\\"
+      }
+    ],
+    "0.6309": [
+      {
+        "path": "writing/chapter4/tables/performance_1.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.7446 $\\pm$ 0.0175 & 0.6309 $\\pm$ 0.0265 \\\\"
+      }
+    ],
+    "0.6526": [
+      {
+        "path": "writing/chapter4/tables/performance_2.tex",
+        "line": 12,
+        "text": "kNN & 0.7753 $\\pm$ 0.0207 & 0.6526 $\\pm$ 0.0348 \\\\"
+      }
+    ],
+    "0.6586": [
+      {
+        "path": "writing/chapter4/tables/performance_1.tex",
+        "line": 12,
+        "text": "kNN & 0.7788 $\\pm$ 0.0208 & 0.6586 $\\pm$ 0.0349 \\\\"
+      }
+    ],
+    "0.6646": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 24,
+        "text": "The response to selection differed across classifiers. SVM-RBF improved from mean macro-F1 0.5690 with A4 to 0.6646 with FeatureWiz and 0.6285 with MLJAR. In contrast, MLP's best saved mean macro-F1, 0.7422, occurred with A3. Adding more candidate variables or selecting from A4 therefore did not produce a consistent improvement across all model types."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_5.tex",
+        "line": 10,
+        "text": "SVM-RBF & 0.7864 $\\pm$ 0.0236 & 0.6646 $\\pm$ 0.0330 \\\\"
+      }
+    ],
+    "0.695312": [
+      {
+        "path": "writing/chapter4/tables/statistics.tex",
+        "line": 9,
+        "text": "A4 vs FeatureWiz & 0.002170 & 0.695312 & 1.0000 \\\\"
+      }
+    ],
+    "0.7039": [
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 12,
+        "text": "kNN & 0.8073 $\\pm$ 0.0231 & 0.7039 $\\pm$ 0.0347 \\\\"
+      }
+    ],
+    "0.7044": [
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.8053 $\\pm$ 0.0261 & 0.7044 $\\pm$ 0.0471 \\\\"
+      }
+    ],
+    "0.7059": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 55,
+        "text": "The largest directional confusion was D2 predicted as D1, with 56 cases, compared with 36 cases in the reverse direction. D2 recall was 0.7059, below D1 recall of 0.8095. These counts identify a practical limitation of the fitted classification procedure without establishing whether the errors arose from label uncertainty, overlapping gas profiles or another cause. The saved results do not independently resolve those alternatives."
+      },
+      {
+        "path": "writing/chapter4/tables/per_class.tex",
+        "line": 10,
+        "text": "D2 & 0.7573 & 0.7059 & 0.7307 & 221 \\\\"
+      }
+    ],
+    "0.7080": [
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 12,
+        "text": "kNN & 0.8068 $\\pm$ 0.0282 & 0.7080 $\\pm$ 0.0298 \\\\"
+      }
+    ],
+    "0.7095": [
+      {
+        "path": "writing/chapter4/tables/performance_2.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.7997 $\\pm$ 0.0252 & 0.7095 $\\pm$ 0.0388 \\\\"
+      }
+    ],
+    "0.7115": [
+      {
+        "path": "writing/chapter4/tables/performance_5.tex",
+        "line": 12,
+        "text": "kNN & 0.8104 $\\pm$ 0.0286 & 0.7115 $\\pm$ 0.0432 \\\\"
+      }
+    ],
+    "0.7126": [
+      {
+        "path": "writing/chapter4/tables/performance_5.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.8043 $\\pm$ 0.0249 & 0.7126 $\\pm$ 0.0387 \\\\"
+      }
+    ],
+    "0.7131": [
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 12,
+        "text": "kNN & 0.8063 $\\pm$ 0.0301 & 0.7131 $\\pm$ 0.0505 \\\\"
+      }
+    ],
+    "0.7132": [
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.8058 $\\pm$ 0.0289 & 0.7132 $\\pm$ 0.0571 \\\\"
+      }
+    ],
+    "0.7171": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 42,
+        "text": "The second objective was addressed by progressing from five raw gas concentrations to eight predictors with existing ratios, 14 predictors with a five-gas total and shares, 651 algebraic candidates, and training-fold selection. For Random Forest, mean macro-F1 increased from 0.7171 with A1 to 0.7673 with A2, 0.7730 with A3 and 0.7773 with A4. The largest descriptive improvement followed the addition of the existing ratios. However, no saved paired significance test was established for the A1--A3 progression, so these differences should not be described as statistically confirmed improvements."
+      },
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 43,
+        "text": "Random Forest mean macro-F1 increased across the representations: $0.7171\\pm0.0178$ for A1, $0.7673\\pm0.0261$ for A2, $0.7730\\pm0.0301$ for A3 and $0.7773\\pm0.0279$ for A4, where each value is the mean $\\pm$ fold standard deviation. Tables~\\ref{tab:ch4:perf1}--\\ref{tab:ch4:perf4} report the corresponding accuracy and macro-F1 results for all evaluated classifiers. The largest increase in Random Forest mean macro-F1 occurred between A1 and A2; the increases between A2 and A3 and between A3 and A4 were smaller."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_1.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8180 $\\pm$ 0.0187 & 0.7171 $\\pm$ 0.0178 \\\\"
+      }
+    ],
+    "0.7179": [
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.8073 $\\pm$ 0.0199 & 0.7179 $\\pm$ 0.0290 \\\\"
+      }
+    ],
+    "0.723461": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 36,
+        "text": "A provenance discrepancy was found for A4 MLP. The original performance summary and workbook report macro-F1 $0.725887\\pm0.021831$, while the later saved A4 fold-level statistical rerun has mean 0.723461. The cause is not established by the saved files. The performance tables retain the original workbook values, and Table~\\ref{tab:ch4:stats} uses only Random Forest comparisons, whose A4 means agree across the two records. No MLP significance claim is inferred by combining these distinct saved results."
+      }
+    ],
+    "0.725887": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 36,
+        "text": "A provenance discrepancy was found for A4 MLP. The original performance summary and workbook report macro-F1 $0.725887\\pm0.021831$, while the later saved A4 fold-level statistical rerun has mean 0.723461. The cause is not established by the saved files. The performance tables retain the original workbook values, and Table~\\ref{tab:ch4:stats} uses only Random Forest comparisons, whose A4 means agree across the two records. No MLP significance claim is inferred by combining these distinct saved results."
+      }
+    ],
+    "0.7259": [
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 45,
+        "text": "The A3-to-A4 pattern differed across classifiers. SVM-RBF mean macro-F1 decreased from $0.6300\\pm0.0278$ to $0.5690\\pm0.0523$, while MLP decreased from $0.7422\\pm0.0320$ to $0.7259\\pm0.0218$. Tables~\\ref{tab:ch4:perf3} and~\\ref{tab:ch4:perf4} also show lower mean macro-F1 for Decision Tree and kNN with A4 than with A3. These are descriptive comparisons of the saved cross-validation summaries. The complete classification results are reported in Section~\\ref{sec:ch4:performance}."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 13,
+        "text": "MLP & 0.8191 $\\pm$ 0.0137 & 0.7259 $\\pm$ 0.0218 \\\\"
+      }
+    ],
+    "0.7264": [
+      {
+        "path": "writing/chapter4/tables/performance_5.tex",
+        "line": 13,
+        "text": "MLP & 0.8201 $\\pm$ 0.0273 & 0.7264 $\\pm$ 0.0386 \\\\"
+      }
+    ],
+    "0.7313": [
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 13,
+        "text": "MLP & 0.8221 $\\pm$ 0.0236 & 0.7313 $\\pm$ 0.0331 \\\\"
+      }
+    ],
+    "0.7422": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 19,
+        "text": "Classifier behaviour depended on representation. MLP's best saved mean macro-F1 was 0.7422 with A3, whereas SVM-RBF benefited from FeatureWiz selection relative to A4. These observations suggest that representation and classifier should be evaluated together. They do not isolate the mechanism responsible for any performance difference: the study did not independently vary every hyperparameter, redundancy pattern or feature operation. The fixed downstream configurations also mean that the comparison concerns those implementations, rather than the best attainable performance of each algorithm family."
+      },
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 45,
+        "text": "The A3-to-A4 pattern differed across classifiers. SVM-RBF mean macro-F1 decreased from $0.6300\\pm0.0278$ to $0.5690\\pm0.0523$, while MLP decreased from $0.7422\\pm0.0320$ to $0.7259\\pm0.0218$. Tables~\\ref{tab:ch4:perf3} and~\\ref{tab:ch4:perf4} also show lower mean macro-F1 for Decision Tree and kNN with A4 than with A3. These are descriptive comparisons of the saved cross-validation summaries. The complete classification results are reported in Section~\\ref{sec:ch4:performance}."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 24,
+        "text": "The response to selection differed across classifiers. SVM-RBF improved from mean macro-F1 0.5690 with A4 to 0.6646 with FeatureWiz and 0.6285 with MLJAR. In contrast, MLP's best saved mean macro-F1, 0.7422, occurred with A3. Adding more candidate variables or selecting from A4 therefore did not produce a consistent improvement across all model types."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 13,
+        "text": "MLP & 0.8313 $\\pm$ 0.0157 & 0.7422 $\\pm$ 0.0320 \\\\"
+      }
+    ],
+    "0.7626": [
+      {
+        "path": "writing/chapter4/tables/conventional.tex",
+        "line": 11,
+        "text": "Rogers Ratio Method & 615 & 0.3135 & 0.7626 & 0.8650 \\\\"
+      }
+    ],
+    "0.7673": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 42,
+        "text": "The second objective was addressed by progressing from five raw gas concentrations to eight predictors with existing ratios, 14 predictors with a five-gas total and shares, 651 algebraic candidates, and training-fold selection. For Random Forest, mean macro-F1 increased from 0.7171 with A1 to 0.7673 with A2, 0.7730 with A3 and 0.7773 with A4. The largest descriptive improvement followed the addition of the existing ratios. However, no saved paired significance test was established for the A1--A3 progression, so these differences should not be described as statistically confirmed improvements."
+      },
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 43,
+        "text": "Random Forest mean macro-F1 increased across the representations: $0.7171\\pm0.0178$ for A1, $0.7673\\pm0.0261$ for A2, $0.7730\\pm0.0301$ for A3 and $0.7773\\pm0.0279$ for A4, where each value is the mean $\\pm$ fold standard deviation. Tables~\\ref{tab:ch4:perf1}--\\ref{tab:ch4:perf4} report the corresponding accuracy and macro-F1 results for all evaluated classifiers. The largest increase in Random Forest mean macro-F1 occurred between A1 and A2; the increases between A2 and A3 and between A3 and A4 were smaller."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_2.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8507 $\\pm$ 0.0184 & 0.7673 $\\pm$ 0.0261 \\\\"
+      }
+    ],
+    "0.769531": [
+      {
+        "path": "writing/chapter4/tables/statistics.tex",
+        "line": 10,
+        "text": "A4 vs MLJAR & -0.001477 & 0.769531 & 1.0000 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/statistics.tex",
+        "line": 11,
+        "text": "FeatureWiz vs MLJAR & -0.003647 & 0.769531 & 1.0000 \\\\"
+      }
+    ],
+    "0.7730": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 42,
+        "text": "The second objective was addressed by progressing from five raw gas concentrations to eight predictors with existing ratios, 14 predictors with a five-gas total and shares, 651 algebraic candidates, and training-fold selection. For Random Forest, mean macro-F1 increased from 0.7171 with A1 to 0.7673 with A2, 0.7730 with A3 and 0.7773 with A4. The largest descriptive improvement followed the addition of the existing ratios. However, no saved paired significance test was established for the A1--A3 progression, so these differences should not be described as statistically confirmed improvements."
+      },
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 43,
+        "text": "Random Forest mean macro-F1 increased across the representations: $0.7171\\pm0.0178$ for A1, $0.7673\\pm0.0261$ for A2, $0.7730\\pm0.0301$ for A3 and $0.7773\\pm0.0279$ for A4, where each value is the mean $\\pm$ fold standard deviation. Tables~\\ref{tab:ch4:perf1}--\\ref{tab:ch4:perf4} report the corresponding accuracy and macro-F1 results for all evaluated classifiers. The largest increase in Random Forest mean macro-F1 occurred between A1 and A2; the increases between A2 and A3 and between A3 and A4 were smaller."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_3.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8537 $\\pm$ 0.0230 & 0.7730 $\\pm$ 0.0301 \\\\"
+      }
+    ],
+    "0.7758": [
+      {
+        "path": "writing/chapter4/sections/4_3_mljar.tex",
+        "line": 10,
+        "text": "The MLJAR-selected Random Forest achieved mean accuracy $0.8563\\pm0.0262$ and macro-F1 $0.7758\\pm0.0320$. FeatureWiz had higher mean macro-F1 for Random Forest, SVM-RBF and kNN, while MLJAR had higher means for Decision Tree and MLP. Thus, the downstream classifier influenced which selector had the higher observed score. The Random Forest difference alone does not establish general superiority of one selection method."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8563 $\\pm$ 0.0262 & 0.7758 $\\pm$ 0.0320 \\\\"
+      }
+    ],
+    "0.7773": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 42,
+        "text": "The second objective was addressed by progressing from five raw gas concentrations to eight predictors with existing ratios, 14 predictors with a five-gas total and shares, 651 algebraic candidates, and training-fold selection. For Random Forest, mean macro-F1 increased from 0.7171 with A1 to 0.7673 with A2, 0.7730 with A3 and 0.7773 with A4. The largest descriptive improvement followed the addition of the existing ratios. However, no saved paired significance test was established for the A1--A3 progression, so these differences should not be described as statistically confirmed improvements."
+      },
+      {
+        "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+        "line": 43,
+        "text": "Random Forest mean macro-F1 increased across the representations: $0.7171\\pm0.0178$ for A1, $0.7673\\pm0.0261$ for A2, $0.7730\\pm0.0301$ for A3 and $0.7773\\pm0.0279$ for A4, where each value is the mean $\\pm$ fold standard deviation. Tables~\\ref{tab:ch4:perf1}--\\ref{tab:ch4:perf4} report the corresponding accuracy and macro-F1 results for all evaluated classifiers. The largest increase in Random Forest mean macro-F1 occurred between A1 and A2; the increases between A2 and A3 and between A3 and A4 were smaller."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_4.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8547 $\\pm$ 0.0228 & 0.7773 $\\pm$ 0.0279 \\\\"
+      }
+    ],
+    "0.7795": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 13,
+        "text": "The first objective was addressed through the comparison of Random Forest, SVM-RBF, Decision Tree, kNN and MLP across the six evaluated representations, including the two A5 selection tracks. Random Forest had the highest mean macro-F1 within every representation (Tables~\\ref{tab:ch4:perf1}--\\ref{tab:ch4:perf6}). FeatureWiz--Random Forest achieved the highest observed mean macro-F1, $0.7795\\pm0.0264$, with mean accuracy $0.8568\\pm0.0230$. The accompanying standard deviations describe variation across folds; they are not confidence intervals or estimates of performance in a new transformer population."
+      },
+      {
+        "path": "writing/chap5.tex",
+        "line": 23,
+        "text": "The pooled out-of-fold predictions contained 1,681 correct classifications and 281 errors. Pooled macro-F1 was 0.779761, distinct from the mean fold macro-F1 of 0.7795 because the aggregation procedures differ. Table~\\ref{tab:ch4:class} shows why the overall score alone is insufficient. Normal and T3 had F1 scores of 0.9582 and 0.9162, while T1 had F1 0.5641 and recall 0.5140. Only 55 of the 107 T1 records were correctly identified. Thus, the selected procedure's overall accuracy coexisted with a substantial weakness for one thermal category."
+      },
+      {
+        "path": "writing/chap5.tex",
+        "line": 104,
+        "text": "This study evaluated DGA-based transformer fault classification using five measured gases, progressively constructed representations and training-fold feature selection. Random Forest had the highest observed mean macro-F1 within every representation, and FeatureWiz--Random Forest achieved mean accuracy 0.8568 and mean macro-F1 0.7795 with a mean of 96.1 selected variables from 651 candidates. Its small advantage over A4 and MLJAR-selected Random Forest was not statistically significant after Holm correction. The supported benefit was substantial dimensionality reduction with similar observed predictive performance, rather than demonstrated Random Forest superiority from selection."
+      },
+      {
+        "path": "writing/chapter4/sections/4_2_featurewiz.tex",
+        "line": 12,
+        "text": "With Random Forest, the FeatureWiz representation achieved mean accuracy $0.8568\\pm0.0230$ and macro-F1 $0.7795\\pm0.0264$. This was the highest mean macro-F1 in the consolidated performance table. Its advantage over the unselected A4 Random Forest was small, however, and the saved paired test did not establish a statistically significant improvement. The principal supported result is a substantial reduction in the number of input variables while retaining similar observed Random Forest performance."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 22,
+        "text": "Random Forest had the highest mean macro-F1 within every representation. Its best observed configuration, FeatureWiz--Random Forest, achieved mean macro-F1 0.7795 and mean accuracy 0.8568. Relative to A4 Random Forest, its mean macro-F1 increase was only 0.002170. MLJAR--Random Forest gave comparable descriptive results with a larger average subset. These findings support FeatureWiz--Random Forest as the configuration used for the subsequent diagnostic and interpretation analyses, while leaving the strength of its advantage subject to the paired comparisons below."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_5.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8568 $\\pm$ 0.0230 & 0.7795 $\\pm$ 0.0264 \\\\"
+      }
+    ],
+    "0.779761": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 23,
+        "text": "The pooled out-of-fold predictions contained 1,681 correct classifications and 281 errors. Pooled macro-F1 was 0.779761, distinct from the mean fold macro-F1 of 0.7795 because the aggregation procedures differ. Table~\\ref{tab:ch4:class} shows why the overall score alone is insufficient. Normal and T3 had F1 scores of 0.9582 and 0.9162, while T1 had F1 0.5641 and recall 0.5140. Only 55 of the 107 T1 records were correctly identified. Thus, the selected procedure's overall accuracy coexisted with a substantial weakness for one thermal category."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 42,
+        "text": "The saved FeatureWiz--Random Forest out-of-fold predictions contain one held-out prediction for each of the 1,962 observations. They include 1,681 correct predictions and 281 errors, giving pooled accuracy 0.856779 and pooled macro-F1 0.779761. These pooled metrics differ slightly from the arithmetic means of fold metrics because pooling and averaging are different aggregation procedures."
+      }
+    ],
+    "0.8058": [
+      {
+        "path": "writing/chapter4/tables/conventional.tex",
+        "line": 9,
+        "text": "Duval Triangle 1 & 1164 & 0.9275 & 0.5120 & 0.8058 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 11,
+        "text": "Decision Tree & 0.8058 $\\pm$ 0.0289 & 0.7132 $\\pm$ 0.0571 \\\\"
+      }
+    ],
+    "0.8095": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 55,
+        "text": "The largest directional confusion was D2 predicted as D1, with 56 cases, compared with 36 cases in the reverse direction. D2 recall was 0.7059, below D1 recall of 0.8095. These counts identify a practical limitation of the fitted classification procedure without establishing whether the errors arose from label uncertainty, overlapping gas profiles or another cause. The saved results do not independently resolve those alternatives."
+      },
+      {
+        "path": "writing/chapter4/tables/per_class.tex",
+        "line": 9,
+        "text": "D1 & 0.7568 & 0.8095 & 0.7823 & 273 \\\\"
+      }
+    ],
+    "0.8443": [
+      {
+        "path": "writing/chapter4/tables/conventional.tex",
+        "line": 10,
+        "text": "IEC 60599 & 668 & 0.5323 & 0.5314 & 0.8443 \\\\"
+      }
+    ],
+    "0.8563": [
+      {
+        "path": "writing/chapter4/sections/4_3_mljar.tex",
+        "line": 10,
+        "text": "The MLJAR-selected Random Forest achieved mean accuracy $0.8563\\pm0.0262$ and macro-F1 $0.7758\\pm0.0320$. FeatureWiz had higher mean macro-F1 for Random Forest, SVM-RBF and kNN, while MLJAR had higher means for Decision Tree and MLP. Thus, the downstream classifier influenced which selector had the higher observed score. The Random Forest difference alone does not establish general superiority of one selection method."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_6.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8563 $\\pm$ 0.0262 & 0.7758 $\\pm$ 0.0320 \\\\"
+      }
+    ],
+    "0.856779": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 42,
+        "text": "The saved FeatureWiz--Random Forest out-of-fold predictions contain one held-out prediction for each of the 1,962 observations. They include 1,681 correct predictions and 281 errors, giving pooled accuracy 0.856779 and pooled macro-F1 0.779761. These pooled metrics differ slightly from the arithmetic means of fold metrics because pooling and averaging are different aggregation procedures."
+      }
+    ],
+    "0.8568": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 13,
+        "text": "The first objective was addressed through the comparison of Random Forest, SVM-RBF, Decision Tree, kNN and MLP across the six evaluated representations, including the two A5 selection tracks. Random Forest had the highest mean macro-F1 within every representation (Tables~\\ref{tab:ch4:perf1}--\\ref{tab:ch4:perf6}). FeatureWiz--Random Forest achieved the highest observed mean macro-F1, $0.7795\\pm0.0264$, with mean accuracy $0.8568\\pm0.0230$. The accompanying standard deviations describe variation across folds; they are not confidence intervals or estimates of performance in a new transformer population."
+      },
+      {
+        "path": "writing/chap5.tex",
+        "line": 104,
+        "text": "This study evaluated DGA-based transformer fault classification using five measured gases, progressively constructed representations and training-fold feature selection. Random Forest had the highest observed mean macro-F1 within every representation, and FeatureWiz--Random Forest achieved mean accuracy 0.8568 and mean macro-F1 0.7795 with a mean of 96.1 selected variables from 651 candidates. Its small advantage over A4 and MLJAR-selected Random Forest was not statistically significant after Holm correction. The supported benefit was substantial dimensionality reduction with similar observed predictive performance, rather than demonstrated Random Forest superiority from selection."
+      },
+      {
+        "path": "writing/chapter4/sections/4_2_featurewiz.tex",
+        "line": 12,
+        "text": "With Random Forest, the FeatureWiz representation achieved mean accuracy $0.8568\\pm0.0230$ and macro-F1 $0.7795\\pm0.0264$. This was the highest mean macro-F1 in the consolidated performance table. Its advantage over the unselected A4 Random Forest was small, however, and the saved paired test did not establish a statistically significant improvement. The principal supported result is a substantial reduction in the number of input variables while retaining similar observed Random Forest performance."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 22,
+        "text": "Random Forest had the highest mean macro-F1 within every representation. Its best observed configuration, FeatureWiz--Random Forest, achieved mean macro-F1 0.7795 and mean accuracy 0.8568. Relative to A4 Random Forest, its mean macro-F1 increase was only 0.002170. MLJAR--Random Forest gave comparable descriptive results with a larger average subset. These findings support FeatureWiz--Random Forest as the configuration used for the subsequent diagnostic and interpretation analyses, while leaving the strength of its advantage subject to the paired comparisons below."
+      },
+      {
+        "path": "writing/chapter4/tables/performance_5.tex",
+        "line": 9,
+        "text": "Random Forest & 0.8568 $\\pm$ 0.0230 & 0.7795 $\\pm$ 0.0264 \\\\"
+      }
+    ],
+    "0.8650": [
+      {
+        "path": "writing/chapter4/tables/conventional.tex",
+        "line": 11,
+        "text": "Rogers Ratio Method & 615 & 0.3135 & 0.7626 & 0.8650 \\\\"
+      }
+    ],
+    "0.9162": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 23,
+        "text": "The pooled out-of-fold predictions contained 1,681 correct classifications and 281 errors. Pooled macro-F1 was 0.779761, distinct from the mean fold macro-F1 of 0.7795 because the aggregation procedures differ. Table~\\ref{tab:ch4:class} shows why the overall score alone is insufficient. Normal and T3 had F1 scores of 0.9582 and 0.9162, while T1 had F1 0.5641 and recall 0.5140. Only 55 of the 107 T1 records were correctly identified. Thus, the selected procedure's overall accuracy coexisted with a substantial weakness for one thermal category."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 53,
+        "text": "Normal and T3 had the highest class-specific F1 scores, 0.9582 and 0.9162, respectively. T1 had the lowest F1, 0.5641, and recall, 0.5140: only 55 of its 107 records were classified correctly. Its errors included 21 predictions of T3 and 13 of Normal. High overall accuracy therefore coexisted with appreciably weaker identification of T1."
+      },
+      {
+        "path": "writing/chapter4/tables/per_class.tex",
+        "line": 15,
+        "text": "T3 & 0.8913 & 0.9425 & 0.9162 & 435 \\\\"
+      }
+    ],
+    "0.9275": [
+      {
+        "path": "writing/chapter4/tables/conventional.tex",
+        "line": 9,
+        "text": "Duval Triangle 1 & 1164 & 0.9275 & 0.5120 & 0.8058 \\\\"
+      }
+    ],
+    "0.9582": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 23,
+        "text": "The pooled out-of-fold predictions contained 1,681 correct classifications and 281 errors. Pooled macro-F1 was 0.779761, distinct from the mean fold macro-F1 of 0.7795 because the aggregation procedures differ. Table~\\ref{tab:ch4:class} shows why the overall score alone is insufficient. Normal and T3 had F1 scores of 0.9582 and 0.9162, while T1 had F1 0.5641 and recall 0.5140. Only 55 of the 107 T1 records were correctly identified. Thus, the selected procedure's overall accuracy coexisted with a substantial weakness for one thermal category."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 53,
+        "text": "Normal and T3 had the highest class-specific F1 scores, 0.9582 and 0.9162, respectively. T1 had the lowest F1, 0.5641, and recall, 0.5140: only 55 of its 107 records were classified correctly. Its errors included 21 predictions of T3 and 13 of Normal. High overall accuracy therefore coexisted with appreciably weaker identification of T1."
+      },
+      {
+        "path": "writing/chapter4/tables/per_class.tex",
+        "line": 11,
+        "text": "Normal & 0.9589 & 0.9576 & 0.9582 & 707 \\\\"
+      }
+    ],
+    "0.9933": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 67,
+        "text": "The local examples expose a limitation that aggregate scores do not convey. Sample 366 had reference class T1 but was predicted PD with maximum probability 1.0000. Sample 6 had reference class D2 but was predicted D1 with probability 0.9933. These cases show that a large model probability can accompany an incorrect label. They do not estimate the prevalence of such errors, because the cases were deliberately selected, and no probability-calibration assessment was established."
+      },
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 63,
+        "text": "Sample 6, whose reference class was D2, was classified as D1 with maximum probability 0.9933 and D2 probability 0.0067. The largest saved D1 contribution was the methane/hydrogen ratio minus the acetylene/ethylene ratio ($+0.051474$), followed by the acetylene/ethylene ratio plus ethylene share ($+0.039502$). This local example complements the aggregate D2-to-D1 error count, but cannot establish that these features cause the broader confusion pattern."
+      },
+      {
+        "path": "writing/chapter4/tables/local_cases.tex",
+        "line": 12,
+        "text": "6 & 6 & D2 & D1 & 0.9933 \\\\"
+      }
+    ],
+    "1.0000": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 46,
+        "text": "The first hypothesis, that different feature sets significantly influence classification performance, receives qualified support. The saved SVM-RBF comparison between A4 and FeatureWiz showed a mean macro-F1 increase of 0.095594, with Holm-adjusted Wilcoxon $p=0.029297$. In contrast, all three displayed Random Forest comparisons among A4, FeatureWiz and MLJAR had adjusted $p=1.0000$. The evidence therefore supports a representation effect for the specified SVM comparison, not a universal improvement across classifiers. These tests remain exploratory because the outer training partitions overlap."
+      },
+      {
+        "path": "writing/chap5.tex",
+        "line": 67,
+        "text": "The local examples expose a limitation that aggregate scores do not convey. Sample 366 had reference class T1 but was predicted PD with maximum probability 1.0000. Sample 6 had reference class D2 but was predicted D1 with probability 0.9933. These cases show that a large model probability can accompany an incorrect label. They do not estimate the prevalence of such errors, because the cases were deliberately selected, and no probability-calibration assessment was established."
+      },
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 32,
+        "text": "The saved analysis compared A4, FeatureWiz and MLJAR using paired fold macro-F1 scores. Table~\\ref{tab:ch4:stats} presents the Random Forest subset of the Wilcoxon signed-rank results. All three Holm-adjusted $p$-values were 1.0000, so these comparisons did not establish an improvement at the 0.05 level. Failure to reject does not establish equivalence. The saved Holm correction covered 15 comparisons: three representation comparisons for each of five classifiers. It was not recalculated solely for the three displayed Random Forest rows."
+      },
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 52,
+        "text": "Four deliberately selected diagnostic cases illustrate correct classification, uncertain prediction and high-probability errors. They are case studies rather than a representative sample of model behaviour. Sample 1962 was correctly classified as Normal with maximum predicted probability 1.0000. Its two largest saved local contributions to the Normal output were the absolute difference between methane concentration and the five-gas total ($+0.072243$), and the total divided by methane share ($+0.065378$)."
+      },
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 54,
+        "text": "Sample 17, whose reference label was T2, was predicted as PD with maximum probability 0.2267; its T2 probability was 0.1600. The low maximum probability indicated a dispersed model prediction. The largest saved PD contribution was the sum of hydrogen and methane shares ($+0.017170$). Sample 366, a T1 case predicted as PD, instead had maximum probability 1.0000 and true-class probability zero. Its largest saved PD contribution was hydrogen share minus methane share ($+0.047860$). This example demonstrates that a high predicted probability can accompany an error; the outputs do not establish probability calibration."
+      },
+      {
+        "path": "writing/chapter4/tables/local_cases.tex",
+        "line": 10,
+        "text": "366 & 5 & T1 & PD & 1.0000 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/local_cases.tex",
+        "line": 11,
+        "text": "1962 & 6 & Normal & Normal & 1.0000 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/statistics.tex",
+        "line": 9,
+        "text": "A4 vs FeatureWiz & 0.002170 & 0.695312 & 1.0000 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/statistics.tex",
+        "line": 10,
+        "text": "A4 vs MLJAR & -0.001477 & 0.769531 & 1.0000 \\\\"
+      },
+      {
+        "path": "writing/chapter4/tables/statistics.tex",
+        "line": 11,
+        "text": "FeatureWiz vs MLJAR & -0.003647 & 0.769531 & 1.0000 \\\\"
+      }
+    ],
+    "1.11": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 25,
+        "text": "Safe-ratio features supplied 39.49\\% of the summed absolute attribution, followed by multiplication at 18.85\\%, directed subtraction at 16.54\\%, addition at 12.85\\% and absolute difference at 11.15\\%. Base gas shares supplied the remaining 1.11\\%. Raw concentrations, traditional ratios and the five-gas total had zero direct family attribution in these selected models, but their information remained embedded in the derived variables. Zero direct attribution therefore does not imply that the underlying gas measurements were irrelevant."
+      },
+      {
+        "path": "writing/chapter4/tables/shap_family.tex",
+        "line": 14,
+        "text": "Gas share & 0.003239 & 1.11 \\\\"
+      }
+    ],
+    "1.257": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 65,
+        "text": "Within each matched, resolved subset, Random Forest accuracy was higher than the corresponding conventional implementation. The saved exact McNemar tests gave Holm-adjusted $p$-values of $1.257\\times10^{-58}$ for Duval, $4.429\\times10^{-39}$ for IEC and $6.375\\times10^{-10}$ for Rogers. The correction covered these three tests. McNemar evaluates paired correctness, rather than macro-F1, and these findings apply to the resolved subsets only. They do not establish that unresolved cases were correctly diagnosed or that the scripts constitute independently validated implementations of the associated standards."
+      }
+    ],
+    "101.97": [
+      {
+        "path": "writing/chapter4/sections/4_3_mljar.tex",
+        "line": 6,
+        "text": "The retained counts in folds 1--10 were 42, 16, 256, 260, 261, 264, 123, 50, 235 and 157. Their mean was $166.4\\pm101.97$ variables, corresponding to a mean reduction of 74.44\\% from A4. Figure~\\ref{fig:ch4:counts} shows that MLJAR produced considerably more variable subset sizes than FeatureWiz. Fold 2 retained only 16 variables, whereas fold 6 retained 264. These observations describe sensitivity to the training partition; the saved outputs do not establish a single causal explanation for that variation."
+      },
+      {
+        "path": "writing/chapter4/tables/stability.tex",
+        "line": 10,
+        "text": "MLJAR & 166.4 $\\pm$ 101.97 & 16--264 & 0.2123 & 6 & 493 \\\\"
+      }
+    ],
+    "11.15": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 25,
+        "text": "Safe-ratio features supplied 39.49\\% of the summed absolute attribution, followed by multiplication at 18.85\\%, directed subtraction at 16.54\\%, addition at 12.85\\% and absolute difference at 11.15\\%. Base gas shares supplied the remaining 1.11\\%. Raw concentrations, traditional ratios and the five-gas total had zero direct family attribution in these selected models, but their information remained embedded in the derived variables. Zero direct attribution therefore does not imply that the underlying gas measurements were irrelevant."
+      },
+      {
+        "path": "writing/chapter4/tables/shap_family.tex",
+        "line": 13,
+        "text": "Absolute difference & 0.032493 & 11.15 \\\\"
+      }
+    ],
+    "12.85": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 25,
+        "text": "Safe-ratio features supplied 39.49\\% of the summed absolute attribution, followed by multiplication at 18.85\\%, directed subtraction at 16.54\\%, addition at 12.85\\% and absolute difference at 11.15\\%. Base gas shares supplied the remaining 1.11\\%. Raw concentrations, traditional ratios and the five-gas total had zero direct family attribution in these selected models, but their information remained embedded in the derived variables. Zero direct attribution therefore does not imply that the underlying gas measurements were irrelevant."
+      },
+      {
+        "path": "writing/chapter4/tables/shap_family.tex",
+        "line": 12,
+        "text": "Addition & 0.037431 & 12.85 \\\\"
+      }
+    ],
+    "16.54": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 25,
+        "text": "Safe-ratio features supplied 39.49\\% of the summed absolute attribution, followed by multiplication at 18.85\\%, directed subtraction at 16.54\\%, addition at 12.85\\% and absolute difference at 11.15\\%. Base gas shares supplied the remaining 1.11\\%. Raw concentrations, traditional ratios and the five-gas total had zero direct family attribution in these selected models, but their information remained embedded in the derived variables. Zero direct attribution therefore does not imply that the underlying gas measurements were irrelevant."
+      },
+      {
+        "path": "writing/chapter4/tables/shap_family.tex",
+        "line": 11,
+        "text": "Directed subtraction & 0.048202 & 16.54 \\\\"
+      }
+    ],
+    "166.4": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 50,
+        "text": "FeatureWiz selected a mean of 96.1 variables from 651 candidates, a mean reduction of 85.24\\%, while retaining similar observed Random Forest performance to A4. MLJAR selected a mean of 166.4 variables, a reduction of 74.44\\%. These are average fold-specific subset sizes, not fixed deployable feature lists. Neither the smaller subset nor the similar scores establish reduced runtime or memory usage, because those resource outcomes were not measured."
+      },
+      {
+        "path": "writing/chapter4/sections/4_3_mljar.tex",
+        "line": 6,
+        "text": "The retained counts in folds 1--10 were 42, 16, 256, 260, 261, 264, 123, 50, 235 and 157. Their mean was $166.4\\pm101.97$ variables, corresponding to a mean reduction of 74.44\\% from A4. Figure~\\ref{fig:ch4:counts} shows that MLJAR produced considerably more variable subset sizes than FeatureWiz. Fold 2 retained only 16 variables, whereas fold 6 retained 264. These observations describe sensitivity to the training partition; the saved outputs do not establish a single causal explanation for that variation."
+      },
+      {
+        "path": "writing/chapter4/tables/stability.tex",
+        "line": 10,
+        "text": "MLJAR & 166.4 $\\pm$ 101.97 & 16--264 & 0.2123 & 6 & 493 \\\\"
+      }
+    ],
+    "18.85": [
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 25,
+        "text": "Safe-ratio features supplied 39.49\\% of the summed absolute attribution, followed by multiplication at 18.85\\%, directed subtraction at 16.54\\%, addition at 12.85\\% and absolute difference at 11.15\\%. Base gas shares supplied the remaining 1.11\\%. Raw concentrations, traditional ratios and the five-gas total had zero direct family attribution in these selected models, but their information remained embedded in the derived variables. Zero direct attribution therefore does not imply that the underlying gas measurements were irrelevant."
+      },
+      {
+        "path": "writing/chapter4/tables/shap_family.tex",
+        "line": 10,
+        "text": "Multiplication & 0.054939 & 18.85 \\\\"
+      }
+    ],
+    "3.84": [
+      {
+        "path": "writing/chapter4/sections/4_2_featurewiz.tex",
+        "line": 6,
+        "text": "FeatureWiz retained 98, 92, 96, 96, 92, 100, 96, 95, 104 and 92 variables in outer folds 1--10. Its mean subset size was $96.1\\pm3.84$ variables, with a range of 92--104. Relative to the 651 candidates, the mean reduction was 85.24\\%. The reduction describes average subset size; 96.1 is not an integer-sized final feature list."
+      },
+      {
+        "path": "writing/chapter4/tables/stability.tex",
+        "line": 9,
+        "text": "FeatureWiz & 96.1 $\\pm$ 3.84 & 92--104 & 0.3946 & 16 & 228 \\\\"
+      }
+    ],
+    "39.49": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 63,
+        "text": "The leading global variable was the safe ratio of methane share to the five-gas total, followed by the absolute difference between ethane and ethylene shares. Safe-ratio constructions accounted for 39.49\\% of summed absolute attribution. This allocation describes the selected models' use of engineered gas relationships. It is not explained variance, a measure of chemical importance or evidence that raw gas measurements have become irrelevant. The derived variables still depend on those measurements, and the family totals depend on which variables were selected and how information was distributed among related predictors."
+      },
+      {
+        "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+        "line": 25,
+        "text": "Safe-ratio features supplied 39.49\\% of the summed absolute attribution, followed by multiplication at 18.85\\%, directed subtraction at 16.54\\%, addition at 12.85\\% and absolute difference at 11.15\\%. Base gas shares supplied the remaining 1.11\\%. Raw concentrations, traditional ratios and the five-gas total had zero direct family attribution in these selected models, but their information remained embedded in the derived variables. Zero direct attribution therefore does not imply that the underlying gas measurements were irrelevant."
+      },
+      {
+        "path": "writing/chapter4/tables/shap_family.tex",
+        "line": 9,
+        "text": "Safe ratio & 0.115079 & 39.49 \\\\"
+      }
+    ],
+    "4.429": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 65,
+        "text": "Within each matched, resolved subset, Random Forest accuracy was higher than the corresponding conventional implementation. The saved exact McNemar tests gave Holm-adjusted $p$-values of $1.257\\times10^{-58}$ for Duval, $4.429\\times10^{-39}$ for IEC and $6.375\\times10^{-10}$ for Rogers. The correction covered these three tests. McNemar evaluates paired correctness, rather than macro-F1, and these findings apply to the resolved subsets only. They do not establish that unresolved cases were correctly diagnosed or that the scripts constitute independently validated implementations of the associated standards."
+      }
+    ],
+    "6.375": [
+      {
+        "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+        "line": 65,
+        "text": "Within each matched, resolved subset, Random Forest accuracy was higher than the corresponding conventional implementation. The saved exact McNemar tests gave Holm-adjusted $p$-values of $1.257\\times10^{-58}$ for Duval, $4.429\\times10^{-39}$ for IEC and $6.375\\times10^{-10}$ for Rogers. The correction covered these three tests. McNemar evaluates paired correctness, rather than macro-F1, and these findings apply to the resolved subsets only. They do not establish that unresolved cases were correctly diagnosed or that the scripts constitute independently validated implementations of the associated standards."
+      }
+    ],
+    "74.44": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 50,
+        "text": "FeatureWiz selected a mean of 96.1 variables from 651 candidates, a mean reduction of 85.24\\%, while retaining similar observed Random Forest performance to A4. MLJAR selected a mean of 166.4 variables, a reduction of 74.44\\%. These are average fold-specific subset sizes, not fixed deployable feature lists. Neither the smaller subset nor the similar scores establish reduced runtime or memory usage, because those resource outcomes were not measured."
+      },
+      {
+        "path": "writing/chapter4/sections/4_3_mljar.tex",
+        "line": 6,
+        "text": "The retained counts in folds 1--10 were 42, 16, 256, 260, 261, 264, 123, 50, 235 and 157. Their mean was $166.4\\pm101.97$ variables, corresponding to a mean reduction of 74.44\\% from A4. Figure~\\ref{fig:ch4:counts} shows that MLJAR produced considerably more variable subset sizes than FeatureWiz. Fold 2 retained only 16 variables, whereas fold 6 retained 264. These observations describe sensitivity to the training partition; the saved outputs do not establish a single causal explanation for that variation."
+      }
+    ],
+    "85.24": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 50,
+        "text": "FeatureWiz selected a mean of 96.1 variables from 651 candidates, a mean reduction of 85.24\\%, while retaining similar observed Random Forest performance to A4. MLJAR selected a mean of 166.4 variables, a reduction of 74.44\\%. These are average fold-specific subset sizes, not fixed deployable feature lists. Neither the smaller subset nor the similar scores establish reduced runtime or memory usage, because those resource outcomes were not measured."
+      },
+      {
+        "path": "writing/chapter4/sections/4_2_featurewiz.tex",
+        "line": 6,
+        "text": "FeatureWiz retained 98, 92, 96, 96, 92, 100, 96, 95, 104 and 92 variables in outer folds 1--10. Its mean subset size was $96.1\\pm3.84$ variables, with a range of 92--104. Relative to the 651 candidates, the mean reduction was 85.24\\%. The reduction describes average subset size; 96.1 is not an integer-sized final feature list."
+      }
+    ],
+    "96.1": [
+      {
+        "path": "writing/chap5.tex",
+        "line": 50,
+        "text": "FeatureWiz selected a mean of 96.1 variables from 651 candidates, a mean reduction of 85.24\\%, while retaining similar observed Random Forest performance to A4. MLJAR selected a mean of 166.4 variables, a reduction of 74.44\\%. These are average fold-specific subset sizes, not fixed deployable feature lists. Neither the smaller subset nor the similar scores establish reduced runtime or memory usage, because those resource outcomes were not measured."
+      },
+      {
+        "path": "writing/chap5.tex",
+        "line": 104,
+        "text": "This study evaluated DGA-based transformer fault classification using five measured gases, progressively constructed representations and training-fold feature selection. Random Forest had the highest observed mean macro-F1 within every representation, and FeatureWiz--Random Forest achieved mean accuracy 0.8568 and mean macro-F1 0.7795 with a mean of 96.1 selected variables from 651 candidates. Its small advantage over A4 and MLJAR-selected Random Forest was not statistically significant after Holm correction. The supported benefit was substantial dimensionality reduction with similar observed predictive performance, rather than demonstrated Random Forest superiority from selection."
+      },
+      {
+        "path": "writing/chapter4/sections/4_2_featurewiz.tex",
+        "line": 6,
+        "text": "FeatureWiz retained 98, 92, 96, 96, 92, 100, 96, 95, 104 and 92 variables in outer folds 1--10. Its mean subset size was $96.1\\pm3.84$ variables, with a range of 92--104. Relative to the 651 candidates, the mean reduction was 85.24\\%. The reduction describes average subset size; 96.1 is not an integer-sized final feature list."
+      },
+      {
+        "path": "writing/chapter4/tables/stability.tex",
+        "line": 9,
+        "text": "FeatureWiz & 96.1 $\\pm$ 3.84 & 92--104 & 0.3946 & 16 & 228 \\\\"
+      }
+    ]
+  },
+  "all_30_macro_f1_cells_equal_current_source": true,
+  "manuscript_sha256": {
+    "main.tex": "d422820becaf5983e6e650ff12d8fe731f9c42dd103274098fec9385bb8ab8b0",
+    "section_abstract.tex": "03fea072dcbd054cc42bbf56d9f6aab243eb5320709d13c60e92db2d3503bba1",
+    "section_conclusion.tex": "2ac981e1adcecfed19044fb2926b056dc7aec146bacc437652e1432ecba28bb8",
+    "section_discussion.tex": "3dcdc09f472b3eb77828c09619189f72ad00bd546d8567d7a4075cbaa3e1877d",
+    "section_introduction.tex": "df002cacfd21a7467799035fc35b31356b9d715538bda61adf2a1134b657a85f",
+    "section_methods.tex": "bc5c96c12319e5cc4f983f7b241f442eb46588bf9e94e9ad776cfa83b0e9f9c4",
+    "section_results.tex": "0f2dba773ebf6c1878a6d061a1381895be40a2ded30349c80d84cdc36c6fa984",
+    "tables/conventional.tex": "3e849a387ba07a443b93fcea0bcbd5d52f2ecb0060dbab3ad3762a9ed69f2634",
+    "tables/performance.tex": "f4eafc5f0e808f41b47d5267cf03a9fdf854009b29d3ad2e7e37495c77012848",
+    "tables/selection.tex": "05a7dbc4af448cd8372bcff2190a5551434accf0149502db070a5f4288c10ecb",
+    "tables/shap.tex": "33efd989d40711c8c2c580e5955128604fd2f632586facb23358cf9ff8a06379",
+    "tables/statistics.tex": "d1529977d0eb43c08792b3df0478e422070df00626c70640e6c020770c0ab018",
+    "main.pdf": "7743c8c3072cc47af0f900b115c404d7dc871f12c38e8ae3f0ebcb72d84229be"
+  },
+  "contextual_review": "Reviewer read all sections, all five tables, methods chapter, discussion chapter, and current six result sections. Values and contexts checked: counts/classes; ppm and numerical division; fold SD versus pooled metrics; 15-test Wilcoxon family and three-test exact McNemar family; conditional resolved cohorts; attribution aggregation and selected-case boundaries."
+}

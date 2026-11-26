@@ -2,7 +2,7 @@
 
 ## Paper and source scope
 
-The compiled paper is **7 pages including references**, within the requested maximum of eight pages, on **US Letter (612 × 792 PDF points)**. It follows the supplied IEEE Transactions and Journals color template. The requested journal name was an unfilled placeholder; no journal-specific requirement beyond the supplied template is asserted. The author is taken from the FYP front matter; no coauthor, affiliation, funding or submission date has been invented.
+The compiled paper, **Explainable Machine Learning for Power Transformer Fault Classification Using Dissolved Gas Analysis**, is **7 pages including references**, within the requested maximum of eight pages, on **US Letter (612 × 792 PDF points)**. It follows the exact template at `C:/Users/USER/Downloads/JBHI_LaTex_Template_f/IEEE-TJ-color-latex-template`. Class and generic style are byte-identical to that bundle. The bundle uses the generic IEEE Transactions and Journals layout; journal-specific submission requirements beyond that supplied template are not inferred. The author is taken from the FYP front matter; no coauthor, affiliation, funding or submission date has been invented.
 
 The paper focuses on training-fold feature selection, dimensionality and selection stability, held-out classification errors, and bounded SHAP interpretation. It preserves the result that feature selection did not establish a significant Random Forest improvement or equivalence. The report makes no external-validation or deployment claim.
 
@@ -18,7 +18,7 @@ The paper focuses on training-fold feature selection, dimensionality and selecti
 | Conclusion | 7 | 1 shared page |
 | References | 7 | 1 shared page |
 
-Spans overlap because sections share pages; these are observed PDF locations, not additive page budgets. Compiler labels, extracted text and `audit/pdfinfo_iter*.txt` provide command evidence. A normal page break keeps Discussion with its opening text; no font, margin or spacing compression is used.
+Spans overlap because sections share pages; these are observed PDF locations, not additive page budgets. Compiler labels, extracted text and `audit/pdfinfo_iter*.txt` provide command evidence. Natural pagination keeps Discussion with its opening text; no font, margin or spacing compression is used.
 
 ## Kept, merged and dropped
 
@@ -48,7 +48,7 @@ Retained 12 of the source bibliography's 36 records. Converted `journaltitle` to
 
 ## Evidence preservation and reproduction
 
-`source_snapshot/` contains copies of the active source text and result tables. `evidence/` contains the saved numerical inputs. `source_hashes.json` records all 338 original files under `writing`; validation verifies no original changed. Existing staged/unstaged user work outside this conversion is excluded from iteration commits.
+`source_snapshot/` contains copies of the active source text and result tables. `evidence/` contains the saved numerical inputs. The current `source_hashes.json` records all 338 files under `writing` at the start of this execution; validation verifies every hash and file membership remain unchanged. `source_hashes_original.json` preserves the historical baseline. `audit/source_drift_20261127.json` documents 19 changes predating this execution: six revised Chapter 4 introductions and thirteen generated build/QA files. Numerical tables and reported findings were unchanged. Snapshot text and claim line references were refreshed to the current source. Existing staged/unstaged user work outside this conversion is excluded from iteration commits.
 
 From the repository root on this Windows machine:
 
@@ -56,8 +56,8 @@ From the repository root on this Windows machine:
 $env:PATH = 'C:\Program Files\Git\usr\bin;' + $env:PATH
 latexmk -pdf ./paper/main.tex
 pdfinfo ./paper/main.pdf
-.venv_shap/Scripts/python.exe paper/validate.py --iteration 2
-python paper/monitor.py --iteration 2 --require-done
+.venv_shap/Scripts/python.exe paper/validate.py --iteration 4
+.venv_shap/Scripts/python.exe paper/monitor.py --iteration 4 --require-done
 ```
 
 The PATH addition uses the installed Git Perl needed by latexmk. `.latexmkrc` changes into the manuscript directory and disables interactive package installation for pdfLaTeX/BibTeX. MiKTeX tools need access to their existing user cache; this session's sandbox required approval for the checker. Page renders and exact command output are retained under `audit/`.
@@ -68,7 +68,7 @@ All **68 scorecard items pass** in each of two consecutive independent review it
 
 ## Open author decisions and evidence limits
 
-Choose the intended journal and confirm its additional author/submission requirements. The supplied generic template can be complied with while this decision remains open. Confirm author affiliation and any coauthorship or funding before submission; none has been inferred.
+The supplied JBHI template is followed. Confirm author affiliation, any coauthorship or funding, and journal submission metadata before submission; none has been inferred.
 
 Source limitations remain disclosed: unknown original provenance/label verification and ratio safeguards; no equipment-grouped or external validation; model choice using the reported cross-validation results; overlapping training folds; an unresolved original/rerun A4 MLP discrepancy; absent runtime/calibration measurements; disabled SHAP additivity check and incomplete retained model/attribution artifacts. These are evidence limits, not fabricated fixes or reasons to hide findings. No remaining human decision blocks compiling or reviewing this generic-template paper.
 

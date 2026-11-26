@@ -1,7 +1,7 @@
 ﻿\section{Machine Learning Classification Performance}
 \label{sec:ch4:performance}
 
-The five evaluated classifiers were Random Forest, SVM with a radial basis function kernel (SVM-RBF), Decision Tree, k-nearest neighbours (kNN), and a multilayer perceptron (MLP). The scripts used ten shuffled stratified folds with random state 42. Random Forest used 300 trees, and SVM-RBF, kNN and MLP used scaling fitted within their model pipelines. Feature selection for A5 was restricted to outer training data. The results below are within-dataset cross-validation estimates; no independent external test set was available in the saved experiments.
+Classification results address the objectives of evaluating machine learning models and examining feature representations. The five classifiers were Random Forest, SVM with a radial basis function kernel (SVM-RBF), Decision Tree, k-nearest neighbours (kNN), and a multilayer perceptron (MLP). Evaluation used ten shuffled stratified folds with random state 42. Random Forest used 300 trees; SVM-RBF, kNN and MLP used scaling fitted within their model pipelines, and A5 selection used only outer training data. Aggregate scores are followed by paired comparisons, per-class errors and comparisons with implemented conventional diagnoses. These are within-dataset estimates; no independent external test set was available in the saved experiments.
 
 Tables~\ref{tab:ch4:perf1}--\ref{tab:ch4:perf6} reproduce all 30 classifier--representation combinations in the final workbook. Accuracy is the proportion of correctly classified records, whereas macro-F1 averages the seven class-specific F1 scores equally. Each reported mean is the arithmetic average of ten fold scores and each accompanying standard deviation uses the sample convention. Standard deviations describe fold variability and are not confidence intervals. Figure~\ref{fig:ch4:performance} summarizes the macro-F1 pattern.
 
@@ -25,6 +25,8 @@ The response to selection differed across classifiers. SVM-RBF improved from mea
 
 \subsection{Paired comparisons and result provenance}
 
+Paired comparisons examine the statistical evidence accompanying the descriptive differences between expanded and selected representations. Matching-fold macro-F1 scores provide the basis for assessing those differences under the saved multiple-comparison correction. The results should be read alongside the provenance of the performance records, since agreement between original summaries and later fold-level analyses determines which comparisons can be interpreted together.
+
 \input{chapter4/tables/statistics}
 
 The saved analysis compared A4, FeatureWiz and MLJAR using paired fold macro-F1 scores. Table~\ref{tab:ch4:stats} presents the Random Forest subset of the Wilcoxon signed-rank results. All three Holm-adjusted $p$-values were 1.0000, so these comparisons did not establish an improvement at the 0.05 level. Failure to reject does not establish equivalence. The saved Holm correction covered 15 comparisons: three representation comparisons for each of five classifiers. It was not recalculated solely for the three displayed Random Forest rows.
@@ -34,6 +36,8 @@ Across that full Wilcoxon family, the SVM-RBF comparison of A4 with FeatureWiz w
 A provenance discrepancy was found for A4 MLP. The original performance summary and workbook report macro-F1 $0.725887\pm0.021831$, while the later saved A4 fold-level statistical rerun has mean 0.723461. The cause is not established by the saved files. The performance tables retain the original workbook values, and Table~\ref{tab:ch4:stats} uses only Random Forest comparisons, whose A4 means agree across the two records. No MLP significance claim is inferred by combining these distinct saved results.
 
 \subsection{Per-class performance and classification errors}
+
+Per-class evaluation examines how the selected FeatureWiz--Random Forest procedure performed across the reference categories, complementing the aggregate scores. Pooled held-out predictions provide the basis for the classification report and confusion matrix. The analysis considers class-specific precision, recall and F1, together with directional error counts, to identify differences in classification performance that an overall score alone may conceal.
 
 The saved FeatureWiz--Random Forest out-of-fold predictions contain one held-out prediction for each of the 1,962 observations. They include 1,681 correct predictions and 281 errors, giving pooled accuracy 0.856779 and pooled macro-F1 0.779761. These pooled metrics differ slightly from the arithmetic means of fold metrics because pooling and averaging are different aggregation procedures.
 
@@ -52,7 +56,7 @@ The largest directional confusion was D2 predicted as D1, with 56 cases, compare
 
 \subsection{Comparison with implemented conventional diagnoses}
 
-The final results also contain comparisons with the implemented Duval Triangle 1, IEC 60599 and Rogers ratio scripts. These comparisons supplement the classifier study and refer to the specific rule implementations in the repository.
+Comparisons with the implemented Duval Triangle 1, IEC 60599 and Rogers ratio scripts place the selected classifier's results alongside conventional diagnostic outputs. The analysis examines coverage and paired correctness on the cases resolved by each procedure, supplementing the machine learning evaluation. Differences in eligible records and class definitions are essential to reading the accuracy comparisons and associated tests. These results refer specifically to the rule implementations in the repository.
 
 \input{chapter4/tables/conventional}
 

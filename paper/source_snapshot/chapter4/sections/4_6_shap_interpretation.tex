@@ -1,11 +1,13 @@
 \section{SHAP-Based Model Interpretation}
 \label{sec:ch4:shap}
 
-The saved SHAP analysis concerns the FeatureWiz--Random Forest procedure. The interpretation script reconstructed the ten stratified folds, refitted a 300-tree Random Forest using each fold's saved selected variables, and checked its predicted labels against the saved out-of-fold predictions. Tree SHAP was then calculated for the held-out observations. The explanations therefore concern fold-specific refitted models and held-out inputs, rather than one full-dataset fitted model.
+The saved SHAP analysis addresses the interpretation objective by examining how gas-derived predictors contributed to FeatureWiz--Random Forest predictions. The interpretation script reconstructed the ten stratified folds, refitted a 300-tree Random Forest using each fold's saved selected variables, and checked its predicted labels against the saved out-of-fold predictions before applying Tree SHAP to held-out observations. Global rankings, feature-family summaries, class-output patterns and selected local cases provide complementary views of the reported predictions. The explanations concern fold-specific refitted models and held-out inputs, rather than one full-dataset fitted model; the interpretation boundaries below distinguish the available attribution evidence from claims it cannot establish.
 
 The global mean absolute SHAP importance was aggregated across all 1,962 held-out observations and seven class outputs. A feature absent from a fold's selected subset contributed zero in that fold. This ranking therefore reflects both selection frequency and attribution magnitude. The class-specific summaries instead average the contribution to one specified class output across all held-out observations; they are not restricted to observations whose reference label belongs to that class.
 
 \subsection{Global importance and feature families}
+
+Global attribution summaries examine which selected predictors contributed most strongly, on average, across the held-out predictions. The feature ranking is considered alongside the distribution of absolute attribution among feature families, allowing individual constructions and broader transformation types to be examined together. Attention is directed to attribution magnitude and selection coverage, while retaining the distinction between model use of a predictor and its physical interpretation.
 
 \input{chapter4/tables/global_shap}
 
@@ -26,6 +28,8 @@ Family shares summarize attribution allocation, not explained variance or causal
 
 \subsection{Class-output patterns}
 
+Class-output summaries examine whether the predictors receiving large attributions differed across the model's diagnostic outputs. Unlike the global ranking, this analysis retains the output-specific attribution magnitudes while averaging across all held-out observations. The ranked variables and accompanying heatmap allow shared and differing predictive representations to be examined across discharge, thermal and other outputs, without treating these summaries as measurements within each reference class.
+
 \input{chapter4/tables/class_shap}
 
 The leading D1 output feature was the product of hydrogen share and acetylene share, whereas the leading D2 output feature was the safe ratio of acetylene share to the methane/hydrogen ratio. These same two variables occupied the first two positions in opposite order for D1 and D2. Their shared use is consistent with overlapping predictive representations for the two discharge outputs, although it does not explain every D1/D2 error.
@@ -40,6 +44,8 @@ The absolute difference between ethane and ethylene shares ranked first for the 
 \end{figure}
 
 \subsection{Local explanations of selected predictions}
+
+Local explanations connect the aggregate attribution analysis to individual held-out predictions. The selected cases cover correct classification, an uncertain prediction and high-probability errors, allowing the signed contributions to particular outputs to be inspected alongside the reference and predicted labels. The results should be read as case-level illustrations of model behaviour, with attention to the limited contributions retained for each explanation.
 
 \input{chapter4/tables/local_cases}
 
@@ -57,6 +63,8 @@ Sample 17, whose reference label was T2, was predicted as PD with maximum probab
 Sample 6, whose reference class was D2, was classified as D1 with maximum probability 0.9933 and D2 probability 0.0067. The largest saved D1 contribution was the methane/hydrogen ratio minus the acetylene/ethylene ratio ($+0.051474$), followed by the acetylene/ethylene ratio plus ethylene share ($+0.039502$). This local example complements the aggregate D2-to-D1 error count, but cannot establish that these features cause the broader confusion pattern.
 
 \subsection{Interpretation boundaries}
+
+The scope of interpretation depends on the explanation artifacts retained and the verification checks supported by those records. Reviewing these boundaries clarifies which aspects of the global and local summaries could be audited and which could not be reconstructed. This distinction keeps the interpretation objective aligned with the available evidence when drawing conclusions from the reported attributions and prediction errors.
 
 The saved local tables retain only the 15 largest absolute contributions for each selected class explanation. Full SHAP arrays, expected-value baselines and serialized FeatureWiz Random Forest models were not found, and the original computation explicitly disabled the additivity check. The audit verified the saved rankings, family aggregation, local metadata and reconstructed feature values, but could not retrospectively verify every SHAP value against a stored fitted model or reconstruct baseline plus all contributions. Consequently, local interpretation is restricted to the saved contributions, rather than a complete reconstruction of model probabilities.
 

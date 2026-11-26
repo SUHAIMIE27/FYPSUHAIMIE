@@ -1,0 +1,103 @@
+{
+  "iteration": 3,
+  "reviewer": "FIGURE & TABLE REVIEWER",
+  "manuscript_edited_by_reviewer": false,
+  "pdf_sha256": "7743c8c3072cc47af0f900b115c404d7dc871f12c38e8ae3f0ebcb72d84229be",
+  "pages": 7,
+  "pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "object_counts": {
+    "tables": 5,
+    "figures": 1
+  },
+  "numeric_command_checks": {
+    "performance_cells": 60,
+    "shap_magnitudes": 5,
+    "confusion_total": 1962,
+    "confusion_diagonal": 1681,
+    "all_match": true,
+    "evidence": "audit/visual_numeric_checks.json"
+  },
+  "readability_evidence": {
+    "table_size_template_pt": 8,
+    "figure_label_nominal_pt": 9,
+    "figure_label_final_approx_pt": 8.84,
+    "color_independent_counts": true
+  },
+  "integration_evidence": {
+    "tab:performance": "First mention p3 before table at top p4",
+    "tab:statistics": "First mention p4 left before table p4 left",
+    "tab:selection": "First mention p4 left before table p4 lower right",
+    "fig:confusion": "First mention p4 right before figure p5 lower left",
+    "tab:conventional": "First mention p5 left before table p5 left",
+    "tab:shap": "First mention p5 right before table p5 right"
+  },
+  "objects": [
+    {
+      "label": "tab:performance",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "tab:statistics",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "tab:selection",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "fig:confusion",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "labels": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "tab:conventional",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    },
+    {
+      "label": "tab:shap",
+      "purpose": "pass",
+      "caption": "pass",
+      "readability": "pass",
+      "table_quality": "pass",
+      "accuracy": "pass",
+      "integration": "pass"
+    }
+  ],
+  "pass_count": 36,
+  "fail_count": 0,
+  "overall": "pass",
+  "revision_note": "Fresh independent visual review of all seven iteration-3 page renders, including longer title and natural Results-to-Discussion transition on page 6. Downloaded class/style byte identity and current-source numeric comparisons independently rerun; no manuscript edits or required visual fixes.",
+  "reviewed_at": "2026-11-27T00:52:49.172568+08:00"
+}

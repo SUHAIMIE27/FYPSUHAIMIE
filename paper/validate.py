@@ -3,6 +3,7 @@ import argparse, collections, csv, hashlib, json, os, re, subprocess
 from pathlib import Path
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parent; REPO=ROOT.parent
+TEMPLATE=Path(r'C:\Users\USER\Downloads\JBHI_LaTex_Template_f\IEEE-TJ-color-latex-template')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def run(iteration):
     audit=ROOT/'audit';audit.mkdir(exist_ok=True)
@@ -33,6 +34,8 @@ def run(iteration):
             fonts[('extracted_word_height',height)]+=len(word.text or '')
     source_manifest=json.loads((ROOT/'source_hashes.json').read_text())
     changed=[name for name,value in source_manifest.items() if sha(REPO/name)!=value]
+    current_writing={p.relative_to(REPO).as_posix() for p in (REPO/'writing').rglob('*') if p.is_file()}
+    added_writing=sorted(current_writing-set(source_manifest))
     abstract=(ROOT/'section_abstract.tex').read_text();body=re.sub(r'\\(?:begin|end)\{abstract\}','',abstract)
     abstract_words=len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*",re.sub(r'\\[A-Za-z]+','',body)))
     forbidden=re.findall(r'\\(?:vspace\*?|enlargethispage|geometry|fontsize|linespread|baselinestretch)\b',text+tables+main)
@@ -55,10 +58,10 @@ def run(iteration):
       'no_overfull_box_above_5pt':max(overfull,default=0)<=5,
       'page_limit':len(doc)<=8,
       'template_paper_size':all(s==[612.0,792.0] for s in sizes),
-      'class_unchanged':sha(ROOT/'ieeecolor.cls')==sha(REPO/'IEEE-TJ-color-latex-template/ieeecolor.cls'),
-      'generic_style_unchanged':sha(ROOT/'generic.sty')==sha(REPO/'IEEE-TJ-color-latex-template/generic.sty'),
+      'class_unchanged':sha(ROOT/'ieeecolor.cls')==sha(TEMPLATE/'ieeecolor.cls'),
+      'generic_style_unchanged':sha(ROOT/'generic.sty')==sha(TEMPLATE/'generic.sty'),
       'no_layout_compression_commands':not forbidden,
-      'writing_unchanged':not changed,
+      'writing_unchanged':not changed and not added_writing,
       'cited_bib_list_equality':cited==keys==listed,
       'abstract_word_limit':150<=abstract_words<=250,
       'no_abstract_citations':r'\cite' not in abstract,
@@ -68,6 +71,7 @@ def run(iteration):
     }
     aux=(ROOT/'main.aux').read_text();starts={k:int(v) for k,v in re.findall(r'\\newlabel\{sec:([^}]+)\}\{\{[^}]*\}\{(\d+)\}',aux)}
     result={'iteration':iteration,'pages':len(doc),'page_sizes_pdf_pt':sizes,'checks':checks,'build_returncode':build.returncode,'errors':errors,'overfull_pt':overfull,'abstract_word_count':abstract_words,'untraced_decimals':untraced,'changed_writing':changed,'citation_keys':sorted(cited),'section_start_pages':starts,'font_spans':[{'font':k[0],'pdf_pt':k[1],'characters':v} for k,v in fonts.most_common()]}
+    result.update(pdf_sha256=sha(ROOT/'main.pdf'), template_authority=str(TEMPLATE), source_file_count=len(source_manifest), added_writing=added_writing)
     (audit/f'checks_iter{iteration}.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     subprocess.run(['pdftotext','-layout',str(ROOT/'main.pdf'),str(audit/'pdf_text.txt')],check=True,timeout=30)
     subprocess.run(['pdftoppm','-scale-to','1200','-png',str(ROOT/'main.pdf'),str(audit/'page')],check=True,timeout=60)

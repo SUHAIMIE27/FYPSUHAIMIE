@@ -19,6 +19,26 @@
       "status": "completed",
       "detail": "Iteration 2: all citation checks pass; 12 verified references, 20 citation commands, no fixes.",
       "updated": "2026-11-05T14:14:39+08:00"
+    },
+    "fidelity_monitor": {
+      "status": "passed",
+      "detail": "Iteration 3: current-source fidelity and Results/Discussion pass; 30 macro-F1 cells match, 120 decimals traced, quality 8.6/10. Historical source drift disclosed.",
+      "updated": "2026-11-27T00:52:15+08:00"
+    },
+    "orchestrator_revalidation": {
+      "status": "passed",
+      "detail": "Iteration 3: seven Letter pages; all 68 scorecard items pass, quality 8.6/10. Exact template and current writing hashes verified.",
+      "updated": "2026-11-27T00:53:15+08:00"
+    },
+    "citation_verifier": {
+      "status": "reviewed",
+      "detail": "Iteration 3 final PDF-bound citation check passes; 12 references and 20 citation commands; waiting for iteration 4",
+      "updated": "2026-11-27T00:52:38+08:00"
+    },
+    "template_visual_reviewer": {
+      "status": "reviewed",
+      "detail": "Iteration 3: all 36 visual checks pass; all seven pages inspected; exact downloaded template and source numbers verified by command.",
+      "updated": "2026-11-27T00:53:05+08:00"
     }
   },
   "events": [
@@ -201,6 +221,60 @@
       "status": "completed",
       "detail": "Definition of Done verified: seven pages, all 68 scorecard items pass twice, all 338 writing files unchanged; final report complete.",
       "time": "2026-11-05T14:14:40+08:00"
+    },
+    {
+      "agent": "fidelity_monitor",
+      "status": "running",
+      "detail": "Revalidating current source fidelity, methods, results, discussion and independent quality verdicts.",
+      "time": "2026-11-27T00:48:48+08:00"
+    },
+    {
+      "agent": "orchestrator_revalidation",
+      "status": "running",
+      "detail": "Revalidating current source, exact downloaded template, and two fresh review iterations 3 and 4.",
+      "time": "2026-11-27T00:49:02+08:00"
+    },
+    {
+      "agent": "citation_verifier",
+      "status": "running",
+      "detail": "Reviewing current citation sentences and primary bibliographic records",
+      "time": "2026-11-27T00:49:03+08:00"
+    },
+    {
+      "agent": "template_visual_reviewer",
+      "status": "running",
+      "detail": "Checking exact downloaded template, current figure/table data, and rendered pages.",
+      "time": "2026-11-27T00:49:08+08:00"
+    },
+    {
+      "agent": "citation_verifier",
+      "status": "reviewed",
+      "detail": "Iteration 3 passes: 12 primary-verified references, 20 supported citation commands, no fixes; awaiting iteration 4 assembly",
+      "time": "2026-11-27T00:51:22+08:00"
+    },
+    {
+      "agent": "fidelity_monitor",
+      "status": "passed",
+      "detail": "Iteration 3: current-source fidelity and Results/Discussion pass; 30 macro-F1 cells match, 120 decimals traced, quality 8.6/10. Historical source drift disclosed.",
+      "time": "2026-11-27T00:52:15+08:00"
+    },
+    {
+      "agent": "citation_verifier",
+      "status": "reviewed",
+      "detail": "Iteration 3 final PDF-bound citation check passes; 12 references and 20 citation commands; waiting for iteration 4",
+      "time": "2026-11-27T00:52:38+08:00"
+    },
+    {
+      "agent": "template_visual_reviewer",
+      "status": "reviewed",
+      "detail": "Iteration 3: all 36 visual checks pass; all seven pages inspected; exact downloaded template and source numbers verified by command.",
+      "time": "2026-11-27T00:53:05+08:00"
+    },
+    {
+      "agent": "orchestrator_revalidation",
+      "status": "passed",
+      "detail": "Iteration 3: seven Letter pages; all 68 scorecard items pass, quality 8.6/10. Exact template and current writing hashes verified.",
+      "time": "2026-11-27T00:53:15+08:00"
     }
   ]
 }

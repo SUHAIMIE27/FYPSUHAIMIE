@@ -1,0 +1,125 @@
+{
+  "recorded": "2026-11-27T00:50:30.979779+08:00",
+  "historical_manifest": "source_hashes_original.json",
+  "execution_manifest": "source_hashes.json",
+  "writing_file_count": 338,
+  "changed_since_previous_execution": [
+    {
+      "path": "writing/completion_qa/biber.txt",
+      "historical_sha256": "732b7e7428e4fb3d5164dceca78c7b39de15b3b5fa10214118a5fee6d2750023",
+      "current_sha256": "4cd5fd3697a712a314850d52e24f95a865e3a2289794502317fb9647da193040",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/completion_qa/xelatex_pass1.txt",
+      "historical_sha256": "8e53ce22d7f5eca8b466d2fce48891a67440b865ca38b15b0876ff5938845c15",
+      "current_sha256": "78442f62a98e6cd9f4b35684dcad6cd249a79f037a0b6cc59e65ae4662ffc728",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/completion_qa/xelatex_pass2.txt",
+      "historical_sha256": "8e53ce22d7f5eca8b466d2fce48891a67440b865ca38b15b0876ff5938845c15",
+      "current_sha256": "97f34dfede8e5fee53350a1165a90430457dbc435bd32d51f0ec89ed43fa4bab",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/completion_qa/xelatex_pass3.txt",
+      "historical_sha256": "8e53ce22d7f5eca8b466d2fce48891a67440b865ca38b15b0876ff5938845c15",
+      "current_sha256": "97f34dfede8e5fee53350a1165a90430457dbc435bd32d51f0ec89ed43fa4bab",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/out/chap4.aux",
+      "historical_sha256": "6f39e7d5916d98582fc8fc085def3db7a5da4fe30624eee95468dadb4e97861f",
+      "current_sha256": "232909942830da376010baf5b72c60863713e92fe30bd8bb5e9254538027b335",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/out/chap5.aux",
+      "historical_sha256": "adfd7d1737adf51504fe60ebec883d30ea3aa1f02a06feba0b5fee9dc78ddce5",
+      "current_sha256": "372cb09b38df5af0d5b98c8e4864ca4f2923a74dcf6e6a804fbdac2634912083",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/out/main.aux",
+      "historical_sha256": "fa6943c69047411bd985899e6ef691179a4985986f6ba3535fc010d5759ce835",
+      "current_sha256": "06b16c9de6d96223fc92430d950133037ce22488f52be06b402fd15b28cb6065",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/out/main.blg",
+      "historical_sha256": "3026e9c1b0ab74456a75df5aeeca557406b0b62ec4c4d04ae8adc1c3b1d7e3ed",
+      "current_sha256": "1c47e064019b97357af654302605c37a29384dc36f847b9d5a314e7d723de160",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/out/main.lof",
+      "historical_sha256": "221261f39e82e3fd4500ea968ab4ffe07ecf9c0f346431f8a6c584821861b9b8",
+      "current_sha256": "131f3db9447bdff39fd094f38f2081bdab19119718f033afc3875baf186a92eb",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/out/main.log",
+      "historical_sha256": "b886b42526ddb6bda9f66bc0624f11140877f43a6e7f695be6fadf5ebfd20699",
+      "current_sha256": "df40955d7349aeee50812eeea4bb633e85b1ce0b87d240096157a6fe33082f0c",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/out/main.lot",
+      "historical_sha256": "2fe2a11490e5a5107db6ed5b370d8a2ec8652ffd371e9f2062c70fddaf9dd474",
+      "current_sha256": "5cfab27e89f7664e3920715295f7a38722ad7763f8331c76bccf30dfabef707d",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/out/main.pdf",
+      "historical_sha256": "5ccf9da8790de014ad74f65b1a46f49d5466860af1c6fbf9611e59a7b203bbb4",
+      "current_sha256": "0355073db89ddcc938256b1ca9b2ecc5b76603f3193b7497f42dc7eb5718b119",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/out/main.toc",
+      "historical_sha256": "8bb7fea9e6053121e2fb0e819fea79eacc0bc259444183f767c35535b18a591b",
+      "current_sha256": "d083ea18fe5200b8c827e7438576bfb4661353090fab68b08c05e984e6b77697",
+      "kind": "build/QA artifact"
+    },
+    {
+      "path": "writing/chapter4/sections/4_1_feature_expansion.tex",
+      "historical_sha256": "811ad74831258ac012873642783cc9bc6e4ed024edf38359141995aa20386ad9",
+      "current_sha256": "c6e22e9f8e976ef265135b5d5bd28aa2ce696e7378b5f5a487b34eaa5e14d210",
+      "kind": "source framing"
+    },
+    {
+      "path": "writing/chapter4/sections/4_2_featurewiz.tex",
+      "historical_sha256": "8511696708cafc4ce4d23613b3a063b1e0509f0340b6a2ac90113acf90bb7f95",
+      "current_sha256": "3dc1264f184b80781f2e22a2d8fbc51e4470799257f7ec2f1a5bd924ac997bc8",
+      "kind": "source framing"
+    },
+    {
+      "path": "writing/chapter4/sections/4_3_mljar.tex",
+      "historical_sha256": "4ec5dc6975d56e1b58bb82539fb0c9c825ddd52388079998ba07ed1f5811cf41",
+      "current_sha256": "46d4695425c564ae6f3ed22395ab4009fc83eddc6b9ed68d6610c498ee384f5c",
+      "kind": "source framing"
+    },
+    {
+      "path": "writing/chapter4/sections/4_4_feature_overlap.tex",
+      "historical_sha256": "9d4f2647f96c064f36c4d3390db1f5f69d3d121d1dd95b72b359b33e4f6f0730",
+      "current_sha256": "de6eb73c1de2f426313f975c5cdbe3972415340954267b3d2914005204e8325d",
+      "kind": "source framing"
+    },
+    {
+      "path": "writing/chapter4/sections/4_5_classification_performance.tex",
+      "historical_sha256": "f8100d6d189bbbad473fd8c8ee4c9c5ef887006c384920b247b67c05e831168d",
+      "current_sha256": "251f925f5611a3c9f46cca78bd11b36e7be612cbdf7760a0ec05c5be124b2880",
+      "kind": "source framing"
+    },
+    {
+      "path": "writing/chapter4/sections/4_6_shap_interpretation.tex",
+      "historical_sha256": "adae020c31df008cbe9fd803219b0a1107fea3aa387f09408881dc60ae2bad54",
+      "current_sha256": "195d24e48694a20c61e90a17b16e4a5d739baee8be7c815e3494d777646ae4c5",
+      "kind": "source framing"
+    }
+  ],
+  "added_since_previous_execution": [],
+  "removed_since_previous_execution": [],
+  "interpretation": "Pre-existing source drift detected before any edits in this execution. Six Chapter 4 sections add purpose/framing prose only; numerical tables and methods are unchanged. Current writing is read-only. Refreshed paper snapshots and line references only."
+}

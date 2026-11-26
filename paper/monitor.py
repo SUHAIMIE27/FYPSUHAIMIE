@@ -22,6 +22,14 @@ def aggregate(iteration,require_done):
     machine=read(f'audit/checks_iter{iteration}.json');c=machine['checks']
     monitor=read(f'monitor_review_iter{iteration}.json')
     citation=read(f'citation_review_iter{iteration}.json');visual=read(f'visuals_review_iter{iteration}.json')
+    if iteration>=3:
+        current_pdf=hashlib.sha256((ROOT/'main.pdf').read_bytes()).hexdigest()
+        assert machine['pdf_sha256']==current_pdf,'Command evidence predates current PDF'
+        for label,review in [('monitor',monitor),('citation',citation),('visual',visual)]:
+            hashes=review.get('reviewed_hashes',{})
+            assert hashes.get('main.pdf',review.get('pdf_sha256'))==current_pdf,f'{label} review predates current PDF'
+            for name,value in hashes.items():
+                assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==value,f'{label} stale review: {name}'
     f={
       'paper_size':item(c['template_paper_size'],'pdfinfo: 612 x 792 pt Letter on every page.'),
       'margins':item(c['class_unchanged'] and c['no_layout_compression_commands'],'Unchanged supplied class; measured geometry in template_spec.md.'),
@@ -37,7 +45,7 @@ def aggregate(iteration,require_done):
     sections={'FORMAT':f,'FIDELITY':monitor['FIDELITY'],'CITATIONS':review_items(citation.get('checks',citation)),'RESULTS_DISCUSSION':monitor['RESULTS_DISCUSSION'],'VISUALS':review_items(visual.get('objects',visual)),'QUALITY':monitor['QUALITY']}
     assert sections['CITATIONS'] and sections['VISUALS'],'Missing independent checker verdicts'
     sections['FIDELITY']['command_decimal_trace']=item(c['all_manuscript_decimals_trace'],'All manuscript decimal values traced to active-source copies or saved evidence with explicit rounding.')
-    sections['FIDELITY']['command_source_hashes']=item(c['writing_unchanged'],'All 338 original source file hashes unchanged.')
+    sections['FIDELITY']['command_source_hashes']=item(c['writing_unchanged'],f"All {machine.get('source_file_count',338)} writing files unchanged against this execution's baseline; historical drift retained separately.")
     counts={section:{'pass':sum(x['status']=='pass' for x in items.values()),'fail':sum(x['status']!='pass' for x in items.values())} for section,items in sections.items()}
     passes=all(x['fail']==0 for x in counts.values()) and monitor['quality_score']>=8 and all(c.values())
     history_path=ROOT/'audit/monitor_history.json';history=read('audit/monitor_history.json') if history_path.exists() else []
@@ -52,6 +60,10 @@ def aggregate(iteration,require_done):
     lines=['# Iteration progress','','Setup iteration 0: source inventory, template probe, cleaned references and journal architecture committed. Source remains read-only.','','| Iteration | Pages | FORMAT | FIDELITY | CITATIONS | RESULTS_DISCUSSION | VISUALS | QUALITY | Score |','|---|---:|---|---|---|---|---|---|---:|']
     for row in history:lines.append('| '+str(row['iteration'])+' | '+str(row['pages'])+' | '+' | '.join(f"{row['counts'][s]['pass']} pass / {row['counts'][s]['fail']} fail" for s in SECTIONS)+' | '+str(row['quality_score'])+' |')
     lines+=['',f'Consecutive passing monitor iterations: {consecutive}.','', 'Iteration 1: condensed the active report, assembled five tables and one vector figure, fixed template header defects, resolved bibliography tooling, highlighted matched-row results and removed an orphan Discussion heading.','Iteration 2: normalize spelling, independently recheck citations, visuals and fidelity, rebuild, and verify the complete deliverable set.']
+    if iteration>=3:
+        lines+=['Iteration 3: refreshed current-source trace after documented pre-existing drift, aligned title with the requested topic, compared the downloaded template directly, rebuilt and independently reviewed the current PDF.']
+    if iteration>=4:
+        lines+=['Iteration 4: rebuilt unchanged manuscript, repeated independent checks, and verified the complete deliverable set and final report.']
     (ROOT/'progress.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(json.dumps({'iteration':iteration,'all_pass':passes,'score':monitor['quality_score'],'consecutive':consecutive,'counts':counts,'definition_of_done':result['definition_of_done']},indent=2))
     if require_done:assert all(result['definition_of_done'].values()) and passes,'Definition of Done is incomplete'

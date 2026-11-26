@@ -1,4 +1,31 @@
-# Citation verification: iteration 2 (with iteration 1 evidence)
+# Citation verification: current review, 27 November 2026
+
+Iteration 3: PASS. The independent citation checker reread all 20 current citation commands, the 12 cleaned BibTeX records and the generated IEEE bibliography. Fresh web search and primary-record retrieval confirmed existence, metadata and sentence support for all 12 retained references. No manuscript or bibliography was edited. `citation_review_iter3.json` records current file hashes; `audit/review_citations_current.py --iteration 3` records executable completeness and warning checks.
+
+| Reference | Exists | Metadata | Supports claim | Style | Fresh primary evidence / fix |
+|---|---|---|---|---|---|
+| IEEEC57104 | pass | pass | pass | pass | [IEEE standard owner](https://standards.ieee.org/ieee/C57.104/7476/): 2019 title and interpretation/limitations scope; no fix. |
+| IEC60599 | pass | pass | pass | pass | [IEC owner](https://webstore.iec.ch/en/publication/66491): 2022, edition 4.0; explicit engineering-judgment requirement; no fix. |
+| Ali2023ConventionalDGA | pass | pass | pass | pass | [Elsevier article](https://www.sciencedirect.com/science/article/pii/S0378779622011130): five authors, 216, 109064, DOI and review of conventional applicability; no fix. |
+| Mirowski2012DGA | pass | pass | pass | pass | [Author-hosted published PDF](https://research.engineering.nyu.edu/power/sites/engineering.nyu.edu.power/files/uploads/DGOA%20predictive.pdf): authors, 27(4), 1791-1799; failure-prediction task and logarithmic preprocessing match the qualified attachment; no fix. |
+| Dladla2025SLR | pass | pass | pass | pass | [Publisher article](https://www.mdpi.com/2076-3417/15/5/2395): two authors, 15(5), 2395, DOI; abstract supports breadth and metrics beyond accuracy; no fix. |
+| Wang2023Imbalanced | pass | pass | pass | pass | [Wiley article](https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/rpg2.12733): three authors, 17(8), 1912-1922, DOI; abstract and section 4.2 support augmentation comparison and class-aware metrics; no fix. |
+| Laburu2024Insights | pass | pass | pass | pass | [Publisher article](https://www.mdpi.com/1996-1073/17/12/2889): six authors, 17(12), 2889, DOI; indexed full text sections 3-7 confirm merged four-class task, alternative representations, oversampling and evaluation; no fix. |
+| Guyon2003FS | pass | pass | pass | pass | [JMLR record](https://jmlr.org/papers/v3/guyon03a.html): authors, 3, 1157-1182; three feature-selection objectives support attached discussion; no fix. |
+| Breiman2001RF | pass | pass | pass | pass | [Springer record](https://link.springer.com/article/10.1023/A:1010933404324): author, 45, 5-32, DOI and randomized tree-ensemble definition; no fix. |
+| Lundberg2017SHAP | pass | pass | pass | pass | [Official proceedings](https://papers.nips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html) and [metadata](https://papers.nips.cc/paper_files/paper/2017/file/8a20a8621978632d76c43dfd28b67767-Metadata.json): two authors, volume 30, 4765-4774; individual additive attribution; no fix. |
+| Lundberg2019TreeSHAP | pass | pass | pass | pass | [Author-submitted v3](https://arxiv.org/abs/1802.03888v3): three authors, exact title, 7 March 2019, DOI; tree-attribution algorithm support and preprint status preserved; no fix. |
+| Arlot2010CV | pass | pass | pass | pass | [Author publication list](https://www.imo.universite-paris-saclay.fr/~sylvain.arlot/), [author-submitted record](https://arxiv.org/abs/0907.4728), [published PDF at Yale](https://www.stat.yale.edu/~jtc5/312_612/readings/cross-validation-survey_Arlot-Celisse_Statistics-Surveys_2010.pdf): authors, 4, 40-79, DOI and risk-estimation/model-selection distinction; no fix. |
+
+Command checks: 20 citation commands; 12 unique cited keys; 12 BibTeX records; 12 generated entries; zero key-set differences, BibTeX warnings or undefined references/citations. Native IEEEtran bibliography order and numeric style were inspected. All paper claims concern these references' actual scope; no reference is used as evidence for this experiment's numerical results. Abstract, Results and Conclusion contain no external citations.
+
+Quality screening found no possibly fabricated entry, retraction notice or positive evidence of a predatory venue. Targeted DOI/retraction searches covered the recent DGA papers; [Dladla version notes](https://www.mdpi.com/2076-3417/15/5/2395/notes) and [Laburu version notes](https://www.mdpi.com/1996-1073/17/12/2889/notes) show updates without a retraction notice. This is bounded screening, not an exhaustive guarantee across all indexes. Older works serve standards, algorithm and validation foundations; four DGA sources date from 2023-2025. No FYP-author self-citation was identified. Tree SHAP remains explicitly a preprint.
+
+Retrieval limits: Project Euclid returned an iframe; Arlot's author records and published PDF cross-confirmed its metadata and support. Laburu XML/PDF retrieval failed, while web-search retrieval of publisher full text supplied the relevant sections. No claim of access to inaccessible content is made.
+
+The following historical audit is retained for provenance.
+
+## Historical citation verification: iteration 2 (with iteration 1 evidence)
 
 Date: 5 November 2026. Auditor: reference_auditor. Verdict: PASS in iterations 1 and 2.
 

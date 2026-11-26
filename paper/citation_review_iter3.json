@@ -1,0 +1,173 @@
+{
+  "iteration": 3,
+  "role": "CITATION VERIFIER",
+  "reviewed_at": "2026-11-27T00:52:38+08:00",
+  "status": "pass",
+  "overall": "pass",
+  "checks": {
+    "existence": {
+      "status": "pass",
+      "evidence": "Fresh primary web search/open on 27 November 2026 located all 12 standards, publisher, proceedings or author-submitted records; URLs and support mapping in citation_report.md."
+    },
+    "metadata": {
+      "status": "pass",
+      "evidence": "Compared all 12 BibTeX entries with primary author/title/year/venue/volume/pages/article identifier and DOI records. IEC edition 4.0 and Tree SHAP v3 date explicitly confirmed. No mismatch found."
+    },
+    "support": {
+      "status": "pass",
+      "evidence": "Read all current citation-bearing sentences and primary abstracts/relevant text. All 20 commands retain support: Wang augmentation/class metrics; Laburu sections 3-7 representations/oversampling/four merged classes; Mirowski failure prediction/log transform; feature selection, RF, SHAP and CV sources support their bounded attachments."
+    },
+    "style": {
+      "status": "pass",
+      "evidence": "Current command extraction confirms 12 cited=12 BibTeX=12 generated entries, zero symmetric differences, zero BibTeX warnings and zero undefined references/citations. Full IEEEtran-generated bibliography read in citation order."
+    },
+    "quality": {
+      "status": "pass",
+      "evidence": "No possibly fabricated reference or retraction notice found in inspected primary records and targeted recent-paper searches. MDPI version notes show updates without retraction. Older algorithm/validation foundations are balanced by 2023-2025 DGA work; no FYP-author self-citation identified."
+    }
+  },
+  "read_only_paper": true,
+  "categories": {
+    "existence": "pass",
+    "metadata": "pass",
+    "support": "pass",
+    "style": "pass",
+    "quality": "pass"
+  },
+  "counts": {
+    "citation_commands": 20,
+    "unique_cited": 12,
+    "bib_records": 12,
+    "listed": 12,
+    "cited_listed_difference": 0,
+    "cited_bib_difference": 0,
+    "bibtex_warnings": 0,
+    "undefined_citations": 0
+  },
+  "references": [
+    {
+      "key": "IEEEC57104",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://standards.ieee.org/ieee/C57.104/7476/"
+    },
+    {
+      "key": "IEC60599",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://webstore.iec.ch/en/publication/66491"
+    },
+    {
+      "key": "Ali2023ConventionalDGA",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0378779622011130"
+    },
+    {
+      "key": "Mirowski2012DGA",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://research.engineering.nyu.edu/power/sites/engineering.nyu.edu.power/files/uploads/DGOA%20predictive.pdf"
+    },
+    {
+      "key": "Dladla2025SLR",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://www.mdpi.com/2076-3417/15/5/2395"
+    },
+    {
+      "key": "Wang2023Imbalanced",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/rpg2.12733"
+    },
+    {
+      "key": "Laburu2024Insights",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://www.mdpi.com/1996-1073/17/12/2889"
+    },
+    {
+      "key": "Guyon2003FS",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://jmlr.org/papers/v3/guyon03a.html"
+    },
+    {
+      "key": "Breiman2001RF",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://doi.org/10.1023/A:1010933404324"
+    },
+    {
+      "key": "Lundberg2017SHAP",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://papers.nips.cc/paper_files/paper/2017/file/8a20a8621978632d76c43dfd28b67767-Metadata.json"
+    },
+    {
+      "key": "Lundberg2019TreeSHAP",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://arxiv.org/abs/1802.03888v3"
+    },
+    {
+      "key": "Arlot2010CV",
+      "existence": "pass",
+      "metadata": "pass",
+      "support": "pass",
+      "style": "pass",
+      "quality": "pass",
+      "source_url": "https://arxiv.org/abs/0907.4728",
+      "additional_source_url": "https://www.imo.universite-paris-saclay.fr/~sylvain.arlot/"
+    }
+  ],
+  "assigned_fixes": [],
+  "evidence": "Independent read-only current-source review; primary-web metadata/support review documented in citation_report.md; current key-set/warning checks executed by audit/review_citations_current.py.",
+  "limitations": "Primary-record and targeted-search screening does not guarantee exhaustive retraction-index coverage. Project Euclid returned iframe only; author publication list, author-submitted arXiv record and journal PDF hosted at Yale cross-confirmed Arlot metadata/support. Laburu XML/PDF fetches failed but indexed publisher full text provided sections 3-7.",
+  "reviewed_hashes": {
+    "main.tex": "d422820becaf5983e6e650ff12d8fe731f9c42dd103274098fec9385bb8ab8b0",
+    "section_abstract.tex": "03fea072dcbd054cc42bbf56d9f6aab243eb5320709d13c60e92db2d3503bba1",
+    "section_conclusion.tex": "2ac981e1adcecfed19044fb2926b056dc7aec146bacc437652e1432ecba28bb8",
+    "section_discussion.tex": "3dcdc09f472b3eb77828c09619189f72ad00bd546d8567d7a4075cbaa3e1877d",
+    "section_introduction.tex": "df002cacfd21a7467799035fc35b31356b9d715538bda61adf2a1134b657a85f",
+    "section_methods.tex": "bc5c96c12319e5cc4f983f7b241f442eb46588bf9e94e9ad776cfa83b0e9f9c4",
+    "section_results.tex": "0f2dba773ebf6c1878a6d061a1381895be40a2ded30349c80d84cdc36c6fa984",
+    "refs.bib": "00ac79687b6f8656a85c6ebbdb1125ee0a38328c988e61281fe0d5624565662a",
+    "main.bbl": "99e4577f16c1733850863b71495fc072d18386174963bfcfaf815fcbf54c6059",
+    "main.pdf": "7743c8c3072cc47af0f900b115c404d7dc871f12c38e8ae3f0ebcb72d84229be"
+  }
+}

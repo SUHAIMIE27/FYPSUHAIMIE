@@ -15,3 +15,7 @@
 ## Final disposition
 
 No unresolved issue blocks the supplied-template paper, its compilation or its checks. Journal selection and author/submission metadata remain author decisions before an actual submission. All source limitations are disclosed in the manuscript and final report. No external submission has been made.
+
+## 2026-11-27 source revalidation
+
+The current source predates this execution with 19 differences from the historical manifest: six Chapter 4 section introductions/framing paragraphs and 13 generated build/QA files. No numerical result table or methods chapter changed. `audit/source_drift_20261127.json` records both hashes for each difference; `source_hashes_original.json` preserves the historical baseline. The refreshed `source_hashes.json` records all 338 current files before this execution edits anything. All subsequent preservation checks compare against this execution baseline. Only copies under `paper/source_snapshot` and claim line references were refreshed. No writing file was modified.
