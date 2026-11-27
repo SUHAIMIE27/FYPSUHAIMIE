@@ -14,13 +14,13 @@ times, numerical comparisons and remaining discrepancies are recorded in
 because redistribution permission is unknown; arrange authorized private access.
 Another physical computer and a further fresh installation remain untested.
 
-## Research objectives
+## Research Objectives
 
-1. Compare Random Forest, SVM-RBF, Decision Tree, kNN and MLP across A1–A5.
-2. Measure dimensionality reduction and fold-to-fold feature-selection stability.
-3. Interpret held-out FeatureWiz–Random Forest predictions with Tree SHAP.
-4. Compare implemented Duval, IEC and Rogers rules on their documented resolved
-   cohorts, with paired statistical tests and coverage reported alongside scores.
+1. To evaluate the performance of different machine learning models and compare their effectiveness with conventional diagnostic methods in power transformer fault classification using Dissolved Gas Analysis (DGA).
+
+2. To assess the effectiveness of different feature engineering and feature selection techniques in improving classification performance, reducing feature dimensionality, and maintaining feature selection stability.
+
+3. To analyse and interpret the contribution of selected features to power transformer fault classification using Explainable Artificial Intelligence (XAI), specifically SHAP.
 
 The historical FeatureWiz–Random Forest mean macro-F1 is 0.7794670543 and mean
 accuracy is 0.8567725060. These are ten-fold means; pooled metrics are different.
