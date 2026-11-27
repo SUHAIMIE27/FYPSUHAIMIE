@@ -1,7 +1,13 @@
+> Targeted follow-up: all 22 original stages subsequently passed in one new
+> clean-clone run outside the Windows IPC-restricting sandbox. See
+> [REPRODUCIBILITY_REPORT.md](REPRODUCIBILITY_REPORT.md) for execution, comparison
+> evidence and remaining limits. Earlier failure/recovery scopes below remain
+> historical evidence; the uninterrupted Windows execution requirement is now
+> met for that documented environment, while another machine/install is untested.
+
 # FYP technical audit: execution and reproducibility
 
-Audit date: 27 November 2026. **An uninterrupted clean-clone execution of all 22
-stages has not been demonstrated.** Scientific results were not changed to match
+Audit date: 27 November 2026. **All 22 stages subsequently completed in one clean-clone Windows run; see REPRODUCIBILITY_REPORT.md.** Scientific results were not changed to match
 the manuscripts. Original sources, data, experiment outputs and thesis files are
 preserved. Publication was explicitly authorized after reviewing the package.
 
@@ -35,7 +41,7 @@ points only. Historical manuscript maintenance tools are not experiment commands
 | SHAP images | Ten fresh original/component PNGs byte/pixel-identical |
 | Chapter-4 aggregate graphs | Three raster comparisons match |
 | Private document copies | Thesis and current journal compile successfully |
-| Published clone full 22-stage run/new computer | Not demonstrated |
+| Published clone full 22-stage run / new computer | Windows execution PASS; another computer NOT TESTED |
 
 Stage 13 failed during fold 8: permutation-importance worker deserialization
 reported 'A task has failed to un-serialize.' Recorded XGBoost wall time exceeded
@@ -112,8 +118,8 @@ references are comparison inputs only, never replacement computation.
 ## I. Outstanding checks
 
 - Arrange authorized private dataset and optional private figure access.
-- Demonstrate uninterrupted execution of all 22 stages from the submitted commit
-  with fresh installations, preferably on another physical computer.
+- Repeat installation and full execution on another physical computer; the
+  targeted clean-clone Windows execution passed using the audited environments.
 - Resolve or document MLJAR failure risk and MLP refit variation without forcing
   agreement; retain hashes, environments, prediction vectors and comparisons.
 - Establish upstream provenance, grouping/external validation where possible.

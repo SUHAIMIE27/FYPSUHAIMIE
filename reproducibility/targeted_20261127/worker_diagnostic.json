@@ -1,0 +1,42 @@
+{
+  "restricted_execution": {
+    "status": "FAIL",
+    "joblib_version": "1.6.0",
+    "validation_shape": [
+      354,
+      651
+    ],
+    "validation_logloss": 0.5300371646881104,
+    "cause": "Windows queue semaphore release raised OSError [WinError 6] The handle is invalid; surfaced as joblib BrokenProcessPool un-serialize error",
+    "parameters": {
+      "n_jobs": -1,
+      "n_repeats": 5,
+      "random_state": 12,
+      "scoring": "original MLJAR log_loss_scorer"
+    },
+    "seconds": 17.312
+  },
+  "unrestricted_execution": {
+    "status": "PASS",
+    "joblib_version": "1.6.0",
+    "validation_shape": [
+      354,
+      651
+    ],
+    "validation_logloss": 0.5300371646881104,
+    "parameters": {
+      "n_jobs": -1,
+      "n_repeats": 5,
+      "random_state": 12,
+      "scoring": "original MLJAR log_loss_scorer"
+    },
+    "seconds": 48.484,
+    "importance_shape": [
+      651,
+      5
+    ],
+    "finite_importances": true
+  },
+  "diagnostic_scope": "Retained failed-attempt model only, not reused in the full experiment; loader omitted classes_, restored from exact internal-training labels matching original fit() for the diagnostic only",
+  "historical_cause_limit": "Original failure did not preserve the nested traceback; identical underlying cause for that historical event cannot be proven."
+}

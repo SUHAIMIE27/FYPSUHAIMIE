@@ -1,0 +1,171 @@
+{
+  "started": "2026-11-27T10:01:37.903366+00:00",
+  "status": "completed",
+  "stages": [
+    {
+      "script": "01_dataset_audit.py",
+      "environment": "baseline",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 1.281
+    },
+    {
+      "script": "02_fault_ontology.py",
+      "environment": "baseline",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 1.359
+    },
+    {
+      "script": "03_baseline_models.py",
+      "environment": "baseline",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 58.094
+    },
+    {
+      "script": "04_a1_diagnostics.py",
+      "environment": "baseline",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 13.656
+    },
+    {
+      "script": "05_a2_raw_plus_ratios.py",
+      "environment": "baseline",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 48.969
+    },
+    {
+      "script": "06_a2_diagnostics.py",
+      "environment": "baseline",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 11.938
+    },
+    {
+      "script": "07_a3_physical_features.py",
+      "environment": "baseline",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 46.0
+    },
+    {
+      "script": "08_a3_diagnostics.py",
+      "environment": "baseline",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 13.141
+    },
+    {
+      "script": "09_a4_feature_expansion.py",
+      "environment": "baseline",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 88.891
+    },
+    {
+      "script": "10_featurewiz_smoke_test.py",
+      "environment": "featurewiz",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 70.547
+    },
+    {
+      "script": "11_a5_featurewiz_nested_cv.py",
+      "environment": "featurewiz",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 545.719
+    },
+    {
+      "script": "12_mljar_smoke_test.py",
+      "environment": "mljar",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 482.407
+    },
+    {
+      "script": "13_a5_mljar_nested_cv.py",
+      "environment": "mljar",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 5379.188
+    },
+    {
+      "script": "14_statistical_comparison.py",
+      "environment": "baseline",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 165.969
+    },
+    {
+      "script": "15_featurewiz_rf_diagnostics.py",
+      "environment": "analysis",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 19.109
+    },
+    {
+      "script": "16_featurewiz_rf_shap.py",
+      "environment": "analysis",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 119.36
+    },
+    {
+      "script": "17_duval_triangle1_comparison.py",
+      "environment": "analysis",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 2.468
+    },
+    {
+      "script": "18_rogers_ratio_comparison.py",
+      "environment": "analysis",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 2.391
+    },
+    {
+      "script": "19_iec60599_comparison.py",
+      "environment": "analysis",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 2.531
+    },
+    {
+      "script": "20_conventional_statistical_comparison.py",
+      "environment": "analysis",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 2.203
+    },
+    {
+      "script": "21_feature_selection_stability.py",
+      "environment": "analysis",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 1.047
+    },
+    {
+      "script": "22_final_results_summary.py",
+      "environment": "analysis",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 2.031
+    }
+  ],
+  "scope": "Fresh workspace, private exact input, no historical outputs substituted",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "logical_cpus": 16,
+  "dataset_sha256": "f3c573edeb4b7bff2deb09f07a9908333f2e4347b819c88db8834355d8c11ba0",
+  "native_thread_environment": {
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "NUMEXPR_NUM_THREADS": null
+  },
+  "updated": "2026-11-27T11:59:46.930322+00:00"
+}

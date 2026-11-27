@@ -1,0 +1,20 @@
+Result/Parameter,Reported Result,Rerun Result,Difference,Status
+A2_RF_classification_report.csv schema/row identifiers,"(10, 5)","(10, 5)",schema or identifier difference,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'FeatureWiz') | Mean_A",0.7234607257895329,0.7264614882303697,0.0030007624408368017,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'FeatureWiz') | Mean_Difference_B_minus_A",0.0029255228679254,-7.52395729113453e-05,-0.0030007624408367453,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'FeatureWiz') | SD_Difference",0.0323055919620537,0.0340989539588898,0.0017933619968361,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'FeatureWiz') | Cohens_dz",0.090557785517806,-0.0022065067744322,-0.09276429229223819,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'FeatureWiz') | Paired_t_Statistic",0.2863688620972777,-0.0069775870797974,-0.2933464491770751,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'FeatureWiz') | Paired_t_p",0.7810783247997383,0.9945849540890344,0.2135066292892961,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'FeatureWiz') | Wilcoxon_Statistic",20.0,25.0,5.0,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'FeatureWiz') | Wilcoxon_p",0.4921875,0.845703125,0.353515625,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'MLJAR') | Mean_A",0.7234607257895329,0.7264614882303697,0.0030007624408368017,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'MLJAR') | Mean_Difference_B_minus_A",0.0078462682666261,0.0048455058257893,-0.0030007624408368,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'MLJAR') | SD_Difference",0.0360525046611705,0.0356949501843577,-0.00035755447681280056,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'MLJAR') | Cohens_dz",0.2176344844933004,0.1357476562024392,-0.08188682829086119,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'MLJAR') | Paired_t_Statistic",0.6882206683954254,0.4292717806291912,-0.2589488877662342,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'MLJAR') | Paired_t_p",0.5086624251593653,0.677818521200854,0.16915609604148862,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'MLJAR') | Wilcoxon_Statistic",22.0,23.0,1.0,DIFFERENT
+"A4_FeatureWiz_MLJAR_statistical_comparison.csv | ('MLP', 'A4', 'MLJAR') | Wilcoxon_p",0.625,0.6953125,0.0703125,DIFFERENT
+"A4_fold_results_for_statistics.csv | (7, 'MLP') | Macro_F1",0.7047158125198052,0.7296076266106679,0.02489181409086272,DIFFERENT
+"A4_fold_results_for_statistics.csv | (10, 'MLP') | Macro_F1",0.713928045198,0.719043855515505,0.005115810317504965,DIFFERENT

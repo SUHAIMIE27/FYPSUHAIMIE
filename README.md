@@ -5,12 +5,14 @@ for seven-class transformer fault classification. Python experiments compare raw
 gases (A1), gases plus existing ratios (A2), totals/shares (A3), 651 algebraic
 candidates (A4), and training-fold-only FeatureWiz or MLJAR selection (A5).
 
-**Reproducibility status:** the author approved this submission package. An
-uninterrupted clean-clone execution of all 22 stages has not been demonstrated.
-The original full audit attempt failed at MLJAR fold 8; successful components,
-recovery and clean-install tests are recorded separately in AUDIT_SUMMARY.md and
-INSTALLATION_VERIFICATION.md. Raw data is excluded because redistribution
-permission is unknown; arrange authorized private access before a full rerun.
+**Reproducibility status:** all 22 original experimental stages completed in
+one fresh-output run from a clean GitHub clone on Windows using the authorized
+local dataset and the four audited environments. No checkpoint recovery or
+historical outputs were substituted. The targeted joblib IPC diagnosis, stage
+times, numerical comparisons and remaining discrepancies are recorded in
+[REPRODUCIBILITY_REPORT.md](REPRODUCIBILITY_REPORT.md). Raw data remains excluded
+because redistribution permission is unknown; arrange authorized private access.
+Another physical computer and a further fresh installation remain untested.
 
 ## Research objectives
 
@@ -230,14 +232,28 @@ be added to the public commit. Historical manuscript-editing/QA utilities are
 included as source, but they are not experiment entry points or a replacement
 for this supported build procedure.
 
+## Runtime note: Windows joblib workers
+
+Use a normal authorized terminal with working Python multiprocessing/IPC. The
+audit reproduced joblib's un-serialize error inside a restricted Windows sandbox;
+the nested cause was an invalid queue semaphore handle (WinError 6). The identical
+fold-8 permutation workload and the complete 22-stage run passed outside that
+restriction, with unchanged scientific settings. Administrator privileges are
+not a documented research requirement. The historical nested cause was not
+captured, so it cannot be proved retrospectively. Do not bypass missing selection
+outputs or fill them with historical artifacts. See REPRODUCIBILITY_REPORT.md.
+Allow the long run to finish without suspending the computer: MLJAR uses a wall-
+clock budget. The audit used a temporary keep-awake request and released it after
+execution; no permanent system policy or scientific budget was changed.
+
 ## Known limitations
 
-- The original full audit attempt failed at MLJAR fold 8 after a joblib
-  permutation-importance deserialization error and budget-related selection skip.
-  A successful recovered run is distinct from an uninterrupted clean execution.
+- The earlier audit failed at MLJAR fold 8. The targeted follow-up completed
+  all 22 stages uninterrupted outside the IPC-restricting sandbox. The historical
+  nested cause remains unverified because that first run omitted its traceback.
 - A4 MLP is sensitive to native thread configuration. Historical original-summary
   mean macro-F1 is 0.7258870947, historical statistical-refit mean is 0.7234607258,
-  and a new conditional statistical refit gave 0.7264614882. Keep this discrepancy;
+  and the new full-run statistical refit gave 0.7264614882. Keep this discrepancy;
   a seed alone does not guarantee identical optimization trajectories.
 - Full clean-machine and different-OS reproducibility must be demonstrated, not
   inferred from local installed environments or from document-format reviews.

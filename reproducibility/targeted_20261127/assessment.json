@@ -1,0 +1,506 @@
+{
+  "scope": "Targeted clean-clone full experiment; no historical output substitution or recovery",
+  "tested_commit": "772e0e5e6ce5beb6cd481d00d3c7c08c67db210c",
+  "status": "completed",
+  "successful_stages": 22,
+  "failed_stages": [],
+  "headline_comparison": {
+    "MATCH": 120
+  },
+  "detailed_comparison": {
+    "MATCH": 53669,
+    "DIFFERENT": 19
+  },
+  "nonmatching_fields_by_file": {
+    "A2_RF_classification_report.csv schema/row identifiers": 1,
+    "A4_FeatureWiz_MLJAR_statistical_comparison.csv": 16,
+    "A4_fold_results_for_statistics.csv": 2
+  },
+  "SHAP_figures": [
+    {
+      "filename": "class_specific_shap_heatmap_top20.png",
+      "generated": true,
+      "bytes_match": true,
+      "pixels_match": true
+    },
+    {
+      "filename": "feature_family_shap_contribution.png",
+      "generated": true,
+      "bytes_match": true,
+      "pixels_match": true
+    },
+    {
+      "filename": "global_shap_top30.png",
+      "generated": true,
+      "bytes_match": true,
+      "pixels_match": true
+    },
+    {
+      "filename": "local_Correct_High_Confidence_sample_1962_class_Normal.png",
+      "generated": true,
+      "bytes_match": true,
+      "pixels_match": true
+    },
+    {
+      "filename": "local_D2_to_D1_High_Confidence_sample_6_class_D1.png",
+      "generated": true,
+      "bytes_match": true,
+      "pixels_match": true
+    },
+    {
+      "filename": "local_D2_to_D1_High_Confidence_sample_6_class_D2.png",
+      "generated": true,
+      "bytes_match": true,
+      "pixels_match": true
+    },
+    {
+      "filename": "local_Uncertain_Low_Confidence_sample_17_class_PD.png",
+      "generated": true,
+      "bytes_match": true,
+      "pixels_match": true
+    },
+    {
+      "filename": "local_Uncertain_Low_Confidence_sample_17_class_T2.png",
+      "generated": true,
+      "bytes_match": true,
+      "pixels_match": true
+    },
+    {
+      "filename": "local_Wrong_High_Confidence_sample_366_class_PD.png",
+      "generated": true,
+      "bytes_match": true,
+      "pixels_match": true
+    },
+    {
+      "filename": "local_Wrong_High_Confidence_sample_366_class_T1.png",
+      "generated": true,
+      "bytes_match": true,
+      "pixels_match": true
+    }
+  ],
+  "MLJAR_worker_or_time_budget_failure_messages": [],
+  "MLJAR_fold_execution": [
+    {
+      "fold": 1,
+      "completed_AutoML_models": [
+        {
+          "model": "1_Default_LightGBM",
+          "seconds": 122.7
+        },
+        {
+          "model": "2_Default_Xgboost",
+          "seconds": 102.01
+        },
+        {
+          "model": "3_Default_RandomForest",
+          "seconds": 87.69
+        },
+        {
+          "model": "4_Default_ExtraTrees",
+          "seconds": 96.85
+        },
+        {
+          "model": "2_Default_Xgboost_RandomFeature",
+          "seconds": 97.38
+        },
+        {
+          "model": "2_Default_Xgboost_SelectedFeatures",
+          "seconds": 6.59
+        },
+        {
+          "model": "1_Default_LightGBM_SelectedFeatures",
+          "seconds": 11.77
+        },
+        {
+          "model": "3_Default_RandomForest_SelectedFeatures",
+          "seconds": 4.25
+        },
+        {
+          "model": "4_Default_ExtraTrees_SelectedFeatures",
+          "seconds": 5.22
+        }
+      ],
+      "AutoML_fit_seconds": 560.4
+    },
+    {
+      "fold": 2,
+      "completed_AutoML_models": [
+        {
+          "model": "1_Default_LightGBM",
+          "seconds": 116.97
+        },
+        {
+          "model": "2_Default_Xgboost",
+          "seconds": 98.25
+        },
+        {
+          "model": "3_Default_RandomForest",
+          "seconds": 70.12
+        },
+        {
+          "model": "4_Default_ExtraTrees",
+          "seconds": 66.89
+        },
+        {
+          "model": "2_Default_Xgboost_RandomFeature",
+          "seconds": 87.13
+        },
+        {
+          "model": "2_Default_Xgboost_SelectedFeatures",
+          "seconds": 4.14
+        },
+        {
+          "model": "1_Default_LightGBM_SelectedFeatures",
+          "seconds": 4.73
+        },
+        {
+          "model": "3_Default_RandomForest_SelectedFeatures",
+          "seconds": 2.81
+        },
+        {
+          "model": "4_Default_ExtraTrees_SelectedFeatures",
+          "seconds": 2.1
+        }
+      ],
+      "AutoML_fit_seconds": 474.0
+    },
+    {
+      "fold": 3,
+      "completed_AutoML_models": [
+        {
+          "model": "1_Default_LightGBM",
+          "seconds": 128.67
+        },
+        {
+          "model": "2_Default_Xgboost",
+          "seconds": 99.68
+        },
+        {
+          "model": "3_Default_RandomForest",
+          "seconds": 78.04
+        },
+        {
+          "model": "4_Default_ExtraTrees",
+          "seconds": 36.9
+        },
+        {
+          "model": "2_Default_Xgboost_RandomFeature",
+          "seconds": 91.89
+        },
+        {
+          "model": "2_Default_Xgboost_SelectedFeatures",
+          "seconds": 28.85
+        },
+        {
+          "model": "1_Default_LightGBM_SelectedFeatures",
+          "seconds": 40.79
+        },
+        {
+          "model": "3_Default_RandomForest_SelectedFeatures",
+          "seconds": 28.1
+        },
+        {
+          "model": "4_Default_ExtraTrees_SelectedFeatures",
+          "seconds": 20.3
+        }
+      ],
+      "AutoML_fit_seconds": 573.15
+    },
+    {
+      "fold": 4,
+      "completed_AutoML_models": [
+        {
+          "model": "1_Default_LightGBM",
+          "seconds": 135.22
+        },
+        {
+          "model": "2_Default_Xgboost",
+          "seconds": 89.25
+        },
+        {
+          "model": "3_Default_RandomForest",
+          "seconds": 71.87
+        },
+        {
+          "model": "4_Default_ExtraTrees",
+          "seconds": 78.33
+        },
+        {
+          "model": "2_Default_Xgboost_RandomFeature",
+          "seconds": 96.13
+        },
+        {
+          "model": "2_Default_Xgboost_SelectedFeatures",
+          "seconds": 35.42
+        },
+        {
+          "model": "1_Default_LightGBM_SelectedFeatures",
+          "seconds": 44.73
+        },
+        {
+          "model": "3_Default_RandomForest_SelectedFeatures",
+          "seconds": 20.26
+        },
+        {
+          "model": "4_Default_ExtraTrees_SelectedFeatures",
+          "seconds": 19.96
+        }
+      ],
+      "AutoML_fit_seconds": 610.3
+    },
+    {
+      "fold": 5,
+      "completed_AutoML_models": [
+        {
+          "model": "1_Default_LightGBM",
+          "seconds": 109.47
+        },
+        {
+          "model": "2_Default_Xgboost",
+          "seconds": 88.06
+        },
+        {
+          "model": "3_Default_RandomForest",
+          "seconds": 51.42
+        },
+        {
+          "model": "4_Default_ExtraTrees",
+          "seconds": 35.14
+        },
+        {
+          "model": "2_Default_Xgboost_RandomFeature",
+          "seconds": 92.54
+        },
+        {
+          "model": "2_Default_Xgboost_SelectedFeatures",
+          "seconds": 32.55
+        },
+        {
+          "model": "1_Default_LightGBM_SelectedFeatures",
+          "seconds": 36.63
+        },
+        {
+          "model": "3_Default_RandomForest_SelectedFeatures",
+          "seconds": 18.64
+        },
+        {
+          "model": "4_Default_ExtraTrees_SelectedFeatures",
+          "seconds": 29.19
+        }
+      ],
+      "AutoML_fit_seconds": 513.19
+    },
+    {
+      "fold": 6,
+      "completed_AutoML_models": [
+        {
+          "model": "1_Default_LightGBM",
+          "seconds": 107.67
+        },
+        {
+          "model": "2_Default_Xgboost",
+          "seconds": 83.28
+        },
+        {
+          "model": "3_Default_RandomForest",
+          "seconds": 70.47
+        },
+        {
+          "model": "4_Default_ExtraTrees",
+          "seconds": 35.25
+        },
+        {
+          "model": "2_Default_Xgboost_RandomFeature",
+          "seconds": 85.91
+        },
+        {
+          "model": "2_Default_Xgboost_SelectedFeatures",
+          "seconds": 29.01
+        },
+        {
+          "model": "1_Default_LightGBM_SelectedFeatures",
+          "seconds": 38.03
+        },
+        {
+          "model": "3_Default_RandomForest_SelectedFeatures",
+          "seconds": 38.29
+        },
+        {
+          "model": "4_Default_ExtraTrees_SelectedFeatures",
+          "seconds": 17.63
+        }
+      ],
+      "AutoML_fit_seconds": 524.22
+    },
+    {
+      "fold": 7,
+      "completed_AutoML_models": [
+        {
+          "model": "1_Default_LightGBM",
+          "seconds": 108.33
+        },
+        {
+          "model": "2_Default_Xgboost",
+          "seconds": 91.48
+        },
+        {
+          "model": "3_Default_RandomForest",
+          "seconds": 69.63
+        },
+        {
+          "model": "4_Default_ExtraTrees",
+          "seconds": 37.23
+        },
+        {
+          "model": "2_Default_Xgboost_RandomFeature",
+          "seconds": 84.26
+        },
+        {
+          "model": "2_Default_Xgboost_SelectedFeatures",
+          "seconds": 13.12
+        },
+        {
+          "model": "1_Default_LightGBM_SelectedFeatures",
+          "seconds": 17.74
+        },
+        {
+          "model": "3_Default_RandomForest_SelectedFeatures",
+          "seconds": 12.48
+        },
+        {
+          "model": "4_Default_ExtraTrees_SelectedFeatures",
+          "seconds": 4.55
+        }
+      ],
+      "AutoML_fit_seconds": 458.07
+    },
+    {
+      "fold": 8,
+      "completed_AutoML_models": [
+        {
+          "model": "1_Default_LightGBM",
+          "seconds": 101.92
+        },
+        {
+          "model": "2_Default_Xgboost",
+          "seconds": 88.13
+        },
+        {
+          "model": "3_Default_RandomForest",
+          "seconds": 44.57
+        },
+        {
+          "model": "4_Default_ExtraTrees",
+          "seconds": 37.53
+        },
+        {
+          "model": "2_Default_Xgboost_RandomFeature",
+          "seconds": 98.67
+        },
+        {
+          "model": "2_Default_Xgboost_SelectedFeatures",
+          "seconds": 7.72
+        },
+        {
+          "model": "1_Default_LightGBM_SelectedFeatures",
+          "seconds": 8.98
+        },
+        {
+          "model": "3_Default_RandomForest_SelectedFeatures",
+          "seconds": 8.38
+        },
+        {
+          "model": "4_Default_ExtraTrees_SelectedFeatures",
+          "seconds": 4.22
+        }
+      ],
+      "AutoML_fit_seconds": 432.88
+    },
+    {
+      "fold": 9,
+      "completed_AutoML_models": [
+        {
+          "model": "1_Default_LightGBM",
+          "seconds": 114.64
+        },
+        {
+          "model": "2_Default_Xgboost",
+          "seconds": 90.21
+        },
+        {
+          "model": "3_Default_RandomForest",
+          "seconds": 51.43
+        },
+        {
+          "model": "4_Default_ExtraTrees",
+          "seconds": 47.65
+        },
+        {
+          "model": "2_Default_Xgboost_RandomFeature",
+          "seconds": 89.22
+        },
+        {
+          "model": "2_Default_Xgboost_SelectedFeatures",
+          "seconds": 27.53
+        },
+        {
+          "model": "1_Default_LightGBM_SelectedFeatures",
+          "seconds": 31.43
+        },
+        {
+          "model": "3_Default_RandomForest_SelectedFeatures",
+          "seconds": 11.04
+        },
+        {
+          "model": "4_Default_ExtraTrees_SelectedFeatures",
+          "seconds": 8.73
+        }
+      ],
+      "AutoML_fit_seconds": 494.36
+    },
+    {
+      "fold": 10,
+      "completed_AutoML_models": [
+        {
+          "model": "1_Default_LightGBM",
+          "seconds": 93.63
+        },
+        {
+          "model": "2_Default_Xgboost",
+          "seconds": 80.02
+        },
+        {
+          "model": "3_Default_RandomForest",
+          "seconds": 88.21
+        },
+        {
+          "model": "4_Default_ExtraTrees",
+          "seconds": 101.32
+        },
+        {
+          "model": "2_Default_Xgboost_RandomFeature",
+          "seconds": 83.56
+        },
+        {
+          "model": "2_Default_Xgboost_SelectedFeatures",
+          "seconds": 14.48
+        },
+        {
+          "model": "1_Default_LightGBM_SelectedFeatures",
+          "seconds": 18.79
+        },
+        {
+          "model": "3_Default_RandomForest_SelectedFeatures",
+          "seconds": 11.96
+        },
+        {
+          "model": "4_Default_ExtraTrees_SelectedFeatures",
+          "seconds": 12.28
+        }
+      ],
+      "AutoML_fit_seconds": 526.77
+    }
+  ],
+  "original_research_files_changed": [],
+  "all_22_uninterrupted": true
+}

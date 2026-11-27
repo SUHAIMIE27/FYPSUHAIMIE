@@ -1,3 +1,10 @@
+> Targeted follow-up: all 22 original stages subsequently passed in one new
+> clean-clone run outside the Windows IPC-restricting sandbox. See
+> [REPRODUCIBILITY_REPORT.md](REPRODUCIBILITY_REPORT.md) for execution, comparison
+> evidence and remaining limits. Earlier failure/recovery scopes below remain
+> historical evidence; the uninterrupted Windows execution requirement is now
+> met for that documented environment, while another machine/install is untested.
+
 # Installation and execution verification
 
 Audit platform: Windows 11 AMD64, eight physical/16 logical cores. These are
