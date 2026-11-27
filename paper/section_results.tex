@@ -18,7 +18,9 @@ The paired Random Forest comparisons did not reject the null hypothesis at the $
 
 \input{tables/statistics}
 
-The original A4 MLP performance summary and the later statistical rerun contained different means. The former recorded macro-F1 $0.725887\pm0.021831$, while the latter had mean $0.723461$. Table~\ref{tab:performance} retains the original summary, rounded consistently with the other performance cells. The available records do not establish the cause of the discrepancy. No MLP significance claim is obtained by combining these records; the displayed Random Forest A4 mean agrees across them.
+Three distinct A4 MLP records must be distinguished. The original headline summary recorded macro-F1 $0.725887\pm0.021831$ and was successfully reproduced. The historical statistical refit recorded $0.723461\pm0.021834$, whereas the successful clean-clone statistical refit yielded $0.726461\pm0.020590$. Table~\ref{tab:performance} retains the reproduced original headline values, rounded consistently with the other cells; statistical-refit values do not replace them.
+
+Relative to the historical statistical refit, MLP folds 7 and 10 changed from $0.704716$ to $0.729608$ and from $0.713928$ to $0.719044$, respectively. Those two fold scores affected 16 derived MLP statistical fields. In a separate fold-seven probe with fixed data, estimator arguments and seed, native thread limits of 1, 8 and 16 produced macro-F1 values of $0.737134$, $0.734572$ and $0.729608$. This demonstrates computational sensitivity but does not establish the exact historical cause. No MLP significance claim is obtained by combining these distinct records. The Random Forest comparisons in Table~\ref{tab:statistics} and the corrected SVM-RBF conclusion remained supported in the clean-clone run.
 
 \subsection{Selection Size, Stability and Overlap}
 % C09--C14: writing/chapter4/sections/4_2--4_4; tables/stability.tex.

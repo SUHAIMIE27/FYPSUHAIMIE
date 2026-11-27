@@ -69,3 +69,14 @@ Thumbs.db
 *.fdb_latexmk
 *.fls
 *.xdv
+
+# Final journal publication: local history/renders/archives are not source inputs.
+/writing/FYP_Journal_Abstract_Updated (1).pdf
+/paper/final_validation/*.zip
+/paper/final_validation/source_archive_manifest.json
+/paper/final_validation/build_*/
+/paper/final_validation/validation_1/
+/paper/final_validation/validation_2/page-*.png
+/paper/final_validation/validation_2/pdf_bbox.html
+/paper/final_validation/validation_2/intended_pdf_raw.txt
+/paper/final_validation/validation_2/render_stdout.txt

@@ -1,0 +1,1082 @@
+[
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7171",
+    "reference": "0.7171",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0178",
+    "reference": "0.0178",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7673",
+    "reference": "0.7673",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0261",
+    "reference": "0.0261",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7730",
+    "reference": "0.7730",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0301",
+    "reference": "0.0301",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7773",
+    "reference": "0.7773",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0279",
+    "reference": "0.0279",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7795",
+    "reference": "0.7795",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0264",
+    "reference": "0.0264",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7758",
+    "reference": "0.7758",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "RF",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0320",
+    "reference": "0.0320",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7171",
+    "reference": "0.7171",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0178",
+    "reference": "0.0178",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7673",
+    "reference": "0.7673",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0261",
+    "reference": "0.0261",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7730",
+    "reference": "0.7730",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0301",
+    "reference": "0.0301",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7773",
+    "reference": "0.7773",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0279",
+    "reference": "0.0279",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7795",
+    "reference": "0.7795",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0264",
+    "reference": "0.0264",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7758",
+    "reference": "0.7758",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "RF",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0320",
+    "reference": "0.0320",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.2723",
+    "reference": "0.2723",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0284",
+    "reference": "0.0284",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.2430",
+    "reference": "0.2430",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0269",
+    "reference": "0.0269",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6300",
+    "reference": "0.6300",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0278",
+    "reference": "0.0278",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.5690",
+    "reference": "0.5690",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0523",
+    "reference": "0.0523",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6646",
+    "reference": "0.6646",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0330",
+    "reference": "0.0330",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6285",
+    "reference": "0.6285",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "SVM-RBF",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0350",
+    "reference": "0.0350",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.2723",
+    "reference": "0.2723",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0284",
+    "reference": "0.0284",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.2430",
+    "reference": "0.2430",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0269",
+    "reference": "0.0269",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6300",
+    "reference": "0.6300",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0278",
+    "reference": "0.0278",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.5690",
+    "reference": "0.5690",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0523",
+    "reference": "0.0523",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6646",
+    "reference": "0.6646",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0330",
+    "reference": "0.0330",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6285",
+    "reference": "0.6285",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "SVM-RBF",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0350",
+    "reference": "0.0350",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6309",
+    "reference": "0.6309",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0265",
+    "reference": "0.0265",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7095",
+    "reference": "0.7095",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0388",
+    "reference": "0.0388",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7179",
+    "reference": "0.7179",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0290",
+    "reference": "0.0290",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7044",
+    "reference": "0.7044",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0471",
+    "reference": "0.0471",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7126",
+    "reference": "0.7126",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0387",
+    "reference": "0.0387",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7132",
+    "reference": "0.7132",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "Decision Tree",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0571",
+    "reference": "0.0571",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6309",
+    "reference": "0.6309",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0265",
+    "reference": "0.0265",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7095",
+    "reference": "0.7095",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0388",
+    "reference": "0.0388",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7179",
+    "reference": "0.7179",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0290",
+    "reference": "0.0290",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7044",
+    "reference": "0.7044",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0471",
+    "reference": "0.0471",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7126",
+    "reference": "0.7126",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0387",
+    "reference": "0.0387",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7132",
+    "reference": "0.7132",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "Decision Tree",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0571",
+    "reference": "0.0571",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6586",
+    "reference": "0.6586",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0349",
+    "reference": "0.0349",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6526",
+    "reference": "0.6526",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0348",
+    "reference": "0.0348",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7131",
+    "reference": "0.7131",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0505",
+    "reference": "0.0505",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7080",
+    "reference": "0.7080",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0298",
+    "reference": "0.0298",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7115",
+    "reference": "0.7115",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0432",
+    "reference": "0.0432",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7039",
+    "reference": "0.7039",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "kNN",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0347",
+    "reference": "0.0347",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6586",
+    "reference": "0.6586",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0349",
+    "reference": "0.0349",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6526",
+    "reference": "0.6526",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0348",
+    "reference": "0.0348",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7131",
+    "reference": "0.7131",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0505",
+    "reference": "0.0505",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7080",
+    "reference": "0.7080",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0298",
+    "reference": "0.0298",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7115",
+    "reference": "0.7115",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0432",
+    "reference": "0.0432",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7039",
+    "reference": "0.7039",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "kNN",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0347",
+    "reference": "0.0347",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6104",
+    "reference": "0.6104",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0292",
+    "reference": "0.0292",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6261",
+    "reference": "0.6261",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0324",
+    "reference": "0.0324",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7422",
+    "reference": "0.7422",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0320",
+    "reference": "0.0320",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7259",
+    "reference": "0.7259",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0218",
+    "reference": "0.0218",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7264",
+    "reference": "0.7264",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0386",
+    "reference": "0.0386",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7313",
+    "reference": "0.7313",
+    "match": true
+  },
+  {
+    "scope": "historical",
+    "model": "MLP",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0331",
+    "reference": "0.0331",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6104",
+    "reference": "0.6104",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A1 - Raw gases",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0292",
+    "reference": "0.0292",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.6261",
+    "reference": "0.6261",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A2 - Raw + ratios",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0324",
+    "reference": "0.0324",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7422",
+    "reference": "0.7422",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A3 - Physical features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0320",
+    "reference": "0.0320",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7259",
+    "reference": "0.7259",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A4 - Expanded features",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0218",
+    "reference": "0.0218",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7264",
+    "reference": "0.7264",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A5 - FeatureWiz",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0386",
+    "reference": "0.0386",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_Mean",
+    "PDF": "0.7313",
+    "reference": "0.7313",
+    "match": true
+  },
+  {
+    "scope": "clean_clone",
+    "model": "MLP",
+    "representation": "A5 - MLJAR",
+    "metric": "Macro_F1_SD",
+    "PDF": "0.0331",
+    "reference": "0.0331",
+    "match": true
+  }
+]

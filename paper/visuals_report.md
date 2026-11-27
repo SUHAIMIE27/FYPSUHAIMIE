@@ -1,36 +1,21 @@
-# Figure and table review
+# Final journal visual/layout report
 
-Reviewer role: read-only with respect to manuscript, tables and figure assets. Iteration 1 review covers the assembled seven-page PDF, rendered at 1400 pixels per page using `pdftoppm`; `audit/page-*.png` and `evidence/visual_review_page4.png` / `visual_review_page5.png` retain review evidence. Source and rendered ordering were both inspected in normal two-column reading order. Pass/fail below concerns the final print size, not a zoomed standalone figure.
+Exact PDF SHA-256: `29c80d0265f4aec50f44739791a39fbf74b73648fec5cabbfff1dcfc79fd3b72`. All eight final-page renders in
+final_validation/validation_2 were manually inspected. No overlap or clipping
+was observed. Equations, all five tables, the 49-cell confusion matrix, captions,
+repository address and references are readable. Page numbering is 1-8; the last
+reference page is balanced using the existing IEEE class command. Page geometry
+is unchanged (612 x 792 PDF points); existing class, generic style and header
+compatibility package were preserved. All fonts are embedded. No overfull box
+or out-of-page word bounding box was found.
 
-| Object | Purpose | Self-contained caption | Readability | Table quality / figure labels | Accuracy | Integration | Fix |
-|---|---|---|---|---|---|---|---|
-| Table I, macro-F1 | pass: compact cross-classifier comparison replaces separate performance charts | pass: n, folds, mean/SD, descriptive ranking and source aggregation distinguished | pass: native 8 pt class table text, no scaling | pass: consistent four decimals; highest mean bold in each representation; no significance marker ambiguity | pass: all 60 mean/SD cells checked against saved CSV with four-decimal rounding | pass: first mentioned on p.3, appears p.4 before Table II | None |
-| Table II, paired tests | pass: provides exact corrected inference separately from descriptive rankings | pass: ten paired folds, difference direction, test and 15-test correction family stated | pass: native 8 pt text, four compact columns | pass: six decimals for differences/raw p, four for corrected p; no false significant highlight | pass: three rows match `writing/chapter4/tables/statistics.tex` and claims C20–C22 | pass: appears after first left-column mention on p.4 | None |
-| Table III, selections | pass: contrasts dimensions and identifier stability | pass: training-fold n, sample SD, dependent fold-pair count and no stability test stated | pass: native 8 pt text with readable headers | pass: consistent precision within quantities; stability is not assigned a statistically best method | pass: counts/ranges/Jaccard agree with source stability table and claims C09–C14 | pass: bottom-right p.4 follows first mention in left column; sequential table number | None |
-| Figure 1, confusion matrix | pass: exposes complete class error pattern that prose cannot convey as concisely | pass: n, fold design, axes, counts, selected error and T1 recall stated | pass: nominal 9 pt labels at 3.55 in scale to approximately 8.84 pt at template column width; numeric counts do not rely on color | pass: axes identify reference/prediction, count units clear, sequential blue luminance and all-cell numbers retain grayscale readability | pass: all cells derive from copied confusion CSV; command confirms total 1,962 and diagonal 1,681; D2→D1=56 and T1 correct=55 | pass: first mention p.4, appears bottom-left p.5; only figure, near first mention | None |
-| Table IV, conventional comparisons | pass: makes differing coverage and conditional performance explicit | pass: n, eligibility denominators, taxonomy merge and implementation scope included | pass: native 8 pt text, no clipping | pass: larger RF matched-row accuracies are bold; different cohorts remain explicit | pass: rows match source conventional table and claims C26–C28 | pass: first mention precedes table in left column p.5; correct table sequence | Resolved by curator: bold RF accuracies 0.8058, 0.8443 and 0.8650 |
-| Table V, global attribution | pass: identifies exact engineered expressions and their magnitudes/selection counts | pass: n, outputs, aggregation, missing-fold convention, notation and interpretation boundary stated | pass: native 8 pt text/math; feature formulas readable at column width | pass: six-decimal magnitudes, integer selection counts, ordered ranking; attribution has no claimed physical units | pass: all five rounded magnitudes checked against top-feature CSV, identifiers and counts match claims C29–C31 | pass: first mention precedes table in right column p.5; follows Table IV in reading order | None |
+Nonfatal warnings retained: the supplied class's ieeecolor/IEEEtran alias warning,
+five pre-existing color-stack warnings, and seven underfull hbox warnings. These
+are disclosed rather than described as a warning-free build. The pre-existing
+color-stack warning count was confirmed in the backed-up old build log. No
+visible color/text loss was observed. Automated bounds plus visual inspection
+are bounded QA, not a guarantee for every external viewer or print system.
 
-The original top-only placement caused several tables to precede their first printed mentions. The assembler's `[!hb]` single-float placement resolves that issue in the reviewed PDF without reducing fonts or spacing. Table I remains a double-column top float and its first mention is on the preceding page. It is acceptable for Figure 1 and Table IV to have independent numbering sequences.
-
-Command checks compared 60 performance numeric cells, all five displayed SHAP magnitudes, the confusion total and correct-class diagonal against copied source CSV files. Source checks additionally compared the three statistical rows, two selection rows and three conventional rows against their FYP LaTeX tables. The audit should be rerun on any modified asset or changed pagination. No visual has a required merge/drop fix; the conventional table is the first optional cut if future text pushes the paper over the page limit, since full cohort/taxonomy caveats must remain if that comparison is retained.
-
-Final iteration 1 rereview: all 36 object-level checks pass. The curator bolded the three larger matched-row RF accuracies, confirmed in the rendered page 5, without changing values. The assembler placed Discussion on the following page to remove the orphan heading; this does not alter visual ordering. Final compiled paper remains seven Letter pages.
-
-## Independent iteration 2 review
-
-All 36 object-level checks pass again for the independently rebuilt seven-page PDF (SHA-256 c63aded0c9c8322547aeaf0768cfe30f5f3cf72d032bcc9c2a409db4871d40be). The reviewer inspected fresh audit/page-4.png and audit/page-5.png, repeated comparison of all 60 performance mean/SD cells and five displayed attribution magnitudes against source CSVs, and reconfirmed confusion total 1,962 and diagonal 1,681. There are exactly five tables and one figure. Table IV now explicitly explains its bold matched-row maxima. All first printed mentions precede their objects in normal column reading order; the one-page offset of the confusion matrix remains near its first mention. Native table fonts and figure label sizes are unchanged, and numeric cell labels preserve grayscale readability. No fixes are assigned. visuals_review_iter1.json is unchanged; the independent second verdict is visuals_review_iter2.json.
-
-
-## Current-source iteration 3 review (2026-11-27)
-
-The independent reviewer inspected every current rendered page, 1 through 7, after the longer requested title and removal of the unnecessary page break. All five tables and the one vector confusion matrix pass all 36 object-level checks. Table I appears on page 4 after its page-3 mention; Tables II and III follow their mentions on page 4; the matrix and Tables IV/V follow their mentions by page 5. Discussion starts on page 6 with its subsection and opening paragraph; Conclusion and all 12 references fit on page 7. No heading is stranded, table clipped, or figure label obscured.
-
-Captions identify the statistic, sample or validation conditions, and interpretation boundary or finding. The matrix has count labels in every cell, explicit reference/prediction axes, and legible grayscale contrast. Native 8 pt table/caption text is retained. Figure labels remain nominal 9 pt, approximately 8.84 pt after the unchanged column-width scaling. Scientific quantities in these objects are dimensionless metrics, predictor counts or observation counts; gas ppm and safe-division conventions are defined in Methods.
-
-The read-only command python paper/audit/check_visual_numbers.py confirms all 60 macro-F1 mean/SD cells, all five SHAP magnitudes and fold counts, all displayed selection/statistical/conventional table rows against current writing, confusion total 1962 and correct diagonal 1681, and identical downloaded JBHI class/style files. Numeric evidence is audit/visual_numeric_checks.json; the verdict is visuals_review_iter3.json, bound to PDF SHA-256 7743c8c3072cc47af0f900b115c404d7dc871f12c38e8ae3f0ebcb72d84229be. No manuscript or asset changes were made by this checker.
-
-
-## Independent iteration 4 confirmation
-
-After iteration 3 commit bc0a974, the independent reviewer repeated audit/check_visual_numbers.py and inspected the refreshed pages 4-7. All 17 numeric/template command comparisons and all 36 object-level visual checks pass again. Iteration-4 command checks confirm seven Letter pages and no overfull boxes; the unchanged PDF SHA-256 7743c8c3072cc47af0f900b115c404d7dc871f12c38e8ae3f0ebcb72d84229be establishes that the full-page review from iteration 3 still covers the delivered manuscript. Figure/table values, captions, native font sizes and first-mention order remain correct. No fixes or manuscript edits were made by the checker. Verdict: visuals_review_iter4.json.
+All per-page observations/render hashes are recorded in validation_2/visual_review.json.
+The target journal and author affiliation/correspondence information are not
+provided; the generic submission-draft header is intentionally retained.

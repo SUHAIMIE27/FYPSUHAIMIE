@@ -1,0 +1,324 @@
+{
+  "validated_at_UTC": "2026-11-27T13:27:26.264689+00:00",
+  "PDF": "C:\\Users\\USER\\IdeaProjects\\FYPSUHAIMIE\\writing\\FYP_Journal_Final_Submission.pdf",
+  "PDF_sha256": "29c80d0265f4aec50f44739791a39fbf74b73648fec5cabbfff1dcfc79fd3b72",
+  "pages": 8,
+  "abstract_word_count_regex": 223,
+  "checks": [
+    {
+      "check": "Named final PDF byte-identical to source-built paper/main.pdf",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "All 12 citation/BibTeX/generated entry sets agree",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Exact reference numbering [1] through [12], including published [11]",
+      "pass": true,
+      "detail": {
+        "IEEEC57104": 1,
+        "IEC60599": 2,
+        "Ali2023ConventionalDGA": 3,
+        "Mirowski2012DGA": 4,
+        "Dladla2025SLR": 5,
+        "Wang2023Imbalanced": 6,
+        "Laburu2024Insights": 7,
+        "Guyon2003FS": 8,
+        "Breiman2001RF": 9,
+        "Lundberg2017SHAP": 10,
+        "Lundberg2020TreeSHAP": 11,
+        "Arlot2010CV": 12
+      }
+    },
+    {
+      "check": "Published [11] metadata printed in final PDF",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "No unresolved citations/cross-references or LaTeX errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "No BibTeX warnings",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "All source cross-reference targets exist",
+      "pass": true,
+      "detail": {
+        "used": [
+          "fig:confusion",
+          "tab:conventional",
+          "tab:performance",
+          "tab:selection",
+          "tab:shap",
+          "tab:statistics"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "check": "Exactly five tables, one figure, three equation environments",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Equations (1)-(3) unchanged from backed-up verified source",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "No unresolved manuscript placeholders",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Revised abstract matches intended PDF wording",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Revised index terms match intended PDF",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Title and author preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "All 60 Table I values match historical and clean-clone outputs",
+      "pass": true,
+      "detail": {
+        "comparisons": 120,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "Table II RF statistics retain verified values",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "RF and SVM statistical conclusions supported by clean-clone evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Table III size/range/stability fields match verified outputs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Table V five leading SHAP values and selection counts printed correctly",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Table IV matched-case counts/coverage/accuracies correct",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Three separate MLP mean/SD records and two changed fold scores printed",
+      "pass": true,
+      "detail": {
+        "missing_from_reading_order": []
+      }
+    },
+    {
+      "check": "Figure 1 all 49 counts equal historical confusion matrix",
+      "pass": true,
+      "detail": {
+        "cells_found": 49,
+        "sum": 1962,
+        "figure_page": 5
+      }
+    },
+    {
+      "check": "All DOI/reference/repository/commit hyperlinks present",
+      "pass": true,
+      "detail": {
+        "required_destinations": [
+          "https://doi.org/10.1016/j.epsr.2022.109064",
+          "https://doi.org/10.1023/A:1010933404324",
+          "https://doi.org/10.1038/s42256-019-0138-9",
+          "https://doi.org/10.1049/rpg2.12733",
+          "https://doi.org/10.1109/IEEESTD.2019.8890040",
+          "https://doi.org/10.1109/TPWRD.2012.2197868",
+          "https://doi.org/10.1214/09-SS054",
+          "https://doi.org/10.3390/app15052395",
+          "https://doi.org/10.3390/en17122889",
+          "https://github.com/SUHAIMIE27/FYPSUHAIMIE",
+          "https://github.com/SUHAIMIE27/FYPSUHAIMIE/commit/72e6c4c63ca22243935be40a90bd9d2a85d17d9a",
+          "https://github.com/SUHAIMIE27/FYPSUHAIMIE/commit/772e0e5e6ce5beb6cd481d00d3c7c08c67db210c",
+          "https://jmlr.org/papers/v3/guyon03a.html",
+          "https://papers.nips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html",
+          "https://webstore.iec.ch/en/publication/66491"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "check": "Reproduction statements bound to completed evidence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Research scripts/input/results/thesis/intended PDF/tables/figures unchanged",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "Existing IEEE class, generic style and header compatibility preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "No commit or Git staging changes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "No overfull boxes",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "No text glyph boxes outside physical page",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "Consistent visible page numbering",
+      "pass": true,
+      "detail": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "check": "IEEE letter size and two-column class retained",
+      "pass": true,
+      "detail": {
+        "page_sizes": [
+          [
+            612.0,
+            792.0
+          ],
+          [
+            612.0,
+            792.0
+          ],
+          [
+            612.0,
+            792.0
+          ],
+          [
+            612.0,
+            792.0
+          ],
+          [
+            612.0,
+            792.0
+          ],
+          [
+            612.0,
+            792.0
+          ],
+          [
+            612.0,
+            792.0
+          ],
+          [
+            612.0,
+            792.0
+          ]
+        ],
+        "words_by_half_page": [
+          [
+            354,
+            350
+          ],
+          [
+            444,
+            413
+          ],
+          [
+            452,
+            396
+          ],
+          [
+            460,
+            458
+          ],
+          [
+            356,
+            458
+          ],
+          [
+            448,
+            413
+          ],
+          [
+            407,
+            432
+          ],
+          [
+            124,
+            86
+          ]
+        ]
+      }
+    },
+    {
+      "check": "All PDF fonts embedded",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "all_automated_checks_pass": true,
+  "citation_command_count": 21,
+  "citation_numbering": {
+    "IEEEC57104": 1,
+    "IEC60599": 2,
+    "Ali2023ConventionalDGA": 3,
+    "Mirowski2012DGA": 4,
+    "Dladla2025SLR": 5,
+    "Wang2023Imbalanced": 6,
+    "Laburu2024Insights": 7,
+    "Guyon2003FS": 8,
+    "Breiman2001RF": 9,
+    "Lundberg2017SHAP": 10,
+    "Lundberg2020TreeSHAP": 11,
+    "Arlot2010CV": 12
+  },
+  "bibliography_metadata_scope": "Current records checked against unchanged verified bibliography; published [11] rechecked against publisher/indexed record. No direct Scopus verification.",
+  "nonfatal_template_warnings": {
+    "class_alias_warning": "requested ieeecolor, template provides IEEEtran",
+    "color_stack_warnings": 5,
+    "underfull_boxes": 7
+  },
+  "protected_original_files": 1929,
+  "original_research_changes": [],
+  "visual_review": "All eight pages manually inspected for this exact hash; no observed overlap or clipping. See visual_review.json.",
+  "limitations": [
+    "Author affiliation/correspondence information not supplied",
+    "Target journal requirements not supplied; no venue-specific page/word-limit certification",
+    "Dataset provenance/access and MLP historical/refit discrepancies retained",
+    "Cross-machine/further-fresh-install reproducibility untested; original full SHAP/additivity artifacts unavailable"
+  ]
+}

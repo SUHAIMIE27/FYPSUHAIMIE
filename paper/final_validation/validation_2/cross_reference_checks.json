@@ -1,0 +1,81 @@
+{
+  "PDF_sha256": "29c80d0265f4aec50f44739791a39fbf74b73648fec5cabbfff1dcfc79fd3b72",
+  "checks": [
+    {
+      "check": "Exact reference numbering [1] through [12], including published [11]",
+      "pass": true,
+      "detail": {
+        "IEEEC57104": 1,
+        "IEC60599": 2,
+        "Ali2023ConventionalDGA": 3,
+        "Mirowski2012DGA": 4,
+        "Dladla2025SLR": 5,
+        "Wang2023Imbalanced": 6,
+        "Laburu2024Insights": 7,
+        "Guyon2003FS": 8,
+        "Breiman2001RF": 9,
+        "Lundberg2017SHAP": 10,
+        "Lundberg2020TreeSHAP": 11,
+        "Arlot2010CV": 12
+      }
+    },
+    {
+      "check": "No unresolved citations/cross-references or LaTeX errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "All source cross-reference targets exist",
+      "pass": true,
+      "detail": {
+        "used": [
+          "fig:confusion",
+          "tab:conventional",
+          "tab:performance",
+          "tab:selection",
+          "tab:shap",
+          "tab:statistics"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "check": "All DOI/reference/repository/commit hyperlinks present",
+      "pass": true,
+      "detail": {
+        "required_destinations": [
+          "https://doi.org/10.1016/j.epsr.2022.109064",
+          "https://doi.org/10.1023/A:1010933404324",
+          "https://doi.org/10.1038/s42256-019-0138-9",
+          "https://doi.org/10.1049/rpg2.12733",
+          "https://doi.org/10.1109/IEEESTD.2019.8890040",
+          "https://doi.org/10.1109/TPWRD.2012.2197868",
+          "https://doi.org/10.1214/09-SS054",
+          "https://doi.org/10.3390/app15052395",
+          "https://doi.org/10.3390/en17122889",
+          "https://github.com/SUHAIMIE27/FYPSUHAIMIE",
+          "https://github.com/SUHAIMIE27/FYPSUHAIMIE/commit/72e6c4c63ca22243935be40a90bd9d2a85d17d9a",
+          "https://github.com/SUHAIMIE27/FYPSUHAIMIE/commit/772e0e5e6ce5beb6cd481d00d3c7c08c67db210c",
+          "https://jmlr.org/papers/v3/guyon03a.html",
+          "https://papers.nips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html",
+          "https://webstore.iec.ch/en/publication/66491"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "check": "Consistent visible page numbering",
+      "pass": true,
+      "detail": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ]
+}

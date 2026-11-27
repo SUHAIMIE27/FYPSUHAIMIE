@@ -1,0 +1,27 @@
+{
+  "reviewed_at_UTC": "2026-11-27T13:31:10.486986+00:00",
+  "PDF_sha256": "29c80d0265f4aec50f44739791a39fbf74b73648fec5cabbfff1dcfc79fd3b72",
+  "method": "Manual visual inspection of all eight 1400-pixel page renders, plus fresh glyph-bound and log checks; bounded human review, not a mathematical guarantee of all possible rendering defects.",
+  "all_eight_pages_reviewed": true,
+  "observed_overlap_or_clipping": false,
+  "page_notes": {
+    "1": "Title/author, exact revised abstract and index terms present; two columns and header readable; no observed overlaps/clipping.",
+    "2": "Motivation/contributions and dataset/methodology intact; equations (1) and (2) readable with correct bounds and numbering.",
+    "3": "Environment disclosure, equation (3), selection protocol and check_additivity=False limitation readable; no observed column collisions.",
+    "4": "All three MLP mean/SD records and fold-7/10 changes readable; selection/overlap/error discussion consistent; no observed overlaps.",
+    "5": "Table I complete across both columns; Tables II-IV and all 49 confusion cells/caption/axis labels readable and unclipped.",
+    "6": "Table V five SHAP entries and local examples readable; discussion begins in normal IEEE flow; no observed clipped content.",
+    "7": "Conclusion and corrected availability section complete; repository URL and commit labels readable; references [1]-[5] present.",
+    "8": "References [6]-[12] readable in two balanced columns; published Nature Machine Intelligence entry remains [11]; numbering consistent."
+  },
+  "render_hashes": {
+    "page-1.png": "5217a2c4b6b56b8da1f07f321b1239cb11a0582d4013498151e9f901bdccdfd9",
+    "page-2.png": "9dfcd500293cd9dcdf10089e2a9218fb84996a0d51927c4011477fc7f399110a",
+    "page-3.png": "e9a4555513ed86be1e342066e61382a27df13ddb852769e141a476561320d605",
+    "page-4.png": "60cb636278dde637c64e263b871271dfcc1ba08bde37b3d599ee3a539f312d3c",
+    "page-5.png": "b7cda0c3ede99fc23150abee9cacb18906324901f00dd7eea6a37ee25cc7854a",
+    "page-6.png": "df114b2c3d5dabe144a3c3954bf852672631a9385bf9e5e68277d5d3be839e34",
+    "page-7.png": "855f5555deac5fa9f1ab1f3bf1d9428ccd3489d96c443e0c228e7e9ed1379f0e",
+    "page-8.png": "2cb9d279e22b27e2cb8fca3ccb586d9b9602c0b3b3e746ff9b35ea4dc768beee"
+  }
+}

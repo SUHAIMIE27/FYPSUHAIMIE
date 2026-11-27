@@ -1,0 +1,15 @@
+{
+  "started_UTC": "2026-11-27T13:26:27.495025+00:00",
+  "command": [
+    "latexmk",
+    "-g",
+    "-pdf",
+    "./paper/main.tex"
+  ],
+  "exit_code": 0,
+  "seconds": 13.953,
+  "perl": "C:\\Program Files\\Git\\usr\\bin\\perl.EXE",
+  "scope": "Document build only; no experimental pipeline or thesis build",
+  "final_PDF": "C:\\Users\\USER\\IdeaProjects\\FYPSUHAIMIE\\writing\\FYP_Journal_Final_Submission.pdf",
+  "final_PDF_sha256": "29c80d0265f4aec50f44739791a39fbf74b73648fec5cabbfff1dcfc79fd3b72"
+}

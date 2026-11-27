@@ -1,0 +1,40 @@
+{
+  "validated_at_UTC": "2026-11-27T13:31:10.486986+00:00",
+  "PDF_sha256": "29c80d0265f4aec50f44739791a39fbf74b73648fec5cabbfff1dcfc79fd3b72",
+  "citation_commands": 21,
+  "cited_entries": 12,
+  "BibTeX_entries": 12,
+  "generated_entries": 12,
+  "numbering": {
+    "IEEEC57104": 1,
+    "IEC60599": 2,
+    "Ali2023ConventionalDGA": 3,
+    "Mirowski2012DGA": 4,
+    "Dladla2025SLR": 5,
+    "Wang2023Imbalanced": 6,
+    "Laburu2024Insights": 7,
+    "Guyon2003FS": 8,
+    "Breiman2001RF": 9,
+    "Lundberg2017SHAP": 10,
+    "Lundberg2020TreeSHAP": 11,
+    "Arlot2010CV": 12
+  },
+  "published_Tree_SHAP_number": 11,
+  "undefined_citations": 0,
+  "BibTeX_warnings": 0,
+  "metadata_scope": "Current records checked against unchanged verified bibliography; published [11] rechecked against publisher/indexed record. No direct Scopus verification.",
+  "published_reference_11": {
+    "authors_display": "S. M. Lundberg et al.",
+    "title": "From local explanations to global understanding with explainable AI for trees",
+    "journal": "Nature Machine Intelligence",
+    "volume": "2",
+    "number": "1",
+    "pages": "56-67",
+    "year": "2020",
+    "doi": "10.1038/s42256-019-0138-9",
+    "publisher": "https://www.nature.com/articles/s42256-019-0138-9",
+    "metadata_crosscheck": "https://pubmed.ncbi.nlm.nih.gov/32607472/"
+  },
+  "no_direct_Scopus_verification_claimed": true,
+  "fresh_review_scope": "All current citation-bearing source text and generated bibliography reread. Entries [1]-[10] and [12] retain verified metadata; DOI hyperlink fields were added. Published [11] checked against publisher/indexed record. No exhaustive retraction/index certification."
+}

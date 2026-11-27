@@ -1,0 +1,241 @@
+{
+  "reviewed_at_UTC": "2026-11-27T13:57:47.037351+00:00",
+  "authorization": "Author confirmed final PDF review and lecturer submission, and authorized exact final journal commit and normal main push.",
+  "submitted_PDF_sha256": "29c80d0265f4aec50f44739791a39fbf74b73648fec5cabbfff1dcfc79fd3b72",
+  "submitted_PDF": "writing/FYP_Journal_Final_Submission.pdf",
+  "source_built_PDF": "paper/main.pdf",
+  "compilation_source_matches_submitted_artifact": true,
+  "source_integrity": [
+    {
+      "path": "paper/main.tex",
+      "validated_build_input_sha256": "2936e3bb1797c8d50b9fc481060c5d1f5cfb20a8d44687a9c713655683699f4d",
+      "committed_blob_sha256": "2936e3bb1797c8d50b9fc481060c5d1f5cfb20a8d44687a9c713655683699f4d",
+      "canonical_sha256": "2936e3bb1797c8d50b9fc481060c5d1f5cfb20a8d44687a9c713655683699f4d",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/section_abstract.tex",
+      "validated_build_input_sha256": "fc5289a3346d8402994d8fd3f05fca244386dd7bf3a78873f9b3ca855ba3eb5d",
+      "committed_blob_sha256": "207f352812837879b63263268a29500da9d43bc90500afa9fe1a2bb938b23971",
+      "canonical_sha256": "207f352812837879b63263268a29500da9d43bc90500afa9fe1a2bb938b23971",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/section_availability.tex",
+      "validated_build_input_sha256": "a3334653aedc786b5d1a24f0fdb11f69948380b6889ac631b67105130d9100f5",
+      "committed_blob_sha256": "a3334653aedc786b5d1a24f0fdb11f69948380b6889ac631b67105130d9100f5",
+      "canonical_sha256": "a3334653aedc786b5d1a24f0fdb11f69948380b6889ac631b67105130d9100f5",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/section_conclusion.tex",
+      "validated_build_input_sha256": "2ac981e1adcecfed19044fb2926b056dc7aec146bacc437652e1432ecba28bb8",
+      "committed_blob_sha256": "2ac981e1adcecfed19044fb2926b056dc7aec146bacc437652e1432ecba28bb8",
+      "canonical_sha256": "2ac981e1adcecfed19044fb2926b056dc7aec146bacc437652e1432ecba28bb8",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/section_discussion.tex",
+      "validated_build_input_sha256": "d94aa9b2a814ee79e22b879c991b7ff93e946fbad7e6cb080c16879ff29122b2",
+      "committed_blob_sha256": "20bce466a07eb7d0aa8b26d837967edd646b82a6b2c74dabdb4e237fbfd7d034",
+      "canonical_sha256": "20bce466a07eb7d0aa8b26d837967edd646b82a6b2c74dabdb4e237fbfd7d034",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/section_introduction.tex",
+      "validated_build_input_sha256": "7a5ad1f5d94eddc2e074b7fd243257cd6d9251df1b7dc934ff78cbb317ff69ba",
+      "committed_blob_sha256": "7a5ad1f5d94eddc2e074b7fd243257cd6d9251df1b7dc934ff78cbb317ff69ba",
+      "canonical_sha256": "7a5ad1f5d94eddc2e074b7fd243257cd6d9251df1b7dc934ff78cbb317ff69ba",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/section_methods.tex",
+      "validated_build_input_sha256": "635395cff2ecba74cc64710c35e42547b916bc8a0b86f761af717b0c0b81a408",
+      "committed_blob_sha256": "384956c905316490acf15a8b2e72462b07bb90038f899625923a099e012ae209",
+      "canonical_sha256": "384956c905316490acf15a8b2e72462b07bb90038f899625923a099e012ae209",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/section_results.tex",
+      "validated_build_input_sha256": "3edbb000105d9a940cfe2a6d5bfe61e395e1fb85c6e6d3282276fbf51cfc736a",
+      "committed_blob_sha256": "c14b0069056c1e9953b1a7975b5b2755fe77995b799898bff3b0df84a9187f2e",
+      "canonical_sha256": "c14b0069056c1e9953b1a7975b5b2755fe77995b799898bff3b0df84a9187f2e",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/refs.bib",
+      "validated_build_input_sha256": "83e502b2b6faeb6901204b765a266d50d8c759dfecf3d1142426a3da39c2887e",
+      "committed_blob_sha256": "83e502b2b6faeb6901204b765a266d50d8c759dfecf3d1142426a3da39c2887e",
+      "canonical_sha256": "83e502b2b6faeb6901204b765a266d50d8c759dfecf3d1142426a3da39c2887e",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/IEEEtran.bst",
+      "validated_build_input_sha256": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
+      "committed_blob_sha256": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
+      "canonical_sha256": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/ieeecolor.cls",
+      "validated_build_input_sha256": "c7487d9130b5617874f8933911727834235855c9115d43e0589edc9c9dadedbb",
+      "committed_blob_sha256": "c7487d9130b5617874f8933911727834235855c9115d43e0589edc9c9dadedbb",
+      "canonical_sha256": "c7487d9130b5617874f8933911727834235855c9115d43e0589edc9c9dadedbb",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/generic.sty",
+      "validated_build_input_sha256": "d9a5538427803ad2f6e3059acfe72b24ee93392b4c40ac7c22d34dfd3c843b30",
+      "committed_blob_sha256": "d9a5538427803ad2f6e3059acfe72b24ee93392b4c40ac7c22d34dfd3c843b30",
+      "canonical_sha256": "d9a5538427803ad2f6e3059acfe72b24ee93392b4c40ac7c22d34dfd3c843b30",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/paper_header.sty",
+      "validated_build_input_sha256": "6e82d63111c4567d251ae777e03e06ba396df3b32217a356146000b880ac5d9b",
+      "committed_blob_sha256": "6e82d63111c4567d251ae777e03e06ba396df3b32217a356146000b880ac5d9b",
+      "canonical_sha256": "6e82d63111c4567d251ae777e03e06ba396df3b32217a356146000b880ac5d9b",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/build_final_submission.py",
+      "validated_build_input_sha256": "c4742ad8f7dca372c31f2d32b3260d77c18a19e31654981a4de09a07a7e98fbc",
+      "committed_blob_sha256": "c4742ad8f7dca372c31f2d32b3260d77c18a19e31654981a4de09a07a7e98fbc",
+      "canonical_sha256": "c4742ad8f7dca372c31f2d32b3260d77c18a19e31654981a4de09a07a7e98fbc",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/validate_final_submission.py",
+      "validated_build_input_sha256": "29c02528754dd1598c3f1f3bbeb10a58a897d86c062ef0c50af2c5dc33269992",
+      "committed_blob_sha256": "29c02528754dd1598c3f1f3bbeb10a58a897d86c062ef0c50af2c5dc33269992",
+      "canonical_sha256": "29c02528754dd1598c3f1f3bbeb10a58a897d86c062ef0c50af2c5dc33269992",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": ".latexmkrc",
+      "validated_build_input_sha256": "332adf46b75866f3b88c3422d80a06a33ee4996d4724d5e384670ad0a5f59ef3",
+      "committed_blob_sha256": "332adf46b75866f3b88c3422d80a06a33ee4996d4724d5e384670ad0a5f59ef3",
+      "canonical_sha256": "332adf46b75866f3b88c3422d80a06a33ee4996d4724d5e384670ad0a5f59ef3",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/tables/conventional.tex",
+      "validated_build_input_sha256": "3e849a387ba07a443b93fcea0bcbd5d52f2ecb0060dbab3ad3762a9ed69f2634",
+      "committed_blob_sha256": "eef43fbe1801b0e50e02162bcc56cb1df06e2f70d4285ccddec70bca182c7740",
+      "canonical_sha256": "eef43fbe1801b0e50e02162bcc56cb1df06e2f70d4285ccddec70bca182c7740",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/tables/performance.tex",
+      "validated_build_input_sha256": "f4eafc5f0e808f41b47d5267cf03a9fdf854009b29d3ad2e7e37495c77012848",
+      "committed_blob_sha256": "2ec23ca8082741db88976dcc3c939624cfc91c639f6ae0c60c420f46ee4f411b",
+      "canonical_sha256": "2ec23ca8082741db88976dcc3c939624cfc91c639f6ae0c60c420f46ee4f411b",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/tables/selection.tex",
+      "validated_build_input_sha256": "05a7dbc4af448cd8372bcff2190a5551434accf0149502db070a5f4288c10ecb",
+      "committed_blob_sha256": "9e3dd02175029f019b732f8e86e129bee6d26c42b5a732bdca37713ee63988d7",
+      "canonical_sha256": "9e3dd02175029f019b732f8e86e129bee6d26c42b5a732bdca37713ee63988d7",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/tables/shap.tex",
+      "validated_build_input_sha256": "33efd989d40711c8c2c580e5955128604fd2f632586facb23358cf9ff8a06379",
+      "committed_blob_sha256": "33efd989d40711c8c2c580e5955128604fd2f632586facb23358cf9ff8a06379",
+      "canonical_sha256": "33efd989d40711c8c2c580e5955128604fd2f632586facb23358cf9ff8a06379",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/tables/statistics.tex",
+      "validated_build_input_sha256": "d1529977d0eb43c08792b3df0478e422070df00626c70640e6c020770c0ab018",
+      "committed_blob_sha256": "d92bd7d94a85c393be5cde557ee57b5409b1bc7f8956cc0b3592dfe15582d1cd",
+      "canonical_sha256": "d92bd7d94a85c393be5cde557ee57b5409b1bc7f8956cc0b3592dfe15582d1cd",
+      "identity_policy": "text CRLF-to-LF only",
+      "matches": true
+    },
+    {
+      "path": "paper/figures/confusion_matrix.pdf",
+      "validated_build_input_sha256": "83ea09228f1e5d7c8380b428b65a6a69965e84fdd8081f580f56289db5c01450",
+      "committed_blob_sha256": "83ea09228f1e5d7c8380b428b65a6a69965e84fdd8081f580f56289db5c01450",
+      "canonical_sha256": "83ea09228f1e5d7c8380b428b65a6a69965e84fdd8081f580f56289db5c01450",
+      "identity_policy": "strict binary bytes",
+      "matches": true
+    },
+    {
+      "path": "paper/figures/confusion_matrix.png",
+      "validated_build_input_sha256": "1e4e2f57afe16094d3b3326d591296df0d4f584a88314e0adc9d3216d42980ae",
+      "committed_blob_sha256": "1e4e2f57afe16094d3b3326d591296df0d4f584a88314e0adc9d3216d42980ae",
+      "canonical_sha256": "1e4e2f57afe16094d3b3326d591296df0d4f584a88314e0adc9d3216d42980ae",
+      "identity_policy": "strict binary bytes",
+      "matches": true
+    }
+  ],
+  "approved_paths": [
+    ".gitignore",
+    "paper/FINAL_SUBMISSION_BUILD.md",
+    "paper/build_final_submission.py",
+    "paper/citation_report.md",
+    "paper/final_validation/AMENDMENTS.md",
+    "paper/final_validation/FINAL_JOURNAL_VALIDATION_REPORT.md",
+    "paper/final_validation/FYP_Journal_Final_Submission.sha256",
+    "paper/final_validation/PUBLICATION_README.md",
+    "paper/final_validation/citation_report.md",
+    "paper/final_validation/final_build.json",
+    "paper/final_validation/publication_manifest.json",
+    "paper/final_validation/validation_2/checks.json",
+    "paper/final_validation/validation_2/citation_review.json",
+    "paper/final_validation/validation_2/cross_reference_checks.json",
+    "paper/final_validation/validation_2/fonts.txt",
+    "paper/final_validation/validation_2/hyperlinks.txt",
+    "paper/final_validation/validation_2/layout_checks.json",
+    "paper/final_validation/validation_2/pdf_raw.txt",
+    "paper/final_validation/validation_2/pdf_text.txt",
+    "paper/final_validation/validation_2/pdfinfo.txt",
+    "paper/final_validation/validation_2/source_manifest.json",
+    "paper/final_validation/validation_2/table_I_comparison.json",
+    "paper/final_validation/validation_2/visual_review.json",
+    "paper/final_validation/visuals_report.md",
+    "paper/main.pdf",
+    "paper/main.tex",
+    "paper/refs.bib",
+    "paper/report.md",
+    "paper/section_abstract.tex",
+    "paper/section_availability.tex",
+    "paper/section_conclusion.tex",
+    "paper/section_discussion.tex",
+    "paper/section_introduction.tex",
+    "paper/section_methods.tex",
+    "paper/section_results.tex",
+    "paper/validate_final_submission.py",
+    "paper/visuals_report.md",
+    "writing/FYP_Journal_Final_Submission.pdf"
+  ],
+  "protected_original_files_checked": 1929,
+  "protected_original_changes": [],
+  "publication_did_not_rebuild_or_edit_manuscript": true,
+  "experiments_rerun": false,
+  "excluded": "Superseded PDF; private datasets/case figures; environments; caches; unrelated thesis/template files; compiler scratch; old validations; page renders; ZIP archives.",
+  "history_note": "Frozen build and validation records describe their actual pre-publication checks; no old validation hash was replaced.",
+  "commit_message": "Finalize FYP journal manuscript and validation records"
+}
