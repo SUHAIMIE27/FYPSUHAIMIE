@@ -1,0 +1,15 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Feature selection size and within-method stability.}
+\label{tab:ch4:stability}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Features (mean $\pm$ SD) & Range & $\overline{J}$ & Core & Union \\
+\midrule
+FeatureWiz & 96.1 $\pm$ 3.84 & 92--104 & 0.3946 & 16 & 228 \\
+MLJAR & 166.4 $\pm$ 101.97 & 16--264 & 0.2123 & 6 & 493 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\begin{minipage}{0.98\linewidth}\footnotesize Core is the intersection across all ten folds. The Jaccard mean uses all 45 distinct fold pairs; selected-feature SD is the sample SD.\end{minipage}
+\end{table}

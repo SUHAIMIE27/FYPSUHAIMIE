@@ -1,0 +1,5 @@
+# Canonical LF source; source checks normalize LF/CRLF without changing code.
+# This does not make the private CSV eligible for publication (.gitignore excludes it).
+/src/*.py text eol=lf
+/data/*.csv -text
+/reference_outputs/** -text

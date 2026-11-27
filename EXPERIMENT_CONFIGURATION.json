@@ -1,0 +1,66 @@
+{
+  "purpose": "Documentation of unchanged scientific settings; this JSON does not override the original scripts",
+  "cross_validation": {
+    "folds": 10,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "features": {
+    "A1": 5,
+    "A2": 8,
+    "A3": 14,
+    "A4": 651,
+    "safe_division_epsilon": 1e-08
+  },
+  "random_forest": {
+    "n_estimators": 300,
+    "random_state": 42
+  },
+  "decision_tree": {
+    "random_state": 42
+  },
+  "svm": {
+    "kernel": "rbf",
+    "scaling": "StandardScaler fitted inside training pipeline"
+  },
+  "knn": {
+    "neighbors": 5,
+    "scaling": "StandardScaler fitted inside training pipeline"
+  },
+  "mlp": {
+    "hidden_layer_sizes": [
+      100
+    ],
+    "max_iter": 3000,
+    "random_state": 42,
+    "scaling": "StandardScaler fitted inside training pipeline"
+  },
+  "featurewiz": {
+    "feature_engg": "",
+    "transform_target": false,
+    "fit_scope": "outer training only"
+  },
+  "mljar": {
+    "time_limit_seconds_per_outer_fold": 10000,
+    "internal_train_ratio": 0.8,
+    "internal_random_seed": 42,
+    "algorithms": [
+      "Random Forest",
+      "Extra Trees",
+      "Xgboost",
+      "LightGBM"
+    ],
+    "features_selection": true,
+    "golden_features": false,
+    "kmeans_features": false,
+    "train_ensemble": false,
+    "stack_models": false,
+    "boost_on_errors": false
+  },
+  "aggregation": {
+    "fold_mean": "arithmetic",
+    "fold_SD_ddof": 1,
+    "macro_metrics": "equal weight per class",
+    "zero_division": 0
+  }
+}

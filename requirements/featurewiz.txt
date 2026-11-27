@@ -1,0 +1,21 @@
+# CPython 3.12.10; stages 10-11. Install the reviewed metadata-repaired
+# XGBoost 1.7.6 wheel in the SAME pip command; see prepare_xgboost_wheel.py.
+# FeatureWiz itself declares TensorFlow/Jupyter dependencies; they are not
+# discretionary notebook tools added by this project.
+numpy==1.26.4
+pandas==3.0.6
+scipy==1.17.1
+scikit-learn==1.5.2
+featurewiz==0.6.1
+lazytransform==1.18
+category-encoders==2.6.3
+xgboost==1.7.6
+lightgbm==4.7.0
+tensorflow==2.21.0
+# Runtime import constraints: PyArrow 26 requires NumPy >=2 while FeatureWiz
+# requires NumPy <2. These are the observed compatible research versions.
+pyarrow==25.0.1
+dask==2026.8.0
+distributed==2026.8.0
+joblib==1.6.0
+threadpoolctl==3.7.0

@@ -366,20 +366,24 @@
 
     \pengesahantesis
 
-    \declarationpage
+    \phantomsection
     \addcontentsline{toc}{chapter}{DECLARATION OF THESIS}
+    \declarationpage
 
     % \approvalpage
     % \addcontentsline{toc}{chapter}{APPROVAL PAGE}
 
-    \testabstract
+    \phantomsection
     \addcontentsline{toc}{chapter}{ABSTRACT}
+    \testabstract
 
-    \abstractMalayu
+    \phantomsection
     \addcontentsline{toc}{chapter}{ABSTRAK}
+    \abstractMalayu
 
-    \Acknowledgment
+    \phantomsection
     \addcontentsline{toc}{chapter}{ACKNOWLEDGMENT}
+    \Acknowledgment
 }
 
 % APID reduced front matter
@@ -415,8 +419,10 @@
         BORANG PENGESAHAN STATUS TESIS         % Page title in Malay
     \end{center}
     \begin{flushleft}
-        \raisebox{0.5\parskip}{Judul Tesis} \hspace{0.5cm}\framebox[11.5cm]{\parbox[c]{11cm}{%
-            \uppercase\expandafter{\@title}}} \par % Thesis title in uppercase, framed
+        \noindent\begin{tabularx}{\linewidth}{@{}l@{\hspace{0.5cm}}X@{}}
+            Judul Tesis & \fbox{\parbox[c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule-1em\relax}{%
+                \uppercase\expandafter{\@title}}}\\
+        \end{tabularx}\par % Thesis title in uppercase, framed
 
         Saya \rlap{\rule[-0.5mm]{0.98\textwidth}{.4pt}\hss}\hskip4cm \uppercase\expandafter{\@author} % Author name with rule above
 
@@ -446,11 +452,11 @@
             \par}
 
         \vskip0.4cm
-        \begin{tabular}{@{\vspace{-2mm}}l @{\vspace{-2mm}}l}
+        \begin{tabularx}{\linewidth}{@{}X X@{}}
             \hfill                           & Disahkan Oleh:                           \\ % "Verified By"
             \authorsignature                 & \raisebox{6.8mm}{\pustakawansignaturepengesahan}\\ % Author signature & 
             Tarikh:                 & \raisebox{2mm}{\supervisorsignaturepengesahan}\\ % Author signature & Supervisor signature
-        \end{tabular}\\
+        \end{tabularx}\\
         \setlength{\parindent}{\myparagraphindent} % Reset paragraph indent
         \vfill
     \end{flushleft}
@@ -525,8 +531,10 @@
     \end{center}
     \vspace{0.5cm}
     \begin{flushleft}
-        \raisebox{0.5\parskip}{Title of thesis} \hspace{0.5cm}\framebox[11.5cm]{\parbox[c]{11cm}{%
-            \uppercase\expandafter{\@title}}} \par % Thesis title framed
+        \noindent\begin{tabularx}{\linewidth}{@{}l@{\hspace{0.5cm}}X@{}}
+            Title of thesis & \fbox{\parbox[c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule-1em\relax}{%
+                \uppercase\expandafter{\@title}}}\\
+        \end{tabularx}\par % Thesis title framed
         \vspace{1cm}
         I \rlap{\rule[-0.5mm]{0.98\textwidth}{.4pt}\hss} \hspace{1in}\uppercase\expandafter{\@author}\end{flushleft} % Author name with rule above
     \vskip 0.15in
@@ -547,7 +555,7 @@
 
     \noindent
     \begin{minipage}{\linewidth}
-        \today \hfill \makebox[0pt][r]{\raisebox{0ex}{\authorsignature}} % Date and Author signature
+        \today\hfill\begin{minipage}[b]{0.48\linewidth}\authorsignature\end{minipage} % Date and Author signature
     \end{minipage}
     \newpage
 }
@@ -555,11 +563,11 @@
 %%% --- Author Signature, Supervisor Signatures, Librarian Signature ------------
 
 \def\authorsignature{%
-    \begin{minipage}{3in}
+    \begin{minipage}[t]{\linewidth}
         \vspace{\signaturespace}
-        \shortstack[l]{\rule[-0.5mm]{2.5in}{.4pt}\\
-            \@author} \\ % Author name
-        Matric No: \@matricno\\ % Matric number label
+        \rule[-0.5mm]{0.95\linewidth}{.4pt}\par
+        \raggedright\@author\par
+        Matric No: \@matricno
     \end{minipage}
 }
 
@@ -575,21 +583,19 @@
 }
 
 \long\def\supervisorsignaturepengesahan{%
-    \begin{minipage}{3in}
+    \begin{minipage}[t]{\linewidth}
         \vspace{\signaturespace}
-        \shortstack[l]{\rule[-0.5mm]{2.5in}{.4pt}\\
-            (\@mainsupervisor)\\ % Supervisor name in parenthesis
-            Penyelia Utama} \\ % "Main Supervisor" (Malay)
-    \end{minipage}
+        \rule[-0.5mm]{0.95\linewidth}{.4pt}\par
+        \raggedright (\@mainsupervisor)\par Penyelia Utama
+    \end{minipage}%
 }
 
-
 \long\def\pustakawansignaturepengesahan{%
-    \begin{minipage}{3in}
+    \begin{minipage}[t]{\linewidth}
         \vspace{\signaturespace}
-        \shortstack[l]{\rule[-0.5mm]{2.5in}{.4pt}\\
-            (Tandatangan Pustakawan)}
-    \end{minipage}
+        \rule[-0.5mm]{0.95\linewidth}{.4pt}\par
+        \raggedright (Tandatangan Pustakawan)
+    \end{minipage}%
 }
 
 \long\def\pustakawansignature{%
@@ -746,8 +752,13 @@
 
     \phantomsection
     \addcontentsline{toc}{chapter}{LIST OF ABBREVIATIONS} % Add List of Abbreviations to ToC
+    \begingroup
+    % listofsymbols reserves 16pt in its description-width calculation.
+    \setlength{\symindent}{16pt}
     \listofsubscripts % Generate List of Subscripts (if used by listofsymbols)
-    \listofsymbols  % Generate List of Symbols/Abbreviations
+    % No separate symbol definitions are used in this manuscript.
+    % \listofsymbols
+    \endgroup
 
     \clearpage%\clearemptydoublepage
     \pagenumbering{arabic} % Arabic page numbering for main content
@@ -791,6 +802,8 @@
 
 % Define custom bibliography heading style
 \defbibheading{mybibheading}[\bibname]{%
+    \phantomsection
+    \addcontentsline{toc}{chapter}{BIBLIOGRAPHY}
     \centering
     \fontsize{14pt}{16.8pt}\selectfont % 14pt font size, 1.2 line spacing
     \textbf{#1} % Bold bibliography heading title (\bibname = "References")
@@ -811,7 +824,6 @@
         \smallskip
         \printbibliography[heading=mybibheading, title=BIBLIOGRAPHY] % Print bibliography with custom heading
     \end{singlespace}
-    \addcontentsline{toc}{chapter}{BIBLIOGRAPHY} % Add bibliography to Table of Contents
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

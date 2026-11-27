@@ -1,0 +1,120 @@
+{
+  "created": "2026-11-27T08:06:57.612309+00:00",
+  "scope": "Scientific source identity and exact private input identity; no input records included",
+  "scientific_sources": [
+    {
+      "path": "src/01_dataset_audit.py",
+      "sha256_original_bytes": "2437952e0e6bc1ec27d50c01ede697cff2c01a577be47f0a8e13f32d28d42613",
+      "sha256_normalized_lf": "0f844b0cd4d4a17d28b0154359f886185dc6f5e332fc9e1f1d0b053807070110"
+    },
+    {
+      "path": "src/02_fault_ontology.py",
+      "sha256_original_bytes": "4c523a6253bff035c2b23b1e78d69b86d3ef958d66ec7b7039cf1cdfe80e4bac",
+      "sha256_normalized_lf": "7bf0f8a0f2c236347afae2e574684610f3333fdc4d01c8e4e4e9df174e9321e0"
+    },
+    {
+      "path": "src/03_baseline_models.py",
+      "sha256_original_bytes": "98a1013eb2a4e14ef5ff41e08655ae7f0c492db1f2525340a9f8b2c5e47f6aa5",
+      "sha256_normalized_lf": "4b49086ac26c580b98cddcb3bd955676eed2af47b5921845505cb2816a123914"
+    },
+    {
+      "path": "src/04_a1_diagnostics.py",
+      "sha256_original_bytes": "0fba7c0a3079d81b1c22a453e42b673e8ea48002626405811382823d20966a02",
+      "sha256_normalized_lf": "64a63826a883a60806896805d90ec2a63744b6c5263fce2da8436a77ec0c1bb0"
+    },
+    {
+      "path": "src/05_a2_raw_plus_ratios.py",
+      "sha256_original_bytes": "1dcfc5a75e052ce6291531272775dfb54aa080a9a600431c577fa423c3ab5778",
+      "sha256_normalized_lf": "20515bd1b782a4f833c349e3e0cc84e9fb956010366496e29788605e700dffac"
+    },
+    {
+      "path": "src/06_a2_diagnostics.py",
+      "sha256_original_bytes": "ab572449b9c5b1bb1b5e172b22fce5e617597888b461ee6af6df37476e5e164c",
+      "sha256_normalized_lf": "061155657f677b76189b3648f3b554431aee28af759b43245436c8c6d9d20580"
+    },
+    {
+      "path": "src/07_a3_physical_features.py",
+      "sha256_original_bytes": "f760bb2f16e9cab25207f784e1d8cfa771477796171b041965f973c0907d3da2",
+      "sha256_normalized_lf": "59d2eaf2bb13fed5ffa406a47ba29f5d308e9071efb26ea1438b030bfe1a3c1a"
+    },
+    {
+      "path": "src/08_a3_diagnostics.py",
+      "sha256_original_bytes": "917c68f39d14d83ab9205598e5c227ab7083a880a23772da58e7c99e078791c8",
+      "sha256_normalized_lf": "f05f32a4f0c0bec34e4b3e6ded42da813f23d06870d3810fc08696aa3c3fa059"
+    },
+    {
+      "path": "src/09_a4_feature_expansion.py",
+      "sha256_original_bytes": "622d59c1f4acf22d58ab03ff266f8bf10a2590514adeb5215879dd45bccaca20",
+      "sha256_normalized_lf": "53496bd561f09ec5840f59e340c328f964cf28ef55bc3a80fd68fb15182e1cd5"
+    },
+    {
+      "path": "src/10_featurewiz_smoke_test.py",
+      "sha256_original_bytes": "063d7e0dd7548c1585cc2eccaeb619b64bb0917d6b741230c238a6e2d2adc478",
+      "sha256_normalized_lf": "7b4f352eb08b98682c675b8fb2adc539142a13e0d5e9b612d3016cab589c44a4"
+    },
+    {
+      "path": "src/11_a5_featurewiz_nested_cv.py",
+      "sha256_original_bytes": "c21aabeba92f2c64c4a17146aeb80354dc3fdb46615b3e4639b84c7986ed447a",
+      "sha256_normalized_lf": "1230bfc1eed0fe6d9171a295ad1e440949fdf340edfc4d78a57e10437fe6aa50"
+    },
+    {
+      "path": "src/12_mljar_smoke_test.py",
+      "sha256_original_bytes": "7a4254ca3ea3afcd3a157174d45a6b942a70d5cf742ff20adb856300b9993ce5",
+      "sha256_normalized_lf": "f5a906b47e396111f8c963671fd20ef874883f51f0cc90467946b4e8b180713d"
+    },
+    {
+      "path": "src/13_a5_mljar_nested_cv.py",
+      "sha256_original_bytes": "5fc308aef39b8113cef63c1eff6f1384401bc898185ada80c0f34b0724d35028",
+      "sha256_normalized_lf": "d1d49613e71243389eea2b58451a2783100298e84d175ebe1c5cda0d0330edb9"
+    },
+    {
+      "path": "src/14_statistical_comparison.py",
+      "sha256_original_bytes": "5ddd16558ce5d36c9d32a481ec213f5bdfdd45287b9afd80f3674f3187fa8c09",
+      "sha256_normalized_lf": "8d0fb41988bba9fb1359292d6d4a7b3cf1c59a742a696a13d76e9e8a7cee152e"
+    },
+    {
+      "path": "src/15_featurewiz_rf_diagnostics.py",
+      "sha256_original_bytes": "e4ced0973833b8e0c4c3bdc82c792be809fc275a835a33c3df53641624d86e29",
+      "sha256_normalized_lf": "4bc44c9a793f62894f2ff46686dc50b98c1d779915c27ac0ffda04a4332e7fc1"
+    },
+    {
+      "path": "src/16_featurewiz_rf_shap.py",
+      "sha256_original_bytes": "a9c4ccfe1dee4e7e970ae14c8dc85beb66a9925b455290cf88c682851a20ac11",
+      "sha256_normalized_lf": "0f7e73eb0eb6f05a40af338091600159c54398d2a3f217670f8f230c4cc5ad29"
+    },
+    {
+      "path": "src/17_duval_triangle1_comparison.py",
+      "sha256_original_bytes": "462966e853093c8364df02a1bd25e06a748d0a57e90f2eb40d387286a8c0c04a",
+      "sha256_normalized_lf": "4a12ce8162b38fef092cd742f257ef0d0631fce97426d837e1d5d6fa341740f7"
+    },
+    {
+      "path": "src/18_rogers_ratio_comparison.py",
+      "sha256_original_bytes": "20d04feddf63d2d8ee5c41fb720a9df20600c8408faba5fd19258a9046dabfcc",
+      "sha256_normalized_lf": "3284b6276e5a5db2a6c3a157c35e328fa9361e68161ce259343ed3d03a7d7033"
+    },
+    {
+      "path": "src/19_iec60599_comparison.py",
+      "sha256_original_bytes": "5e7bcebeb344f1502e1ae70b5e2b99b39eb600945b114deeaa50dee21d2e4cda",
+      "sha256_normalized_lf": "2bda5bb78553d4fc44f90b07aa73655dc56566f6cdb8c1092cf573e303c801c2"
+    },
+    {
+      "path": "src/20_conventional_statistical_comparison.py",
+      "sha256_original_bytes": "d0b157f71bd009ebb6521e36271dcbc710f9079c4182e30d2d1bc019dc017665",
+      "sha256_normalized_lf": "613c564fd5deff1c77c758ab0dfff26e48c51fdcf3e5483e6fe09a25a20d54da"
+    },
+    {
+      "path": "src/21_feature_selection_stability.py",
+      "sha256_original_bytes": "fc8d68d6bdb7209c24cee0cde49b74a7293f4490289aebf756b803f515456818",
+      "sha256_normalized_lf": "42b8132fb55b5d262508ae35e22856e07a72c35be73703f3854448d596fa6116"
+    },
+    {
+      "path": "src/22_final_results_summary.py",
+      "sha256_original_bytes": "c6ca151a14435d90d973d939930bbde770e0f32b12eca156e8d054aec7a58634",
+      "sha256_normalized_lf": "d34bd916cd82dec30cc176a62ac12b6d1fec7ef2aaf757bd95735ff849574149"
+    }
+  ],
+  "dataset_sha256": "f3c573edeb4b7bff2deb09f07a9908333f2e4347b819c88db8834355d8c11ba0",
+  "dataset_included": false,
+  "dataset_distribution_decision": "User: permission unknown; exclude from GitHub",
+  "source_hash_policy": "Code hash normalizes CRLF to LF only; original-byte hashes retained as provenance. Dataset SHA remains strict."
+}

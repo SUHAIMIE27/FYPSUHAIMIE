@@ -1,0 +1,65 @@
+﻿\section{Machine Learning Classification Performance}
+\label{sec:ch4:performance}
+
+Classification results address the objectives of evaluating machine learning models and examining feature representations. The five classifiers were Random Forest, SVM with a radial basis function kernel (SVM-RBF), Decision Tree, k-nearest neighbours (kNN), and a multilayer perceptron (MLP). Evaluation used ten shuffled stratified folds with random state 42. Random Forest used 300 trees; SVM-RBF, kNN and MLP used scaling fitted within their model pipelines, and A5 selection used only outer training data. Aggregate scores are followed by paired comparisons, per-class errors and comparisons with implemented conventional diagnoses. These are within-dataset estimates; no independent external test set was available in the saved experiments.
+
+Tables~\ref{tab:ch4:perf1}--\ref{tab:ch4:perf6} reproduce all 30 classifier--representation combinations in the final workbook. Accuracy is the proportion of correctly classified records, whereas macro-F1 averages the seven class-specific F1 scores equally. Each reported mean is the arithmetic average of ten fold scores and each accompanying standard deviation uses the sample convention. Standard deviations describe fold variability and are not confidence intervals. Figure~\ref{fig:ch4:performance} summarizes the macro-F1 pattern.
+
+\input{chapter4/tables/performance_1}
+\input{chapter4/tables/performance_2}
+\input{chapter4/tables/performance_3}
+\input{chapter4/tables/performance_4}
+\input{chapter4/tables/performance_5}
+\input{chapter4/tables/performance_6}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{chapter4/figures/performance_comparison.pdf}
+\caption{Mean macro-F1 for each saved classifier--representation combination. Lines connect representations to aid comparison; they do not imply interpolation or a continuous experimental variable.}
+\label{fig:ch4:performance}
+\end{figure}
+
+Random Forest had the highest mean macro-F1 within every representation. Its best observed configuration, FeatureWiz--Random Forest, achieved mean macro-F1 0.7795 and mean accuracy 0.8568. Relative to A4 Random Forest, its mean macro-F1 increase was only 0.002170. MLJAR--Random Forest gave comparable descriptive results with a larger average subset. These findings support FeatureWiz--Random Forest as the configuration used for the subsequent diagnostic and interpretation analyses, while leaving the strength of its advantage subject to the paired comparisons below.
+
+The response to selection differed across classifiers. SVM-RBF improved from mean macro-F1 0.5690 with A4 to 0.6646 with FeatureWiz and 0.6285 with MLJAR. In contrast, MLP's best saved mean macro-F1, 0.7422, occurred with A3. Adding more candidate variables or selecting from A4 therefore did not produce a consistent improvement across all model types.
+
+\subsection{Paired comparisons and result provenance}
+
+Paired comparisons examine the statistical evidence accompanying the descriptive differences between expanded and selected representations. Matching-fold macro-F1 scores provide the basis for assessing those differences under the saved multiple-comparison correction. The results should be read alongside the provenance of the performance records, since agreement between original summaries and later fold-level analyses determines which comparisons can be interpreted together.
+
+\input{chapter4/tables/statistics}
+
+The saved analysis compared A4, FeatureWiz and MLJAR using paired fold macro-F1 scores. Table~\ref{tab:ch4:stats} presents the Random Forest subset of the Wilcoxon signed-rank results. All three Holm-adjusted $p$-values were 1.0000, so these comparisons did not establish an improvement at the 0.05 level. Failure to reject does not establish equivalence. The saved Holm correction covered 15 comparisons: three representation comparisons for each of five classifiers. It was not recalculated solely for the three displayed Random Forest rows.
+
+Across that full Wilcoxon family, the SVM-RBF comparison of A4 with FeatureWiz was significant after correction: the mean macro-F1 increase was 0.095594, the raw $p$-value was 0.001953 and the adjusted value was 0.029297. These fold-based tests remain exploratory because the training partitions overlap; they do not provide external validation or establish performance in a new equipment population.
+
+A provenance discrepancy was found for A4 MLP. The original performance summary and workbook report macro-F1 $0.725887\pm0.021831$, while the later saved A4 fold-level statistical rerun has mean 0.723461. The cause is not established by the saved files. The performance tables retain the original workbook values, and Table~\ref{tab:ch4:stats} uses only Random Forest comparisons, whose A4 means agree across the two records. No MLP significance claim is inferred by combining these distinct saved results.
+
+\subsection{Per-class performance and classification errors}
+
+Per-class evaluation examines how the selected FeatureWiz--Random Forest procedure performed across the reference categories, complementing the aggregate scores. Pooled held-out predictions provide the basis for the classification report and confusion matrix. The analysis considers class-specific precision, recall and F1, together with directional error counts, to identify differences in classification performance that an overall score alone may conceal.
+
+The saved FeatureWiz--Random Forest out-of-fold predictions contain one held-out prediction for each of the 1,962 observations. They include 1,681 correct predictions and 281 errors, giving pooled accuracy 0.856779 and pooled macro-F1 0.779761. These pooled metrics differ slightly from the arithmetic means of fold metrics because pooling and averaging are different aggregation procedures.
+
+\input{chapter4/tables/per_class}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{chapter4/figures/confusion_matrix.pdf}
+\caption{FeatureWiz--Random Forest confusion matrix pooled across held-out folds. Rows indicate reference classes and columns indicate predictions; cells contain record counts.}
+\label{fig:ch4:confusion}
+\end{figure}
+
+Normal and T3 had the highest class-specific F1 scores, 0.9582 and 0.9162, respectively. T1 had the lowest F1, 0.5641, and recall, 0.5140: only 55 of its 107 records were classified correctly. Its errors included 21 predictions of T3 and 13 of Normal. High overall accuracy therefore coexisted with appreciably weaker identification of T1.
+
+The largest directional confusion was D2 predicted as D1, with 56 cases, compared with 36 cases in the reverse direction. D2 recall was 0.7059, below D1 recall of 0.8095. These counts identify a practical limitation of the fitted classification procedure without establishing whether the errors arose from label uncertainty, overlapping gas profiles or another cause. The saved results do not independently resolve those alternatives.
+
+\subsection{Comparison with implemented conventional diagnoses}
+
+Comparisons with the implemented Duval Triangle 1, IEC 60599 and Rogers ratio scripts place the selected classifier's results alongside conventional diagnostic outputs. The analysis examines coverage and paired correctness on the cases resolved by each procedure, supplementing the machine learning evaluation. Differences in eligible records and class definitions are essential to reading the accuracy comparisons and associated tests. These results refer specifically to the rule implementations in the repository.
+
+\input{chapter4/tables/conventional}
+
+Duval and IEC were evaluated on non-Normal reference cases for which a six-fault diagnosis was resolved. Duval excluded 91 mixed/DT outputs from 1,255 fault cases; IEC excluded 94 ambiguous and 493 unresolved outputs. Rogers used all reference classes, collapsed D1 and D2 into a single Discharge category in both reference and model predictions, and resolved 615 of 1,962 records. Consequently, the rows of Table~\ref{tab:ch4:conventional} use different case sets and, for Rogers, a different class taxonomy. Their accuracies cannot be ranked as a common-cohort comparison.
+
+Within each matched, resolved subset, Random Forest accuracy was higher than the corresponding conventional implementation. The saved exact McNemar tests gave Holm-adjusted $p$-values of $1.257\times10^{-58}$ for Duval, $4.429\times10^{-39}$ for IEC and $6.375\times10^{-10}$ for Rogers. The correction covered these three tests. McNemar evaluates paired correctness, rather than macro-F1, and these findings apply to the resolved subsets only. They do not establish that unresolved cases were correctly diagnosed or that the scripts constitute independently validated implementations of the associated standards.

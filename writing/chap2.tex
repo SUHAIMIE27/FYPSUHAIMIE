@@ -1,195 +1,74 @@
 \chapter{Literature Review}
-This chapter reviews existing literature on dissolved gas analysis (DGA)
-for transformer fault classification using machine learning (ML) and
-explainable AI (XAI). Section\,2.1 introduces DGA and key gases (H$_2$,
-CH$_4$, C$_2$H$_6$, C$_2$H$_4$, C$_2$H$_2$, CO, CO$_2$) used to diagnose incipient faults.
-Section\,2.2 surveys traditional DGA interpretation methods (Key Gas,
-Dornenburg, Rogers, IEC ratios, Duval triangle/pentagon), noting their
-reliance on fixed thresholds/ratios and known limitations (conflicting
-diagnoses, inability to handle low gas levels). Section\,2.3 overviews
-ML's role: ML models can learn complex, nonlinear gas--fault
-relationships and improve accuracy over conventional rules, but they
-face challenges like limited data, class imbalance, and interpretability
-issues. Section\,2.4 covers DGA feature representations: raw gas
-concentrations, conventional gas ratios, and combined feature sets
-(e.g.~log-transformed or normalized values). It also discusses
-feature-selection approaches (filter/wrapper/embedded, RF importance,
-SHAP, PCA, genetic algorithms, mutual information, RFE) to identify
-informative DGA features. Section\,2.5 introduces each traditional ML
-classifier (SVM, Decision Tree, Random Forest, k-NN, Logistic
-Regression, Gradient Boosting, XGBoost) with definitions, DGA
-applications (many studies show RF and XGBoost excel), strengths, and
-limitations. Section\,2.6 examines data-related issues (small sample
-sizes, severe class imbalance, missing gas readings, inconsistent
-labeling) and appropriate evaluation metrics (accuracy, precision,
-recall, F1-score, macro-F1, confusion matrix, ROC/AUC). Section\,2.7
-describes XAI for transformer DGA, focusing on SHAP/TreeSHAP methods.
-Recent DGA studies applying SHAP are summarized, for example Tochukwu
-\emph{et al.} (2026) found that SHAP explanations confirmed that the ML
-model's behavior aligned with physical gas--fault relations, but early
-(moderate) faults remained hard to distinguish. Table~2.1--2.4 summarize
-conventional methods, feature types, ML algorithm performance
-comparisons, and XAI studies. The review identifies a research gap in
-systematically optimizing feature subsets per algorithm, rigorously
-comparing classifiers on common DGA datasets, and using XAI (SHAP) to
-explain the best model's decisions in transformer fault diagnosis.
-\section{2.1 Dissolved Gas Analysis (DGA) for
+This chapter reviews dissolved gas analysis (DGA), machine learning and model interpretation for transformer fault classification. Sections~\ref{dissolved-gas-analysis-dga-for-transformers} and~\ref{conventional-dga-interpretation-methods} introduce the gas measurements and conventional interpretation methods. Sections~\ref{machine-learning-in-dga-fault-classification}--\ref{machine-learning-classification-algorithms} review learned classification, feature representations and classifier families. Sections~\ref{data-challenges-and-evaluation-metrics} and~\ref{explainable-ai-xai-for-dga-fault-models} examine evaluation and explanation, followed by the study's research focus in Section~\ref{research-gap-and-chapter-summary}.
+
+The literature includes gases, models and evaluation tasks beyond those available in this project's experiments. Such background is distinguished from the five-gas, five-classifier procedure implemented in Chapter~\ref{chap:methodology}. Published metrics are reported only with an identifiable source and its evaluation context; values from different datasets or label schemes do not form a common benchmark.
+
+\section{Dissolved Gas Analysis (DGA) for
 Transformers}\label{dissolved-gas-analysis-dga-for-transformers}
 
-DGA is a standard tool for monitoring transformer health by measuring
-key gas concentrations dissolved in insulation oil. Under fault
-conditions (overheating or arcing), the oil and cellulose insulation
-decompose, generating combustible gases. The primary fault gases are
-hydrogen (H$_2$), methane (CH$_4$), ethane (C$_2$H$_6$), ethylene (C$_2$H$_4$), acetylene
-(C$_2$H$_2$), and the byproducts carbon monoxide (CO) and carbon dioxide
-(CO$_2$). IEEE C57.104-2019 and IEC 60599:2022 codify how these gas levels
-relate to fault types (thermal, electrical, partial discharge) and
-normal aging, but interpretation requires human expertise or
-supplementary methods. DGA thus provides early warning of developing
-faults; as Mirowski and LeCun (2012) note, DGA ``is an investigative
-tool to monitor {[}transformer{]} health and to detect impending
-failures by recognizing anomalous patterns of DGA concentrations''.
-Because gas generation also depends on transformer size, age, load
-history and fault duration, no single universal rule applies.
+DGA supports transformer condition monitoring by measuring gases dissolved in insulating oil. Commonly analysed gases include hydrogen (H$_2$), methane (CH$_4$), ethane (C$_2$H$_6$), ethylene (C$_2$H$_4$), acetylene (C$_2$H$_2$), carbon monoxide (CO) and carbon dioxide (CO$_2$). Fault-related heating and electrical activity can produce changes in gas-generation patterns, while oil and cellulose degradation contribute different diagnostic information \parencite{Mirowski2012DGA,Ali2023ConventionalDGA}.
 
-\section{2.2 Conventional DGA Interpretation
+IEEE C57.104-2019 and IEC 60599:2022 provide interpretation guidance rather than a guarantee that every gas sample yields an unambiguous fault diagnosis \parencite{IEEEC57104,IEC60599}. Interpretation also depends on operating history, gas trends and measurement context. The five-gas experimental dataset used in this thesis does not contain CO or CO$_2$; their discussion here describes the wider diagnostic literature.
+
+\section{Conventional DGA Interpretation
 Methods}\label{conventional-dga-interpretation-methods}
 
-Traditional DGA methods use thresholds or gas ratios to infer fault
-category. The \textbf{Key Gas} method simply identifies the single gas
-with the highest concentration as the ``fault gas'' (e.g.~an unusually
-high acetylene implies arcing). The \textbf{Dornenburg} and
-\textbf{Rogers} ratio methods calculate fixed gas ratios (e.g.~CH$_4$/H$_2$,
-C$_2$H$_2$/CH$_4$, C$_2$H$_4$/C$_2$H$_6$, etc.) to map to fault regions. The \textbf{IEC
-ratio method} \parencite{IEC60599} uses a subset of the Rogers ratios (omitting
-C$_2$H$_6$/CH$_4$) to distinguish low- vs.~high-temperature thermal faults.
-\textbf{Duval's triangle} uses the three hydrocarbon gases CH$_4$, C$_2$H$_4$,
-C$_2$H$_2$ on a triangular plot to classify faults, while \textbf{Duval's
-pentagon} extends this by including H$_2$ and C$_2$H$_6$ to better differentiate
-fault severity (e.g.~high-energy vs.~low-energy thermal faults). All
-these methods are simple and provide fault-level explanations. However,
-they have notable limitations. Ratio methods can give conflicting or
-missing diagnoses if gas concentrations fall outside expected ranges.
-For example, Rogers's method can fail when a ratio's denominator is near
-zero, and the triangle method lacks a ``normal aging'' zone, making
-threshold setting ad hoc. When multiple methods are applied, as noted by
-Liu \emph{et al.} (2018) and others, inconsistent or ambiguous fault
-assignments are common. In summary, conventional methods rely on
-expert-chosen gas thresholds and often misclassify borderline or
-multi-fault cases (Table~2.1).
+Conventional methods interpret characteristic gas patterns, concentration levels or gas ratios. The Key Gas approach considers characteristic and supporting gases; it should not be reduced to selecting whichever raw concentration is largest. Dornenburg, Rogers and IEC methods apply specified ratio combinations and interpretation rules, while Duval methods use relative gas proportions in graphical regions \parencite{Ali2023ConventionalDGA,Suwarno2024MultiMethod}.
 
-\textbf{Table 2.1. Conventional DGA interpretation methods.}
+Table~\ref{tab:ch2:conventional} summarises these approaches without treating any published error rate as universal. For Triangle 1, the mixed DT region is distinct from the six basic fault categories. The pentagon versions extend the gas representation but should not be assumed to share identical diagnostic regions. Ratio safeguards, gas-level applicability and unresolved outputs matter when comparing conventional diagnoses with model predictions. The supplementary comparisons in Chapter~\ref{chap:results} concern the implemented procedures and their resolved case sets.
 
-\begingroup\small\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1074}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2215}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1611}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2483}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2617}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Method
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Input Gases / Ratios
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Fault Types Detected
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Strengths
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Limitations
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Key Gas & Single highest-concentration gas (H$_2$, CH$_4$, C$_2$H$_6$, C$_2$H$_4$, C$_2$H$_2$,
-CO, CO$_2$) & Predominant fault gas type\newline (thermal vs.~electrical) & Always
-yields a classification (simple) & High misdiagnosis rate (\(\approx\)30--50\%);
-ignores mixed faults \\
-Dornenburg Ratio & CH$_4$/C$_2$H$_4$, CH$_4$/C$_2$H$_2$, C$_2$H$_2$/C$_2$H$_4$ & Broad thermal\newline
-vs.~discharge & Accounts for gas ratios & Over-simplified; uses fixed
-thresholds \\
-Rogers Ratio & CH$_4$/H$_2$, C$_2$H$_6$/CH$_4$, C$_2$H$_4$/C$_2$H$_6$, C$_2$H$_2$/C$_2$H$_4$ & Detailed thermal
-(low/high) and PD & More fault categories than Key Gas & Inconsistent
-when gases out-of-range; ignores aging \\
-IEC Ratio (60599) & CH$_4$/H$_2$, C$_2$H$_2$/CH$_4$, C$_2$H$_2$/C$_2$H$_4$ & Low- vs.~high-energy
-faults, PD & Standardized in IEC {[}IEC 60599:2022{]} & Cannot subtype
-within categories; excludes C$_2$H$_6$/CH$_4$ \\
-Duval Triangle & CH$_4$, C$_2$H$_4$, C$_2$H$_2$ (triangular plot) & Six fault zones\newline
-(PD, low \& high thermal/electrical) & Graphical; intuitive\newline
-visualization & No ``normal'' region; requires user-set gas limits \\
-Duval Pentagon (1,2) & H$_2$, CH$_4$, C$_2$H$_6$, C$_2$H$_4$, C$_2$H$_2$ (five-point plot) &
-Refines thermal categories (T1, T2, T3) & Extends triangle method \parencite{IEEEC57104} & Complex; still manual; may be ignored if gases
-low \\
-\end{longtable}\endgroup
+\begin{table}[!htbp]
+\centering\small
+\caption{Conventional DGA methods: inputs and interpretation limits.}\label{tab:ch2:conventional}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.19}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.31}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.24}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.26}}@{}}
+\toprule
+Method & Inputs & Interpretation & Limitations\\
+\midrule
+Key Gas & Characteristic gas patterns, with supporting gases & Associates a pattern with a possible fault process & Requires context; the largest raw concentration alone is insufficient\\
+Dornenburg ratios & CH$_4$/H$_2$, C$_2$H$_2$/C$_2$H$_4$, C$_2$H$_2$/CH$_4$, C$_2$H$_6$/C$_2$H$_2$ & Thermal and discharge patterns & Applicability and ratio limits must be satisfied\\
+Rogers ratios & CH$_4$/H$_2$, C$_2$H$_2$/C$_2$H$_4$, C$_2$H$_4$/C$_2$H$_6$ & Ratio-coded fault patterns & Some combinations are unresolved; variant must be specified\\
+IEC ratios & CH$_4$/H$_2$, C$_2$H$_2$/C$_2$H$_4$, C$_2$H$_4$/C$_2$H$_6$ & Electrical and thermal categories & Interpret with the standard guidance and case context\\
+Duval Triangle 1 & CH$_4$, C$_2$H$_4$, C$_2$H$_2$ percentages & Six basic fault categories and mixed DT zone & No Normal zone; requires an appropriate diagnostic context\\
+Duval pentagons & H$_2$, CH$_4$, C$_2$H$_6$, C$_2$H$_4$, C$_2$H$_2$ & Five-gas graphical interpretation & Pentagon versions have different regions and purposes\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\emph{Sources:} Conventional DGA methods and their gas inputs are
-detailed in standards and reviews. Limitations (e.g.~no normal zone,
-conflicting outputs) are noted in recent analyses.
+\emph{Sources:} \textcite{Ali2023ConventionalDGA} and the method descriptions in \textcite{Suwarno2024MultiMethod}; standards guidance is identified in \textcite{IEEEC57104,IEC60599}.
 
-\section{2.3 Machine Learning in DGA Fault
+\section{Machine Learning in DGA Fault
 Classification}\label{machine-learning-in-dga-fault-classification}
 
-Machine learning has been widely applied to improve the reliability and
-automation of DGA interpretation. Unlike fixed-rule methods, ML
-algorithms can learn complex, nonlinear mappings from gas patterns to
-fault classes. Mirowski and LeCun (2012) showed that nonlinear models
-such as kernel SVMs or neural networks marginally outperform linear
-classifiers on DGA data. In practice, many studies now train supervised
-classifiers on labeled transformer DGA records (healthy vs.~various
-faults). The goal is to raise overall accuracy and detect mixed or
-incipient faults that rule-based methods miss. Indeed, Dladla and Thango
-(2024) report that ML algorithms have been used to ``improve the
-accuracy and reliability of conventional methods'' for DGA-based fault
-detection. For example, Ekojono \emph{et al.} (2022) found that Random
-Forest models significantly outperformed other classifiers and graphical
-methods on several Duval-triangle-based datasets.
+Machine learning provides a way to estimate relationships between gas measurements and reference labels from data. \textcite{Mirowski2012DGA} reviewed statistical methods for failure prediction and showed that preprocessing and model choice affect predictive behaviour. Their binary failure-prediction and time-to-failure tasks differ from the seven-class fault classification evaluated here.
 
-However, ML approaches face their own challenges. Transformer DGA
-datasets tend to be small and highly imbalanced (few severe faults, many
-normals), which complicates training and evaluation. Gas measurements
-may be missing or noisy, and labels (fault diagnosis codes) can vary by
-data source. Most ML models (especially ensembles and deep nets) also
-lack inherent interpretability: as Lundberg and Lee (2017) observe,
-high-accuracy models are often complex and ``even experts struggle to
-interpret'' their decisions. Thus, there is a need for explainable
-techniques to justify ML predictions (see Section~2.9).
+\textcite{Ekojono2022DGA} compared six learners for implementations of Duval Triangle 1, 4 and 5. Their study used ten-fold cross-validation and reported Random Forest as the best performer for most of the evaluated methods. This is evidence about those tasks, rather than proof that Random Forest is always the best DGA classifier. The systematic review by \textcite{Dladla2025SLR} likewise documents a range of algorithms and evaluation settings.
 
-In summary, ML classifiers (e.g.~SVM, RF, XGBoost) have demonstrated
-higher accuracy than traditional DGA rules, but issues like limited
-data, class skew, and interpretability remain open problems. This
-motivates research objectives to systematically compare algorithms and
-apply XAI to the best model.
+Limited records, class imbalance and differences in reference labels complicate evaluation. Complex fitted models can also be difficult to interpret \parencite{Lundberg2017SHAP}. These considerations motivate a comparison of representations and classifiers under a common protocol, together with the interpretation methods discussed in Section~\ref{explainable-ai-xai-for-dga-fault-models}.
 
-\section{2.4 DGA Feature
+\section{DGA Feature
 Representation}\label{dga-feature-representation}
 
-\subsection{2.4.1 Gas Concentration
+\subsection{Gas Concentration
 Features}\label{gas-concentration-features}
 
 The simplest feature set for ML models is the raw gas concentrations. As
-noted, a complete DGA sample includes seven key gas features: H$_2$, CH$_4$,
-C$_2$H$_6$, C$_2$H$_4$, C$_2$H$_2$, CO, and CO$_2$. (Other gases such as oxygen or nitrogen
-may be measured but usually remain constant and are excluded from
-diagnostics.) Using raw concentrations allows the model to directly
+noted, commonly analysed DGA variables include the seven gases: H$_2$, CH$_4$,
+C$_2$H$_6$, C$_2$H$_4$, C$_2$H$_2$, CO, and CO$_2$. Other gases, such as oxygen and nitrogen, may also be measured; their usefulness depends on the diagnostic task and measurement context. Using raw concentrations allows the model to directly
 learn from the actual measurements. This approach has the advantage of
-preserving all information, including absolute levels and relative
-magnitudes. However, raw concentrations often have highly skewed,
+retaining the measured absolute levels and relative magnitudes. However, raw concentrations often have highly skewed,
 long-tailed distributions (a few samples with very large gas amounts).
-Mirowski and LeCun (2012) therefore applied a log transform to stabilize
-this variability. Raw features also vary with transformer rating and
-age, which may require normalization or inclusion of meta-features
-(nameplate power, age) to improve modeling.
+\textcite{Mirowski2012DGA} used logarithmic preprocessing to address this variability and considered equipment metadata. Such attributes can provide additional context where available; their predictive value requires evaluation for the intended task.
 
-\subsection{2.4.2 Gas Ratio Features}\label{gas-ratio-features}
+\subsection{Gas Ratio Features}\label{gas-ratio-features}
 
 Many traditional DGA patterns are defined by ratios of two gases, as in
 the Rogers and IEC methods. Common ratio features include CH$_4$/H$_2$,
 C$_2$H$_6$/CH$_4$, C$_2$H$_4$/C$_2$H$_6$, C$_2$H$_2$/C$_2$H$_4$, as well as C$_2$H$_2$/H$_2$ and CO$_2$/CO (the
-latter helps separate oil vs.~paper degradation). Using ratios has the
-benefit of highlighting relative gas patterns independent of scale. For
-example, Rogers ratios effectively classify fault type across
-transformers of different sizes. In ML models, explicitly including
+latter provides information relevant to paper degradation \parencite{Suwarno2024MultiMethod}). Using ratios has the
+benefit of highlighting relative gas patterns independent of scale. Ratios reduce dependence on a common concentration scale, but do not eliminate differences in gas generation or operating context. In ML models, explicitly including
 ratios can accelerate learning of these relationships. However, ratio
 features can be unstable if the denominator gas is near zero or below
 detection limits. In such cases, the ratio may be undefined or noisy.
@@ -198,30 +77,22 @@ Overall, gas ratios provide interpretable features linked to domain
 knowledge, but they may discard some information (absolute gas level)
 and can generate extreme values.
 
-\subsection{2.4.3 Combined and Transformed
+\subsection{Combined and Transformed
 Features}\label{combined-and-transformed-features}
 
-Most ML studies use combinations of raw and derived features. In
-addition to raw and pairwise ratios, researchers often include composite
-features such as \emph{total dissolved combustible gas} (TDCG) or
-percentage contributions of each gas to TDCG. Mirowski and LeCun (2012)
-showed that a logarithmic transformation of raw gas values implicitly
-encodes ratios (since log(A/B)=log A -- log B). Thus, log-transformed
-raw features allow the model to learn ratio-like distinctions. Some
-works also normalize gas concentrations by transformer size or operating
-conditions. Feature sets may also include non-gas attributes
-(transformer age, load, etc.) if available. Given the many possible
-features, careful selection is critical (see Section 2.4.4). Hybrid
-feature sets (raw + ratios + domain features) can improve accuracy, but
-increase dimensionality. Our first objective will examine which feature
-subset (e.g.~raw only, ratios only, or combined) is optimal for each
-algorithm in DGA classification.
+Raw and derived features provide alternative representations of the same
+measurements. Composite features can include totals or percentage
+contributions, provided the included gases are explicitly defined.
+\textcite{Mirowski2012DGA} investigated logarithmic preprocessing and equipment metadata. For positive values $A$ and $B$, $\log(A/B)=\log A-\log B$, which relates log-transformed inputs to ratio-like contrasts. A separate convention is needed for zero concentrations; adding an offset changes the corresponding ratio identity. Feature sets may also include available equipment attributes, such as age and nominal power. Given the many possible
+features, selection and dimensionality reduction require consideration (Section~\ref{feature-selection-methods}). Hybrid
+feature sets (raw + ratios + domain features) increase dimensionality;
+their effect on predictive performance requires evaluation. This study compares the implemented A1--A5 representations: raw gases, existing ratios, a five-gas total and shares, algebraic expansion and two training-fold selection procedures. It does not claim to identify a globally optimal representation or include a separate ratios-only experiment.
 
-\subsection{2.4.4 Feature Selection
+\subsection{Feature Selection
 Methods}\label{feature-selection-methods}
 
-To reduce dimensionality and improve generalization, various
-feature-selection techniques are applied to DGA data. \textbf{Filter
+Feature selection offers ways to reduce dimensionality; its effect on
+generalisation requires evaluation for the target DGA task. \textbf{Filter
 methods} (e.g.~correlation thresholds, mutual information) quickly
 remove irrelevant features without involving the learning algorithm.
 \textbf{Wrapper methods} (e.g.~recursive feature elimination)
@@ -229,60 +100,52 @@ iteratively select subsets by measuring classifier performance.
 \textbf{Embedded methods} (e.g.~LASSO, tree-based importance) select
 features as part of model training. For example, Random Forest provides
 an importance score for each gas feature, which can rank features by
-predictive value. \textbf{SHAP-based selection} uses SHapley values from
+predictive value. \textbf{SHAP-based selection} uses Shapley values from
 an ensemble to identify the most influential features on model output.
-\textbf{Principal Component Analysis (PCA)} can combine gas features
+\textbf{Principal component analysis (PCA)} is feature extraction rather than selection of original variables: it can combine gas features
 into orthogonal components, though it sacrifices interpretability.
-\textbf{Genetic algorithms (GA)} and other search techniques have also
-been used to find high-performing feature subsets in DGA classification
-studies. The choice of feature selection interacts with the algorithm:
+\textbf{Genetic algorithms (GA)} and other search strategies can explore
+candidate feature subsets. Their usefulness for a particular DGA task
+requires empirical evaluation. The choice of feature selection interacts with the algorithm:
 some (like tree ensembles) perform implicit selection, while others
-(e.g.~SVM) may benefit from pre-filtering. Overall, a variety of filter,
-wrapper, and embedded methods have been proposed to identify the best
-gas/ratio features. In this work, we will explore multiple selection
-methods (e.g.~RF importance, SHAP values, PCA, GA, MI, RFE) to find the
-most informative DGA features for each classifier.
+(e.g.~SVM) may benefit from pre-filtering. Filter, wrapper and embedded
+methods offer different ways to define useful predictor subsets;
+usefulness depends on the fitting procedure and evaluation task
+\parencite{Guyon2003FS}. The implemented comparison uses FeatureWiz and MLJAR within the outer training partitions. SHAP is used for interpretation; it is not a separately benchmarked selection track in this experiment.
 
-\section{2.5 Machine Learning Classification
+\section{Machine Learning Classification
 Algorithms}\label{machine-learning-classification-algorithms}
 
-\subsection{2.5.1 Support Vector Machine
+\subsection{Support Vector Machine
 (SVM)}\label{support-vector-machine-svm}
 
 \textbf{Definition:} SVM is a supervised classifier that finds a
 separating hyperplane in feature space, possibly using kernel functions
-for nonlinearity. In classification it tries to maximize the margin
+for nonlinearity. In classification it tries to maximise the margin
 between classes.\\
 \textbf{Applications in DGA:} SVM has been used extensively for
-transformer fault diagnosis by treating DGA samples as labeled vectors.
-Bacha \emph{et al.} (2012) and others demonstrated SVM's capability to
-improve on classic DGA interpretation. In the reviewed studies, SVM
-often appears as one of the most common algorithms (e.g.~\(\sim\)32\% of works
-in DGA ML surveys) and typically provides robust performance on gas
-data. Nonlinear kernels (e.g.~RBF) allow SVM to capture complex
-gas--fault patterns.\\
+transformer fault diagnosis by treating DGA samples as labelled vectors.
+\textcite{Bacha2012SVM} investigated SVM-based fault diagnosis from DGA. In a survey of 124 papers published during 2014--2024, \textcite{Dladla2025SLR} reported SVM usage of 32\%, excluding hybrid algorithms. That percentage describes the survey's method distribution, not a performance score or a universal prevalence estimate.\\
+
 \textbf{Strengths:} SVM can handle high-dimensional features and is
 effective even with limited samples. Kernels make it flexible for
-complex boundaries. It is less prone to overfitting when parameters are
-tuned, and it provides a unique optimal solution. SVM also handles
-non-numeric labels well through one-vs-rest schemes.\\
+complex boundaries. Its behaviour depends on the kernel, regularisation and data representation. Multiclass implementations combine suitable class-comparison strategies; tuning does not guarantee freedom from overfitting.\\
 \textbf{Limitations:} SVM requires careful choice of kernel and
 hyperparameters, which can be computationally costly. It does not
 naturally provide probability estimates (unless methods like Platt
-scaling are added). On very large datasets (e.g.~thousands of samples),
-SVM training can be slower than tree-based methods. Furthermore, SVM
+scaling are added). Training cost depends on dataset size, the kernel and
+the implementation. Furthermore, SVM
 model outputs are not easily interpretable to experts without additional
 analysis (e.g.~feature contributions are obscured).\\
-\textbf{Linking:} In summary, SVM is a strong baseline for DGA
+In summary, SVM is a strong baseline for DGA
 classification with proven utility, but its complexity and parameter
 sensitivity motivate comparing it with more interpretable or
 automatically tuned algorithms.
 
-\subsection{2.5.2 Decision Tree (DT)}\label{decision-tree-dt}
+\subsection{Decision Tree (DT)}\label{decision-tree-dt}
 
 \textbf{Definition:} A decision tree classifier partitions the feature
-space by asking a sequence of threshold questions (e.g.~``CH$_4$
-\textgreater{} 10 ppm?''), forming a tree of nodes. Leaves correspond to
+space by asking a sequence of threshold questions (for example, whether a gas concentration exceeds a learned cutoff), forming a tree of nodes. Leaves correspond to
 class labels.\\
 \textbf{DGA Applications:} Decision trees have been applied to DGA fault
 datasets, often in combination with ensemble methods. Their rule-based
@@ -291,182 +154,111 @@ thresholds), but automatically learned from data. For instance, an
 internal node might split on CH$_4$/H$_2$ ratio to decide a thermal vs.~arcing
 fault.\\
 \textbf{Strengths:} Decision trees are simple to interpret: one can
-trace a path from root to leaf as a human-readable rule (e.g.~``IF
-CH$_4$/H$_2$ \textgreater{} 0.2 AND C$_2$H$_2$ \textgreater{} 5 ppm THEN
-fault=T2''). They handle both numerical and categorical data, and can
-capture nonlinear feature interactions. Training is fast, and they can
-handle missing values (by surrogate splits).\\
+trace a path from root to leaf as a human-readable rule. The cutoff values and resulting rules depend on the training data and fitting procedure. They handle both numerical and categorical data, and can
+capture nonlinear feature interactions. Training is fast, and missing-value handling depends on the particular tree implementation.\\
 \textbf{Limitations:} A single DT is prone to overfitting (high
 variance) -- small changes in data can produce different trees. Complex
 trees with many splits become hard to interpret. In DGA context, a tree
-might over-specialize to the training set's gas distributions. Moreover,
+might over-specialise to the training set's gas distributions. Moreover,
 pure decision trees often underperform ensemble methods in accuracy.\\
-\textbf{Linking:} Decision Trees serve as a foundation (and as weak
-learners in boosting). Their interpretable structure is attractive for
-fault diagnosis, but to achieve high accuracy on noisy or imbalanced DGA
-data, ensemble methods (bagging/boosting) or other algorithms are
-usually preferred.
+Decision trees also serve as base learners in ensemble methods. Their
+interpretable structure is relevant to fault diagnosis, while their
+relative predictive value requires evaluation on the target data
+\parencite{Bishop2006PRML}.
 
-\subsection{2.5.3 Random Forest (RF)}\label{random-forest-rf}
+\subsection{Random Forest (RF)}\label{random-forest-rf}
 
 \textbf{Definition:} Random Forest is an ensemble of decision trees,
 each trained on a bootstrap sample of the data with random feature
 selection. Predictions are made by majority voting.\\
-\textbf{DGA Applications:} RF is one of the most successful algorithms
-in DGA fault classification. Many studies report RF as achieving the
-highest accuracy. For example, Ekojono \emph{et al.} (2022) found that
-RF outperformed SVM, DT, and others on transformer gas datasets. RF
-handles high-dimensional gas/ration features well and implicitly ranks
-feature importance (useful for 2.4.4).\\
-\textbf{Strengths:} RF significantly reduces overfitting compared to a
-single tree. It is robust to noise and outliers, and naturally handles
-missing values. RF provides a built-in estimate of feature importance
-(e.g.~which gas features are most predictive). It generally yields high
-accuracy out-of-the-box without extensive tuning.\\
+\textbf{DGA Applications:} RF is widely considered in DGA comparisons. \textcite{Ekojono2022DGA} found it performed best for most of their tested Duval-method implementations. RF can also provide importance scores, although the interpretation of those scores depends on the fitted model and feature dependencies.\\
+
+\textbf{Strengths:} Averaging across trees can reduce the variability of an individual tree. Robustness and missing-value handling depend on the data and implementation. RF provides a built-in estimate of feature importance
+(e.g.~which gas features are most predictive). Its predictive performance still requires evaluation under the intended protocol.\\
 \textbf{Limitations:} The ensemble of many trees is less interpretable
 than a single tree (though global feature importance can be extracted).
 RF can be slower to predict on new data (many trees) and requires more
 memory. It may still struggle if classes are extremely imbalanced (RF
 tends to favor majority class unless class weights or balanced sampling
 are used).\\
-\textbf{Linking:} Because of its strong performance and ease of use, RF
-is a leading choice for DGA classification. In practice, we will use RF
-both as a classifier and as a feature selector (via importance scores)
-in feature optimization.
+RF is one of the five downstream classifiers in this study and is used for the detailed saved SHAP analysis. This does not constitute an additional RF-importance selection experiment.
 
-\subsection{2.5.4 k-Nearest Neighbors
-(k-NN)}\label{k-nearest-neighbors-k-nn}
+\subsection{k-Nearest Neighbours (kNN)}\label{k-nearest-neighbors-k-nn}
 
-\textbf{Definition:} k-NN is an instance-based classifier: to classify a
+\textbf{Definition:} kNN is an instance-based classifier: to classify a
 new sample, it finds the k closest points (in feature space,
 e.g.~Euclidean distance) from the training set and predicts the majority
 class among them.\\
-\textbf{DGA Applications:} k-NN has been used for transformer fault
-detection (sometimes combined with imputation for missing gas values).
-Because it is nonparametric, k-NN can model arbitrary decision
-boundaries by simply storing all examples.\\
-\textbf{Strengths:} k-NN makes no assumptions about the underlying
-distribution. It automatically adjusts to complex multi-class problems
+\textbf{Role in DGA classification:} kNN estimates fault labels from local
+training examples. Its usefulness depends on the distance metric,
+neighbourhood size and representation \parencite{Bishop2006PRML}.\\
+\textbf{Strengths:} kNN does not fit a specified parametric class-distribution model, but it relies on meaningful neighbourhoods in the chosen feature space. It automatically adjusts to complex multi-class problems
 by proximity. It can handle multiclass naturally, and the implementation
 is conceptually simple.\\
-\textbf{Limitations:} k-NN's performance suffers in high-dimensional
+\textbf{Limitations:} kNN's performance suffers in high-dimensional
 spaces due to the ``curse of dimensionality'' (distance metrics become
 less meaningful). It is also very sensitive to irrelevant or noisy
-features unless careful feature selection is done. k-NN requires storing
+features unless careful feature selection is done. kNN requires storing
 all training data, making prediction slow for large datasets (each query
 searches through all points). Moreover, because DGA features often vary
-in scale, k-NN needs proper normalization. Empirical studies often find
-that k-NN underperforms ensemble methods on DGA; for instance, one study
-reported k-NN accuracy \(\approx\)85.7\% while RF achieved \(\approx\)89\% on the same
-data.\\
-\textbf{Linking:} k-NN provides a useful baseline but is seldom the top
-performer in DGA tasks due to its sensitivity to feature scaling and
-noise. In our comparisons, we include k-NN for completeness, with
-expectations that tree-based or kernel methods will likely surpass it.
+in scale, kNN needs proper normalisation. Relative ranking against other classifiers is dataset-dependent. In this experiment, kNN provides a distance-based comparison whose scaling and feature dependence can be examined under the same evaluation protocol.
 
-\noindent\textbf{2.5.5 Logistic Regression (LR).}\label{logistic-regression-lr}
+\subsection{Logistic Regression (LR)}\label{logistic-regression-lr}
 
-\textbf{Definition:} LR is a linear statistical model that predicts
-class probabilities using a logistic function. It can be extended to
-multi-class problems via one-vs-rest or softmax \parencite{Wang2023}.
+\textbf{Definition:} Logistic regression models class probabilities through a linear function of the inputs followed by a logistic link. Multiclass classification can use a softmax formulation or separate one-versus-rest classifiers \parencite{Bishop2006PRML}.
 
-\textbf{DGA Applications:} Logistic regression has been less commonly
-used in recent DGA ML studies (due to its linear nature), but it
-provides a simple probabilistic output. It may serve as a baseline or
-for binary healthy/fault classification \parencite{Kumar2024}.
+\textbf{Potential role in DGA:} Applied to gas concentrations or engineered predictors, logistic regression offers a probabilistic model with coefficients that describe associations on the log-odds scale. Its suitability for a particular DGA dataset requires empirical evaluation; the model definition alone does not establish diagnostic accuracy.
 
-\textbf{Strengths:} LR is fast to train and outputs easily interpretable
-coefficients (each gas feature's weight). It is robust to overfitting if
-regularized (L1/L2 penalty). Class probabilities are directly obtained,
-which is useful when comparing classes of unequal importance
-\parencite{Laburu2024}.
+\textbf{Strengths:} The model has a relatively simple parameterization and can incorporate regularization to control coefficient magnitude. Interpretation depends on the chosen representation, scaling and dependencies among predictors. Individual coefficients do not establish causal effects \parencite{Bishop2006PRML}.
 
-\textbf{Limitations:} Being a linear model, LR cannot capture nonlinear
-interactions between gases (which are known to exist in faults). Its
-accuracy is generally lower on complex DGA data compared to nonlinear
-models. It also assumes independence between features given the
-log-odds, which may not hold. For multi-class DGA problems (\(\geq\)3 fault
-types), one-vs-rest or multinomial logistic regression can be applied,
-but this increases complexity \parencite{Zhou2024}.
+\textbf{Limitations:} A linear predictor cannot represent arbitrary nonlinear relationships without appropriate transformations or additional features. Logistic regression does not require conditional independence of the input features. Its relative performance against nonlinear classifiers cannot be inferred without a comparison on the same data and evaluation protocol.
 
-\textbf{Linking:} Logistic Regression is included mainly for
-benchmarking; one expects nonlinear classifiers (SVM, RF, boosting) to
-outperform it on multi-fault classification tasks due to the complex gas
-patterns. Nevertheless, its simplicity and probability output can be
-useful in some ensemble schemes \parencite{Wang2023,Kumar2024}.
+Logistic regression is reviewed here as background. It was not included in the five-classifier experiment reported in Chapters~\ref{chap:methodology} and~\ref{chap:results}, which evaluated Random Forest, SVM-RBF, Decision Tree, kNN and MLP.
 
-\subsection{2.5.6 Gradient Boosting Machines
+\subsection{Gradient Boosting Machines
 (GBM)}\label{gradient-boosting-machines-gbm}
 
 \textbf{Definition:} GBM refers to algorithms that build an ensemble of
 decision trees sequentially, where each new tree tries to correct the
 errors of the previous ensemble. XGBoost is a popular GBM
 implementation.\\
-\textbf{DGA Applications:} Gradient boosting (especially XGBoost) is
-increasingly popular in DGA research for its high predictive power. It
-effectively learns small residuals, handling heterogenous data well.
-Several recent works on transformer DGA classification use XGBoost or
-LightGBM, sometimes as the final model after data preprocessing or
-feature selection.\\
-\textbf{Strengths:} Boosting achieves very high accuracy by combining
-many weak trees. It often wins ML competitions and can handle missing
-values and mixed types. Feature importances and SHAP values are readily
+\textbf{Role in this study:} Gradient boosting provides a sequential
+tree-ensemble approach. Its regularised XGBoost implementation is described
+by \textcite{Chen2016XGBoost}. XGBoost and LightGBM were available internally
+to the MLJAR selection procedure; neither was a separately evaluated
+downstream classifier in this study.\\
+\textbf{Strengths:} Boosting combines successive weak learners to optimise a specified loss. Predictive accuracy and support for missing values or categorical inputs depend on the implementation and task. Feature importances and SHAP values are readily
 computed for boosted trees.\\
 \textbf{Limitations:} GBM models can be prone to overfitting if not
 carefully regularized (depth, learning rate). Training can be slower
 than RF, although implementations like XGBoost and LightGBM optimize
 speed. Like RF, the final ensemble is not easily interpretable, which
 motivates the use of SHAP for explanation.\\
-\textbf{Linking:} GBM methods strike a good balance between accuracy and
-(post-hoc) interpretability. We will include a generic GBM and
-specifically XGBoost (below) in our comparisons.
+Boosting methods are reviewed as background. Xgboost and LightGBM are available within the MLJAR selection procedure; they are not additional downstream classifiers in the five-model comparison.
 
-\subsection{2.5.7 XGBoost}\label{xgboost}
+\subsection{XGBoost}\label{xgboost}
 
 \textbf{Definition:} XGBoost is a specific gradient boosting
 implementation optimized for speed and performance. It builds trees to
 optimize a user-defined loss function, often with regularization.\\
-\textbf{DGA Applications:} XGBoost has been successfully applied to DGA
-fault classification. For example, Udeh \emph{et al.} (2026) benchmarked
-nine models and found that XGBoost achieved the highest macro-F1
-(\(\approx\)0.757) on a multi-class DGA task, outperforming SVM and even RF. Its
-built-in feature importance and compatibility with SHAP make it
-attractive for transformer data.\\
-\textbf{Strengths:} As a high-capacity learner, XGBoost often yields the
-best classification metrics in transformer fault studies. It includes
+\textbf{DGA Applications:} \textcite{Udeh2026Moderate} compared nine models on 1,097 expert-labelled records using three severity classes. They reported XGBoost mean macro-F1 of $0.757\pm0.073$. Their severity task differs from this thesis's seven fault classes, so these values are not a direct benchmark for Chapter~\ref{chap:results}.\\
+
+\textbf{Strengths:} XGBoost provides an efficient implementation of regularised tree boosting \parencite{Chen2016XGBoost}. It includes
 many tuning options (subsampling, column sampling, tree depth) to
 mitigate overfitting. Training is fast on modern hardware.\\
-\textbf{Limitations:} XGBoost models are large and opaque without
-explainability tools. They require parameter tuning (learning rate, tree
-count, max depth). On very small datasets, they may overfit. Moreover,
-XGBoost's strength on high-level fault classes may come at the cost of
-struggling to discriminate between subtle ``moderate'' fault levels, as
-shown by misclassification results in Udeh \emph{et al.}.\\
-\textbf{Linking:} Given its strong performance, XGBoost is expected to
-be among the best classifiers for DGA faults. Our third objective will
-focus on interpreting the top-performing model (likely XGBoost or RF)
-using SHAP values to identify which gas features drove its decisions.
+\textbf{Limitations:} The size and interpretability of XGBoost models depend on the number and depth of trees and the explanation method. They require parameter tuning (learning rate, tree
+count, max depth). On very small datasets, they may overfit. In the study by \textcite{Udeh2026Moderate}, difficulty distinguishing the Moderate class remained despite the aggregate score. Such a result motivates per-class diagnostics rather than a claim that one model is universally best. This thesis interprets the selected FeatureWiz--Random Forest procedure after evaluating the implemented five-classifier comparison.
 
-\section{2.6 Data Challenges and Evaluation
+\subsection{Multilayer Perceptron (MLP)}\label{multilayer-perceptron-mlp}
+
+An MLP combines learned affine transformations and nonlinear activations to model relationships between inputs and class outputs. It offers a nonlinear comparison to distance-based, kernel and tree methods \parencite{Bishop2006PRML}. Training, scaling and regularisation affect its behaviour; a neural-network architecture alone does not guarantee better performance on small or imbalanced datasets. The implemented MLP configuration is specified in Chapter~\ref{chap:methodology}.
+
+\section{Data Challenges and Evaluation
 Metrics}\label{data-challenges-and-evaluation-metrics}
 
-Transformer DGA datasets pose several challenges. \textbf{Dataset size
-and class imbalance:} Real-world DGA data are often limited (hundreds to
-a few thousand records) and highly skewed: common faults (or normals)
-far outnumber rare incipient faults. For instance, Udeh \emph{et al.}
-used 1,097 records and found over 80\% of ``moderate fault'' samples
-misclassified as normal, highlighting a ``moderate-class bottleneck.''
-Class imbalance can inflate accuracy if not addressed (e.g.~via
-stratified sampling or weighted loss). \textbf{Missing or noisy values:}
-Field gas measurements may have missing entries or detection limits.
-Common practice is to impute missing gases (e.g.~k-NN imputation) or
-exclude severely incomplete samples. \textbf{Label consistency:}
-Transformer fault labels (codes for thermal (T1--T3), partial discharge
-(D1--D2), etc.) may vary by data source or interpretation method.
-Ensuring consistent labeling (merging similar classes, removing
-ambiguous cases) is crucial before training. These data issues must be
-managed carefully (e.g.~using data resampling techniques or robust
-training) to avoid biased models.
+DGA datasets may contain limited or imbalanced records, missing measurements and reference labels derived under different protocols. Such properties affect both training and interpretation of reported metrics \parencite{Dladla2025SLR,Laburu2024Insights}. For example, \textcite{Udeh2026Moderate} reported that 83.3\% of Moderate validation cases were predicted Normal by XGBoost in their severity-classification study. This illustrates a task-specific class weakness rather than an error rate for the present dataset.
+
+Fault-type terminology must also be distinguished from severity labels. In the seven-class task evaluated here, PD denotes partial discharge, D1 and D2 denote discharge categories, and T1--T3 denote thermal categories. An appropriate treatment of missing data or class imbalance depends on the actual dataset and must be fitted using training data when it learns data-dependent parameters. Stratification preserves class representation in folds; it does not itself rebalance the training distribution.
 
 \textbf{Evaluation metrics:} To evaluate classifiers, standard metrics
 include \textbf{accuracy} (overall correct fraction), \textbf{precision}
@@ -476,178 +268,73 @@ mean of precision and recall). In multi-class settings with imbalance,
 class equally. The \textbf{confusion matrix} provides class-wise error
 breakdown. For probabilistic classifiers, \textbf{ROC curves} and
 \textbf{area under the ROC curve (AUC)} measure discrimination for each
-class (often averaged in one-vs-rest fashion). Many DGA studies report
-accuracy and AUC; for example, Ekojono \emph{et al.} used accuracy, AUC,
-precision, recall and F1 in a 10-fold CV. In line with these, we will
-use accuracy, precision, recall, F1, macro-F1, confusion matrices, and
-class-wise AUC as our evaluation suite.
+class (often averaged in one-vs-rest fashion). \textcite{Ekojono2022DGA} used accuracy, AUC, F1, precision and recall in their ten-fold evaluation. In this thesis, the saved comparison reports accuracy and macro-F1, supplemented by precision, recall, per-class F1 and confusion diagnostics where available. It does not report class-wise AUC as a common outcome across all five classifiers.
 
-\textbf{Table 2.2. DGA feature types.}
+\begin{table}[!htbp]
+\centering\small
+\caption{DGA feature representations and their scope.}\label{tab:ch2:features}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.18}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.28}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3}}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.24}}@{}}
+\toprule
+Type & Examples & Potential role & Evidence\\
+\midrule
+Gas concentrations & H$_2$, CH$_4$, C$_2$H$_6$, C$_2$H$_4$, C$_2$H$_2$, CO, CO$_2$ & Retain absolute gas levels; available gases vary by dataset & \parencite{Mirowski2012DGA,Ali2023ConventionalDGA}\\
+Gas ratios & CH$_4$/H$_2$, C$_2$H$_2$/C$_2$H$_4$, C$_2$H$_4$/C$_2$H$_6$ & Describe relative patterns; denominator safeguards are needed & \parencite{Ali2023ConventionalDGA}\\
+Transformed or derived & Logarithms, totals and relative gas shares & Represent skew or combined measurements; definitions must be stated & \parencite{Mirowski2012DGA}\\
+Transformer metadata & Age, nominal power and voltage, where available & Provide operating/equipment context; absent from this experimental input & \parencite{Mirowski2012DGA}\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\begingroup\small\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1129}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2957}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3065}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2849}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Feature Type
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Example Features
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Usage
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Reference Examples
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Gas Concentrations & H$_2$, CH$_4$, C$_2$H$_6$, C$_2$H$_4$, C$_2$H$_2$, CO, CO$_2$ (ppm) & Direct
-indicators of fault gases; used as raw input & Mirowski \& LeCun (2012)
-; Suwarno et al. \\
-Gas Ratios & CH$_4$/H$_2$, C$_2$H$_6$/CH$_4$, C$_2$H$_4$/C$_2$H$_6$, C$_2$H$_2$/C$_2$H$_4$ & Capture relative
-gas patterns (e.g.~Rogers ratios) & Rogers (1978) method; Doernenburg
-method \\
-Combined/\\Derived & Log(H$_2$), TDCG (sum), gas\% of TDCG, normalized
-features & Enable ML models to learn compound relations; reduce skew &
-Mirowski \& LeCun (2012) (log-transform) \\
-Transformer\\Metadata & Age, Load, Rated Power & Controls for
-transformer-specific factors & Abdel-Fattah \& Allam (2021)* (example
-usage of age) \\
-Expanded Gas\\Ratios & C$_2$H$_2$/H$_2$, CO$_2$/CO, O$_2$/N$_2$ & Additional ratios to
-detect leakage or cellulose aging & H2Scan (2024) guide\textsuperscript{\dag} \\
-\end{longtable}\endgroup
+A total or share must identify which gases are included. Chapter~\ref{chap:methodology} therefore defines a five-gas total without calling it standard TDCG.
 
-\emph{In some studies, transformer operating data are included to
-contextualize DGA.}\\
-\textsuperscript{\dag}Tutorial example (not peer-reviewed) showing CO$_2$/CO, O$_2$/N$_2$ usage.
+\begin{table}[!htbp]
+\centering\small
+\caption{Selected published DGA classification comparisons.}\label{tab:ch2:performance}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.23}}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.38}}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.39}}@{}}
+\toprule
+Study & Task and protocol & Reported finding\\
+\midrule
+\textcite{Ekojono2022DGA} & Six learners for implementations of Duval Triangle 1, 4 and 5; ten-fold evaluation & RF performed best for most tested Duval-method implementations\\
+\textcite{Udeh2026Moderate} & Nine models; 1,097 records; three severity classes & XGBoost macro-F1 $0.757\pm0.073$; reported severe-class AUC at least 0.881\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\section{2.7 Explainable AI (XAI) for DGA Fault
+\emph{Note:} Table~\ref{tab:ch2:performance} summarises different studies, not a ranking on common cases. Their tasks and protocols differ from one another and from this project's seven-class evaluation.
+
+\section{Explainable AI (XAI) for DGA Fault
 Models}\label{explainable-ai-xai-for-dga-fault-models}
 
-Modern ML models achieve high accuracy but are often ``black boxes.''
-Explainable AI (XAI) techniques aim to attribute model decisions to
-input features. The most prominent XAI tool for DGA models is
-\textbf{SHAP (SHapley Additive exPlanations)}. Lundberg and Lee (2017)
-introduced SHAP as a unified additive explanation framework: ``SHAP
-assigns each feature an importance value for a particular prediction''.
-For tree-based models (RF, XGBoost), \textbf{TreeSHAP} provides fast,
-exact computation of SHAP values. The result is a per-sample breakdown
-of how each gas feature contributed to the predicted class log-odds,
-grounded in Shapley values from cooperative game theory. SHAP has the
-desirable properties of consistency (if a model relies more on a
-feature, its attribution is higher) and local accuracy.
+Complex predictive models can be difficult to interpret. SHAP assigns feature-level contributions to predictions within an additive explanation framework \parencite{Lundberg2017SHAP}. Tree-specific algorithms make attribution practical for tree ensembles \parencite{Lundberg2019TreeSHAP}. The explained output scale depends on the model and configuration: it should not universally be described as class log-odds. Explanations describe fitted model behaviour and do not, by themselves, establish physical causality or independent diagnostic validity.
 
-\textbf{XAI in Transformer DGA Studies:} Recently, SHAP has been applied
-to interpret DGA models. For example, Suwarno \emph{et al.} (2024) used
-TreeSHAP on a Random Forest DGA classifier; their analysis showed that
-feature importances aligned with known gas--fault physics (e.g.~high
-C$_2$H$_2$ driving arcing predictions). Similarly, Udeh \emph{et al.} (2026)
-analyzed their XGBoost DGA model with SHAP and found that the model's
-behavior mirrored physical expectations, but also revealed a ``gray
-zone'': most moderate-severity faults had gas levels too close to normal
-for confident classification. In that study, 83.3\% of moderate faults
-were predicted as normal, and SHAP confirmed that these cases lay in an
-overlapping gas-space where the model had ``limited discriminatory
-power''. These examples illustrate XAI's ability to validate model
-reasoning against domain knowledge and to pinpoint weaknesses
-(e.g.~moderate faults).
+Table~\ref{tab:ch2:xai} identifies examples of explainable DGA modelling. The multi-method paper by \textcite{Suwarno2024MultiMethod} combines conventional-method information with Random Forest to support DGA interpretation; this is distinct from a SHAP attribution analysis. The explainable approaches of \textcite{Zhang2022BiLevelXAI} and \textcite{Hu2025InterpretableEdge} demonstrate that interpretation is already an established research direction. A numerical agreement between an attribution and domain expectations should be assessed alongside classification errors, feature dependence and the scope of the explained model.
 
-\textbf{Table 2.4. XAI studies on transformer DGA models.}
-
-\begingroup\small\begin{tabularx}{\textwidth}{@{}
-  >{\raggedright\arraybackslash}p{0.16\textwidth}
-  >{\raggedright\arraybackslash}p{0.18\textwidth}
-  >{\raggedright\arraybackslash}p{0.18\textwidth}
-  >{\raggedright\arraybackslash}X@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Study
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Model
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-XAI Method
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Key Insights
-\end{minipage} \\
-\midrule\noalign{}
-Udeh \emph{et al.} (2026) & XGBoost (tree ensemble) & TreeSHAP (SHAP) &
-Found that model's feature attributions matched physics (e.g.~high
-CH$_4$/C$_2$H$_2$ for arcing), but most moderate (incipient) faults had
-overlapping gas features; SHAP highlighted this ``diagnostic gray
-zone''. \\
-Sutikno \emph{et al.} (2024) & Random Forest & TreeSHAP (SHAP) &
-(Reported) Feature importances agreed with expected gas--fault links
-(e.g.~H$_2$ important for PD), confirming model reliability. (SHAP values
-revealed which gases drove each fault prediction; details in Heliyon
-paper). \\
+\begin{table}[!htbp]
+\centering\small
+\caption{Examples of model interpretation in DGA research.}\label{tab:ch2:xai}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.25}}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.31}}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.44}}@{}}
+\toprule
+Study & Interpretation approach & Supported scope\\
+\midrule
+\textcite{Zhang2022BiLevelXAI} & Bi-level learning with feature explainability & An existing explainable fault-diagnosis approach; not evidence that explanation verifies causal mechanisms\\
+\textcite{Hu2025InterpretableEdge} & Interpretable machine learning for edge inference & Combines learned diagnosis and feature interpretation within its reported application\\
+\textcite{Udeh2026Moderate} & SHAP analysis of severity classification & Examines the Moderate-class bottleneck; severity classes differ from this thesis fault labels\\
 \bottomrule
-\end{tabularx}\endgroup
+\end{tabular}
+\end{table}
 
-\emph{Note:} The above transformer-specific XAI studies demonstrate how
-SHAP can explain ML fault models and reveal data-driven limitations.
-Lundberg \& Lee (2017) provides the theoretical SHAP framework, and
-Lundberg \emph{et al.} (2019) extends it with fast tree algorithms.
+The present study uses SHAP to inspect held-out predictions from the selected FeatureWiz--Random Forest procedure. Chapter~\ref{chap:results} distinguishes global absolute importance, class-output aggregation and deliberately selected local cases, and states the limits of the retained explanation artifacts.
 
-\section{2.8 Research Gap and Chapter
+\section{Research Gap and Chapter
 Summary}\label{research-gap-and-chapter-summary}
 
-The reviewed literature shows that many DGA-ML studies have applied
-standard algorithms and reported accuracy improvements. However, several
-gaps remain. First, \textbf{feature optimization} is often ad hoc: few
-works systematically evaluate which gas/ratio subset best suits each
-algorithm. Second, \textbf{comparative benchmarks} are lacking: Mirowski
-\& LeCun (2012) and Ekojono \emph{et al.} (2022) lamented the absence of
-studies that test all key classifiers on a common DGA dataset. Third,
-while some studies report SHAP analyses, a dedicated application of XAI
-to pinpoint \emph{which} features are most influential in an ML-based
-transformer diagnosis model is rare. In particular, no study to our
-knowledge has coupled a rigorous cross-algorithm comparison (including
-SVM, DT, RF, KNN, LR, GBM, XGB) with SHAP explanations of the best
-model's decisions. This identifies our research gap: we must find the
-optimal gas/ratio feature set for each classifier, compare these
-algorithms' fault-classification performance, and use SHAP to interpret
-the top model's feature dependencies. These aims directly address
-Objectives (1)--(3).
+The reviewed literature supports three connected design choices. Feature construction determines the information and redundancy presented to a classifier; comparisons require attention to common data and evaluation protocols; and explanations must be assessed as descriptions of model behaviour rather than proof of physical mechanisms. Published results vary with task definitions, including the distinction between fault-type and severity classification.
 
-\textbf{Table 2.3. Performance of ML algorithms on transformer DGA fault
-data (selected studies).}
-
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2268}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4742}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2990}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Algorithm
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Performance (accuracy/F1/AUC)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Reference
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-SVM & \textasciitilde78--80\% accuracy (linear SVM in one study) &
-Ekojono \emph{et al.} (2022) \\
-Decision Tree & \textasciitilde79--80\% accuracy (simple DT baseline) &
-Ekojono \emph{et al.} (2022) \\
-Random Forest (RF) & \textasciitilde85--90\% accuracy (best performer) &
-Ekojono \emph{et al.} (2022) \\
-k-Nearest Neighbor & \textasciitilde85.7\% (with k=?) & Ekojono \emph{et
-al.} (2022) \\
-Logistic Regression & (typically lower; e.g.~\(\approx\)70--75\%) & {[}not
-directly reported{]} \\
-Gradient Boosting & -- & -- \\
-XGBoost & Macro-F1 \(\approx\)0.757; severe-fault AUC \(\geq\)0.88 & Udeh \emph{et al.}
-(2026) \\
-\end{longtable}
-
-\emph{Notes:} Performance values vary by dataset and preprocessing. The
-table highlights that RF and XGBoost consistently rank at the top of
-reported metrics. A comprehensive comparison on a shared dataset is
-needed, motivating our structured evaluation.
-
-
+This study addresses these issues through a controlled comparison of the implemented A1--A5 representations and five classifiers on the same available dataset. FeatureWiz and MLJAR are evaluated within training folds, and the selected classifier is examined using saved out-of-fold diagnostics and SHAP summaries. The contribution is the specified comparison, the interpretation of correct and incorrect predictions, and the explicit scope of the available evidence. Chapters~\ref{chap:methodology} and~\ref{chap:results} describe the implementation and findings.

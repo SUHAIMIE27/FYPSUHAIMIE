@@ -1,0 +1,29 @@
+{
+  "file": "DGA_clean_combined_1962.csv",
+  "rows": 1962,
+  "columns": [
+    "Sample_ID",
+    "H2_ppm",
+    "CH4_ppm",
+    "C2H6_ppm",
+    "C2H4_ppm",
+    "C2H2_ppm",
+    "Ratio_CH4_H2",
+    "Ratio_C2H2_C2H4",
+    "Ratio_C2H4_C2H6",
+    "Fault_Class"
+  ],
+  "target": "Fault_Class",
+  "classes": {
+    "Normal": 707,
+    "PD": 111,
+    "D1": 273,
+    "D2": 221,
+    "T1": 107,
+    "T2": 108,
+    "T3": 435
+  },
+  "gas_units": "ppm",
+  "Sample_ID_is_predictor": false,
+  "raw_observations_included": false
+}

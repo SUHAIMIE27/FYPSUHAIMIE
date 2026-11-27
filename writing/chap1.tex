@@ -1,7 +1,7 @@
 \chapter{Introduction}
 
 %====================================================
-\section{1.1 Overview of the Chapter}
+\section{Overview of the Chapter}
 
 This chapter introduces the research background and foundational concepts related to explainable machine learning–based fault classification of power transformers using Dissolved Gas Analysis (DGA). The purpose of this chapter is to establish the context of the study, define the problem domain, and highlight the motivation for integrating machine learning and explainable artificial intelligence in transformer fault diagnosis.
 
@@ -9,10 +9,10 @@ Power transformers are essential components in modern electrical power systems, 
 
 This chapter also provides a structured transition from traditional diagnostic approaches to data-driven machine learning methods. It explains how conventional DGA interpretation techniques are limited in handling complex fault patterns, and how machine learning models offer improved adaptability through data-driven learning mechanisms \parencite{Dladla2025SLR}.
 
-Finally, the chapter outlines the key research gaps, objectives, and scope of the study, which collectively guide the development of the proposed methodology in subsequent chapters \parencite{Cao2024Advancement}.
+Finally, the chapter outlines the research gaps, objectives and scope that guide the methodology and experimental evaluation in the subsequent chapters.
 
 %====================================================
-\section{1.2 Background of Transformer Condition Monitoring}
+\section{Background of Transformer Condition Monitoring}
 
 Power transformers operate under continuous electrical, thermal, and mechanical stress throughout their operational lifespan. These stresses gradually degrade insulation materials, making transformers susceptible to internal faults if not properly monitored.
 
@@ -21,7 +21,7 @@ Transformer failures can lead to severe consequences such as power outages, equi
 To mitigate such risks, condition monitoring systems are widely implemented in power systems. These systems aim to detect early signs of deterioration before catastrophic failure occurs. Among various diagnostic methods, Dissolved Gas Analysis (DGA) has been widely recognized as one of the most effective techniques for transformer health assessment \parencite{Ali2023ConventionalDGA}.
 
 %====================================================
-\section{1.3 Background of the Problem}
+\section{Background of the Problem}
 
 Dissolved Gas Analysis (DGA) is a diagnostic technique used to identify internal transformer faults by analyzing gases dissolved in transformer oil. When transformers experience thermal or electrical stress, decomposition of insulating materials produces characteristic gases that dissolve in the oil.
 
@@ -32,7 +32,7 @@ International standards such as IEEE C57.104-2019 and IEC 60599:2022 define stru
 However, real-world transformer environments introduce complexity due to varying load conditions, aging effects, and environmental influences, which may affect gas generation patterns and reduce the effectiveness of rule-based interpretation methods.
 
 %====================================================
-\subsection{1.3.1 Physical Meaning of Gas Generation}
+\subsection{Physical Meaning of Gas Generation}
 
 Gas generation in transformer oil is directly linked to the type and severity of internal faults. Different fault mechanisms produce distinct gas signatures depending on the energy level of the fault.
 
@@ -40,10 +40,10 @@ Low-energy electrical faults such as partial discharge typically generate hydrog
 
 High-energy electrical faults such as arcing generate acetylene, which is considered a critical indicator of severe internal transformer failure \parencite{Dladla2025SLR}.
 
-Thermal faults are generally associated with gradual overheating processes, whereas electrical faults are associated with sudden high-energy discharge events. This physical relationship between gas generation and fault types forms the basis of DGA-based transformer diagnosis \parencite{Cao2024Advancement}.
+Thermal faults involve overheating, while electrical faults include partial discharge and discharges of differing energy. Gas-generation patterns provide evidence for distinguishing these fault categories, although their interpretation remains dependent on the diagnostic context \parencite{Cao2024Advancement}.
 
 %====================================================
-\section{1.4 Conventional DGA Interpretation Methods}
+\section{Conventional DGA Interpretation Methods}
 
 Conventional DGA interpretation methods are rule-based diagnostic approaches used to classify transformer faults based on gas concentrations and ratios. These methods are widely used due to their simplicity and alignment with international standards.
 
@@ -54,18 +54,18 @@ The main advantage of these methods is their ease of use and interpretability, m
 However, these methods have limitations such as rigid classification boundaries, sensitivity to measurement errors, and inability to handle overlapping or complex fault conditions. In some cases, different methods may produce inconsistent results for the same transformer condition.
 
 %====================================================
-\section{1.5 Machine Learning Motivation in DGA Fault Diagnosis}
+\section{Machine Learning Motivation in DGA Fault Diagnosis}
 
 Machine learning techniques have been introduced to overcome the limitations of conventional DGA interpretation methods. These techniques enable data-driven learning of complex nonlinear relationships between gas concentrations and transformer fault types.
 
-Unlike rule-based systems, machine learning models can automatically learn patterns from historical data without requiring predefined diagnostic rules. This allows them to adapt more effectively to real-world transformer operating conditions \parencite{Wang2021GPMC}.
+Unlike rule-based systems, machine learning models can automatically learn patterns from historical data without requiring predefined diagnostic rules. This allows them to learn relationships represented in their training data \parencite{Wang2021GPMC}.
 
 One major advantage of machine learning is automation, which enables consistent and scalable fault classification across large datasets and monitoring systems.
 
-However, challenges such as class imbalance, weak feature representation, and lack of interpretability remain significant issues in DGA-based machine learning systems \parencite{Azmi2025Imbalance}.
+Class imbalance can impair the evaluation and identification of minority fault classes in DGA datasets \parencite{Azmi2025Imbalance}. Feature representation and evaluation metrics also affect reported performance \parencite{Laburu2024Insights}.
 
 %====================================================
-\subsection{1.5.1 Problem Formulation}
+\subsection{Problem Formulation}
 
 Despite the success of machine learning in transformer fault classification, several challenges remain unresolved.
 
@@ -73,32 +73,32 @@ Machine learning models often show inconsistent performance across different DGA
 
 In addition, DGA datasets frequently suffer from class imbalance and weak feature representation, which negatively affects model learning performance for minority fault classes.
 
-Furthermore, many machine learning models lack interpretability, making it difficult to understand how gas features influence final predictions \parencite{Laburu2024Insights}.
+Furthermore, complex machine learning models can be difficult to interpret, motivating methods that explain how gas-derived predictors contribute to individual predictions \parencite{Hu2025InterpretableEdge}.
 
 These challenges highlight the need for an integrated framework that combines feature optimization, consistent model evaluation, and explainable artificial intelligence techniques \parencite{Hu2025InterpretableEdge}.
 
 %====================================================
-\subsection{1.5.2 Research Gap}
+\subsection{Research Gap}
 
 The first research gap is the inconsistency in feature representation across studies, where different approaches use raw gas values, gas ratios, or hybrid features without standardized evaluation.
 
-The second research gap is the lack of consistent benchmarking across machine learning models, making performance comparison unreliable across studies \parencite{Dladla2025SLR}.
+The second research gap concerns differences in datasets, feature representations and evaluation protocols across studies, which can limit direct comparison of reported performance \parencite{Dladla2025SLR}.
 
-The third research gap is the limited integration of explainable artificial intelligence techniques in DGA-based transformer fault classification, reducing interpretability in engineering applications \parencite{Zhang2022BiLevelXAI}.
+Explainable DGA classification methods already exist, including a bi-level approach with feature explainability \parencite{Zhang2022BiLevelXAI}. The third objective of this study is to examine explanations for the selected classifier within the same evaluation framework, including incorrect predictions.
 
 %====================================================
-\section{1.6 Hypotheses}
+\section{Hypotheses}
 
 This study is guided by the following hypotheses:
 
 \begin{itemize}
 \item Different DGA feature sets significantly influence machine learning classification performance.
 \item Traditional machine learning models show varying performance under identical datasets.
-\item Explainable AI techniques can identify the most influential gas features contributing to transformer fault classification.
+\item Explainable AI techniques can identify the most influential gas-derived predictors contributing to transformer fault classification.
 \end{itemize}
 
 %====================================================
-\section{1.7 Research Objectives}
+\section{Research Objectives}
 
 The objectives of this study are:
 
@@ -109,17 +109,15 @@ The objectives of this study are:
 \end{itemize}
 
 %====================================================
-\section{1.8 Scope of Work}
+\section{Scope of Work}
 
-This study focuses on DGA-based transformer fault classification using benchmark datasets containing dissolved gas measurements.
+This study evaluates DGA-based transformer fault classification using the supplied cleaned dataset of 1,962 labelled observations. The available measured gases are hydrogen, methane, ethane, ethylene and acetylene. Carbon monoxide and carbon dioxide are absent from the experimental input.
 
-The gases considered include hydrogen, methane, ethane, ethylene, acetylene, carbon monoxide, and carbon dioxide.
+The compared classifiers are Random Forest, SVM-RBF, Decision Tree, k-nearest neighbours (kNN) and a multilayer perceptron (MLP). The representations comprise raw gases, existing ratios, a five-gas total and gas shares, algebraic expansion, and training-fold feature selection using FeatureWiz or MLJAR.
 
-The study evaluates traditional machine learning models including SVM, Decision Tree, Random Forest, KNN, and boosting-based methods.
-
-Deep learning approaches, real-time deployment systems, and hardware-level transformer monitoring are excluded from this study.
+The reported evaluation uses within-dataset stratified cross-validation and saved out-of-fold diagnostics. Independently collected external validation, real-time deployment and hardware-level transformer monitoring are outside the scope of the experiments.
 
 %====================================================
-\section{1.9 Organisation of Thesis}
+\section{Organisation of Thesis}
 
-This thesis is organised into five chapters. Chapter 1 introduces the research background, problem formulation, and objectives. Chapter 2 presents a comprehensive literature review on DGA, machine learning, and explainable artificial intelligence. Chapter 3 describes the methodology including dataset preparation, feature engineering, model development, and evaluation methods. Chapter 4 presents results and discussion, while Chapter 5 concludes the study and provides future recommendations.
+The manuscript comprises five chapters. Chapter 1 introduces the research background, problem formulation, objectives and scope. Chapter 2 reviews DGA, machine learning and model interpretation literature. Chapter 3 describes the implemented dataset inspection, feature construction, selection and evaluation procedures. Chapter 4 reports the experimental results and their interpretation. Chapter 5 discusses the findings in relation to the research objectives and hypotheses, identifies contributions and limitations, and presents conclusions and recommendations for future research.

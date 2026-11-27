@@ -1,4 +1,60 @@
-# LaTeX temporary files
+# Local interpreters, installed dependencies and caches
+.venv*/
+venv*/
+node_modules/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Private data: redistribution permission is unknown; no raw input is published.
+/data/*
+!/data/README.md
+!/data/SCHEMA.json
+
+# Generated experiments, model caches and delivery archives
+/runs/
+/document_builds/
+/comparisons/
+/outputs/
+/lecturer_handover/
+/reproducibility_audit/
+/.downloads/
+/wheelhouse/
+*.whl
+/out/
+/writing/out/
+/writing/output/
+/writing/completion_qa/before/
+
+# Credentials and private local configuration
+.env
+.env.*
+!.env.example
+*.local.json
+credentials*.json
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.aws/
+.ssh/
+.azure/
+.kube/
+
+# Editor, operating-system and spreadsheet temporary files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+
+# TeX intermediate files; keep .tex/.bib/.cls/.sty/.bst and required figure PDFs.
 *.aux
 *.log
 *.bbl
@@ -6,24 +62,10 @@
 *.blg
 *.run.xml
 *.toc
-*.out
 *.lof
 *.lot
+*.out
 *.synctex.gz
 *.fdb_latexmk
 *.fls
 *.xdv
-
-# Output folders
-out/
-writing/out/
-
-# VS Code / IDE
-.idea/
-.vscode/
-
-# OS files
-.DS_Store
-
-# OPTIONAL: keep PDF OUT of git OR allow it
-# writing/main.pdf   (REMOVE THIS LINE if you WANT to upload PDF)

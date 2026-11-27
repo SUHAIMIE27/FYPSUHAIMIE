@@ -1,0 +1,14 @@
+﻿\section{Comparison and Overlap of Selected Features}
+\label{sec:ch4:overlap}
+
+Comparing selected feature sets examines whether the two selection tracks retained similar numerical representations, extending the assessment beyond subset size and predictive scores. Feature overlap was evaluated using the actual feature identifiers saved for each outer fold. For subsets $A$ and $B$, the Jaccard similarity was calculated as $J(A,B)=|A\cap B|/|A\cup B|$. Within-method comparisons quantify consistency across training partitions, whereas matching-fold comparisons quantify agreement between selectors using the corresponding partition. The results examine matching-fold intersections, across-fold unions and repeatedly retained variables, addressing the feature-representation objective through complementary measures of selection agreement.
+
+\input{chapter4/tables/overlap}
+
+For matching folds, the number of shared variables ranged from 9 to 57 and Jaccard similarity ranged from 0.0909 to 0.2087. The mean matching-fold Jaccard similarity was 0.1633. The overlap was therefore limited even though both selectors produced similar Random Forest scores. In fold 2, nine of MLJAR's 16 selected variables were also selected by FeatureWiz, but the union contained 99 variables, giving the lowest matching-fold Jaccard value. This example illustrates why intersection size and normalized overlap should be read together.
+
+Considering the union across all folds, 188 variables were selected at least once by both methods. Another 40 appeared only in the FeatureWiz union and 305 only in the MLJAR union; 118 of the 651 candidates appeared in neither union. These counts refer to occurrence anywhere across the ten folds and must not be confused with a shared subset used by every fitted model.
+
+Five variables were selected by both methods in every fold: the safe ratio of acetylene share to the methane/hydrogen ratio; the absolute difference between ethane and ethylene shares; the product of ethane and ethylene shares; their sum; and the product of methane and ethylene shares. These belong to the intersection of the two always-selected cores, whose separate sizes were 16 and six. Their repeated selection identifies stable numerical representations within this dataset, without establishing that each variable contributes unique information.
+
+The expansion contains related and correlated transformations, so alternative selected variables can encode overlapping information. Limited identifier overlap is therefore compatible with similar predictive performance. Neither the Jaccard comparison nor selection frequency demonstrates causal importance or guarantees stability in an external transformer population.

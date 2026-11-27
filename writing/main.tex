@@ -15,6 +15,7 @@ a4paper,
 \setlength{\emergencystretch}{3em}
 \newcommand{\plus}{\raisebox{.4\height}{\scalebox{.6}{+}}}
 \graphicspath{ {./images/} }
+\hypersetup{hidelinks}
 
 
 \hyphenation{applicability}
@@ -23,25 +24,20 @@ a4paper,
 \begin{document}
 \include{chap0}
 % writing/unit_test
-\linenumbers % Please disable this for final printing, but for marking and drafting, or dicussion with your supervisor, enable this Please disable this for final printing, but for marking and drafting, or dicussion with your supervisor, enable this
+\nolinenumbers % Final review copy: line numbers are reserved for drafts.
 
 
 \include{chap1} 
 \include{chap2}
-% \include{chap3}
-% \include{chap4}
-% \include{chap5}
+\include{chap3}
+\include{chap4}
+\include{chap5}
 % \include{chap6}
-\include{chap7}
+% Template chap7 excluded: participant/ethics claims are unsupported placeholders.
+% \include{chap7}
 \bibliographyAPA
 
 
-\appendix  %  <-- IMPORTANT:  Switch to appendix mode!
-% \include{APPENDICES}
-\appendixchapter{Supplementary Materials}  %  <-- Use \appendixchapter
-
-This is the first appendix.
-
-% \appendixsection{Detailed Data}  % <-- Use \appendixsection for sections
+% Add an appendix only when verified supplementary content is available.
 
 \end{document}

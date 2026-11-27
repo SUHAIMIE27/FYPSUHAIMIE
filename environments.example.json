@@ -1,0 +1,6 @@
+{
+  "baseline": ".venv-baseline/Scripts/python.exe",
+  "featurewiz": ".venv-featurewiz/Scripts/python.exe",
+  "mljar": ".venv-mljar/Scripts/python.exe",
+  "analysis": ".venv-analysis/Scripts/python.exe"
+}

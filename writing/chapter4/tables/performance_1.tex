@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Classification performance: A1 - Raw gases.}
+\label{tab:ch4:perf1}
+\begin{tabular}{lrr}
+\toprule
+Classifier & Accuracy & Macro-F1 \\
+\midrule
+Random Forest & 0.8180 $\pm$ 0.0187 & 0.7171 $\pm$ 0.0178 \\
+SVM-RBF & 0.5239 $\pm$ 0.0232 & 0.2723 $\pm$ 0.0284 \\
+Decision Tree & 0.7446 $\pm$ 0.0175 & 0.6309 $\pm$ 0.0265 \\
+kNN & 0.7788 $\pm$ 0.0208 & 0.6586 $\pm$ 0.0349 \\
+MLP & 0.7564 $\pm$ 0.0138 & 0.6104 $\pm$ 0.0292 \\
+\bottomrule
+\end{tabular}
+
+\par\smallskip\begin{minipage}{0.98\linewidth}\footnotesize Mean $\pm$ fold standard deviation. A1--A4 use the saved original summary; A5 uses the final workbook aggregation of fold records. These values are descriptive cross-validation results.\end{minipage}
+\end{table}
